@@ -268,10 +268,10 @@ export const portfolioDataByLang = {
           period: "2026 – 현재",
           role: "멤버 / 개발자 (7기)",
           institution: "일영 (GDGoC 대전대학교 챕터)",
-          lab: "GDGoC",
+          badges: ["GDGoC", "오픈 세션 연사", "Agentic AI"],
           location: "대전",
           description:
-            "개발자 스터디 세션, 협업 소프트웨어 엔지니어링 프로젝트 및 기술 지식 공유 세미나 참여.",
+            "개발자 스터디 및 협업 프로젝트 참여. 'Collect & Create (C&C): Agentic AI' 교내 오픈 세션(2026.12)을 직접 기획·홍보하고, 웹 포트폴리오 제작·배포 및 AI 자동화 실습 강의를 연사로 진행.",
         },
         {
           period: "2026 – 현재",
@@ -283,7 +283,7 @@ export const portfolioDataByLang = {
             "컴퓨터공학 전공 필기 대비 CS 핵심 과목(자료구조, 알고리즘, 데이터베이스 등) 복습 및 데이터 직무 자격증 취득을 위한 정기 기술 스터디 진행.",
         },
         {
-          period: "2026",
+          period: "2026.03 – 2026.12",
           role: "공식 학생 서포터즈 (2기)",
           docLinks: [
             {
@@ -301,6 +301,15 @@ export const portfolioDataByLang = {
           url: "https://www.dju.ac.kr/sw/main.do",
           description:
             "소프트웨어 사업단 주요 성과 홍보 카드뉴스 및 기술 블로그 제작, 학술 교류 행사 기획 및 운영.",
+        },
+        {
+          period: "2026. 11.",
+          role: "국가공인 AICE Associate 블렌디드 교육과정 수료",
+          institution: "대전대학교 앵커사업단",
+          location: "대전",
+          badges: ["AICE Associate", "데이터 분석·ML", "AI 모델링"],
+          description:
+            "온라인 VOD 및 오프라인 집중 특강(총 25.5시간)을 통해 Python 기반 데이터 전처리, 시각화, 머신러닝·딥러닝 모델링 실전 역량을 습득하고 특별시험 응시 및 과정 수료.",
         },
         {
           period: "2026. 06. 29. – 07. 03.",
@@ -323,7 +332,7 @@ export const portfolioDataByLang = {
             "교육부 및 한국연구재단이 주관하는 첨단분야 혁신융합대학(COSS) 집중 교육과정 이수 (총 15개 강좌 / 총 1,350분, 22.5시간 수강 완료). AI, 빅데이터, 보안, 차세대 네트워크 등 신기술 트랙 전반을 학습하며 최신 인공지능 및 시스템 인프라 직무 역량 강화. (수료증 발급: 2026. 07. 08.)",
         },
         {
-          period: "2026",
+          period: "2026.04 – 2026.12",
           role: "피어 튜터 (전공기초 레벨업 튜터링 - 이산수학)",
           institution: "대전대학교 교수학습개발원 (CTL)",
           badges: ["전공 멘토링", "이산수학"],
@@ -333,14 +342,14 @@ export const portfolioDataByLang = {
             "기초 이산수학 공식 8주 동료 튜터링 프로그램 운영, 논리 증명 및 이산 구조에 관한 학부생 멘토링.",
         },
         {
-          period: "2024 – 현재",
+          period: "2025.04 – 현재",
           role: "학생 랩장 (3기) & 학부 연구생",
           institution: "AIONE 연구실",
           lab: "AIONE Lab",
           location: "대전",
           url: "https://sites.google.com/view/aionelab/education?authuser=0",
           description:
-            "멀티모달 비디오-투-오디오(Video-to-Audio) 생성 모델 연구 주도, 연구실 운영 총괄 및 데이터 전처리 파이프라인 구축.",
+            "2025년 4월 학부연구생으로 입실하여 멀티모달 비디오-투-오디오(Video-to-Audio) 생성 모델 연구 및 데이터 전처리 파이프라인을 구축했으며, 2026년 3월부터 3기 학생 랩장으로서 연구실 운영을 총괄.",
         },
         {
           period: "2023 – 2024",
@@ -377,6 +386,13 @@ export const portfolioDataByLang = {
     honors: {
       sectionTitle: "05. Scholarships",
       items: [
+        {
+          year: "2026. 11.",
+          title: "2027 UNLV 해외 연수 프로그램 선발 (SW·AI 융합 분야)",
+          issuer: "대전대학교 SW중심대학사업단",
+          description:
+            "SW·AI 융합 역량 및 학업·프로젝트 성과를 인정받아 미국 네바다주립대학교(UNLV) 해외 연수 및 CES 2027 참관 프로그램 장학생으로 선발.",
+        },
         {
           year: "2026",
           title: "SW중심대학사업단 공식 서포터즈 장학금",
@@ -628,10 +644,10 @@ export const portfolioDataByLang = {
           period: "2026 – 現在",
           role: "メンバー / 開発者 (7期)",
           institution: "日迎（GDGoC 大田大学校チャプター）",
-          lab: "GDGoC",
+          badges: ["GDGoC", "オープンセッション登壇", "Agentic AI"],
           location: "大田、韓国",
           description:
-            "開発者勉強会、協業ソフトウェアエンジニアリングプロジェクト、技術知見共有セミナーへの参加。",
+            "開発者勉強会および協業プロジェクトに参加。'Collect & Create (C&C): Agentic AI' 学内オープンセッション（2026.12）を自ら企画・広報し、Webポートフォリオ制作・デプロイおよびAI自動化ハンズオン講義の講師として登壇。",
         },
         {
           period: "2026 – 現在",
@@ -643,7 +659,7 @@ export const portfolioDataByLang = {
             "コンピュータ工学専攻筆記試験に向けたCSコア科目（データ構造、アルゴリズム、DB等）の復習およびデータ職務資格取得のための定期技術勉強会に参加。",
         },
         {
-          period: "2026",
+          period: "2026.03 – 2026.12",
           role: "公式学生サポーターズ (2期)",
           docLinks: [
             {
@@ -661,6 +677,15 @@ export const portfolioDataByLang = {
           url: "https://www.dju.ac.kr/sw/main.do",
           description:
             "学部SW成果の広報カードニュースおよび技術ブログ制作、学術交流イベントの企画・運営。",
+        },
+        {
+          period: "2026. 11.",
+          role: "国家公認 AICE Associate ブレンディッド教育課程 修了",
+          institution: "大田大学校アンカー事業団",
+          location: "大田、韓国",
+          badges: ["AICE Associate", "データ分析・ML", "AIモデリング"],
+          description:
+            "オンラインVODおよびオフライン集中特講（計25.5時間）を通じてPythonベースのデータ前処理、可視化、機械学習・深層学習モデリングの実践力を習得し、特別試験受験および課程を修了。",
         },
         {
           period: "2026. 06. 29. – 07. 03.",
@@ -683,7 +708,7 @@ export const portfolioDataByLang = {
             "教育部および韓国研究財団が主催する先端分野革新融合大学(COSS)集中教育課程を修了（計15講座 / 計1,350分、22.5時間受講完了）。AI、ビッグデータ、セキュリティ、次世代ネットワーク等の新技術トラック全般を学習し、最新のAIおよびシステムインフラ実務能力を強化。（修了証発行: 2026. 07. 08.）",
         },
         {
-          period: "2026",
+          period: "2026.04 – 2026.12",
           role: "ピアチューター（専攻基礎レベルアップチュータリング - 離散数学）",
           institution: "大田大学校 教授学習開発院（CTL）",
           badges: ["専攻メンター", "離散数学"],
@@ -693,14 +718,14 @@ export const portfolioDataByLang = {
             "基礎離散数学の公式8週間ピアチュータリングプログラムを運営、論理証明および離散構造に関する学部生のメンタリング指導。",
         },
         {
-          period: "2024 – 現在",
+          period: "2025.04 – 現在",
           role: "学生リーダー (3期) & 学部研究員",
           institution: "AIONE 研究室",
           lab: "AIONE Lab",
           location: "大田、韓国",
           url: "https://sites.google.com/view/aionelab/education?authuser=0",
           description:
-            "マルチモーダル Video-to-Audio 生成モデル研究の主導、研究室運営管理およびデータ前処理パイプラインの構築。",
+            "2025年4月に学部研究員として入室し、マルチモーダル Video-to-Audio 生成モデル研究およびデータ前処理パイプラインを構築。2026年3月からは第3期学生リーダーとして研究室の運営を統括。",
         },
         {
           period: "2023 – 2024",
@@ -737,6 +762,13 @@ export const portfolioDataByLang = {
     honors: {
       sectionTitle: "05. Scholarships",
       items: [
+        {
+          year: "2026. 11.",
+          title: "2027 UNLV 海外研修プログラム選抜（SW・AI融合分野）",
+          issuer: "大田大学校 SW中心大学事業団",
+          description:
+            "SW・AI融合の専門性および学業・プロジェクト成果が認められ、米国ネバダ大学ラスベガス校(UNLV)海外研修およびCES 2027視察プログラムの奨学生に選抜。",
+        },
         {
           year: "2026",
           title: "SW事業団公式サポーターズ奨学金",
@@ -987,10 +1019,10 @@ export const portfolioDataByLang = {
           period: "2026 – Present",
           role: "Member / Developer (7th Cohort)",
           institution: "Il-Young (GDGoC Daejeon University Chapter)",
-          lab: "GDGoC",
+          badges: ["GDGoC", "Open Session Speaker", "Agentic AI"],
           location: "Daejeon, Korea",
           description:
-            "Participating in developer study sessions, collaborative software engineering projects, and technical knowledge-sharing seminars.",
+            "Participating in developer study sessions and collaborative projects. Planned and promoted the campus open session 'Collect & Create (C&C): Agentic AI' (Dec 2026), and delivered hands-on lectures as a speaker on web portfolio deployment and AI automation.",
         },
         {
           period: "2026 – Present",
@@ -1002,7 +1034,7 @@ export const portfolioDataByLang = {
             "Participating in regular technical study sessions reviewing core CS fundamentals (data structures, algorithms, databases) and preparing for professional data certifications.",
         },
         {
-          period: "2026",
+          period: "2026.03 – 2026.12",
           role: "Official Student Supporter (2nd Cohort)",
           docLinks: [
             {
@@ -1020,6 +1052,15 @@ export const portfolioDataByLang = {
           url: "https://www.dju.ac.kr/sw/main.do",
           description:
             "Promoted departmental SW milestones by creating technical card news, blog write-ups, and organizing academic outreach initiatives.",
+        },
+        {
+          period: "2026. 11.",
+          role: "Completed National Certified AICE Associate Blended Program",
+          institution: "Daejeon University Anchor Project Group",
+          location: "Daejeon, Korea",
+          badges: ["AICE Associate", "Data Analysis & ML", "AI Modeling"],
+          description:
+            "Acquired practical skills in Python-based data preprocessing, visualization, and machine learning/deep learning modeling through online VOD and offline intensive lectures (25.5 hours total), completing the program and special certification exam.",
         },
         {
           period: "2026. 06. 29. – 07. 03.",
@@ -1042,7 +1083,7 @@ export const portfolioDataByLang = {
             "Completed the advanced intensive training program organized by the Ministry of Education and NRF (15 courses / 1,350 minutes, 22.5 hours total). Strengthened practical AI and infrastructure engineering capabilities across emerging tech tracks including AI, Big Data, Security, and Next-Gen Networks. (Issued: July 08, 2026)",
         },
         {
-          period: "2026",
+          period: "2026.04 – 2026.12",
           role: "Peer Tutor (Major Foundational Level-Up Tutoring - Discrete Mathematics)",
           institution: "Center for Teaching and Learning, Daejeon University",
           badges: ["Peer Tutoring", "Discrete Math"],
@@ -1052,14 +1093,14 @@ export const portfolioDataByLang = {
             "Led an official 8-week peer tutoring program for foundational Discrete Mathematics, mentoring undergraduate peers on logic proofs and discrete structures.",
         },
         {
-          period: "2024 – Present",
+          period: "Apr 2025 – Present",
           role: "Student Lab Leader (3rd Cohort) & Undergraduate Researcher",
           institution: "AIONE Laboratory",
           lab: "AIONE Lab",
           location: "Daejeon, Korea",
           url: "https://sites.google.com/view/aionelab/education?authuser=0",
           description:
-            "Leading research on multimodal video-to-audio generation models, managing lab operations, and constructing data preprocessing pipelines.",
+            "Joined as an undergraduate researcher in April 2025, conducting multimodal video-to-audio generation research and building data preprocessing pipelines; leading lab operations as the 3rd Cohort Student Lab Leader since March 2026.",
         },
         {
           period: "2023 – 2024",
@@ -1096,6 +1137,13 @@ export const portfolioDataByLang = {
     honors: {
       sectionTitle: "05. Scholarships",
       items: [
+        {
+          year: "2026. 11.",
+          title: "Selected for 2027 UNLV Overseas Training Program (SW & AI Convergence)",
+          issuer: "SW University Project Group, Daejeon University",
+          description:
+            "Selected as a scholarship recipient for the University of Nevada, Las Vegas (UNLV) overseas training and CES 2027 observation program in recognition of SW/AI convergence capabilities and project achievements.",
+        },
         {
           year: "2026",
           title: "SW Project Group Official Supporter Scholarship",
