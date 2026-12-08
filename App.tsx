@@ -137,6 +137,9 @@ export interface ProjectItem {
   badges?: string[];
   githubUrl?: string;
   githubLabel?: string;
+  inquiryLabel?: string;
+  inquiryNote?: string;
+  inquiryUrl?: string;
 }
 
 export interface FeaturedAwardMedia {
@@ -458,6 +461,17 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026. 11.",
+          title: "패널가드 (Panel Guard)",
+          description:
+            "샌드위치 패널 내부 화재의 급속 확산 문제를 해결하기 위한 TBM(터널보링머신) 원리 응용 드릴링 진입형 화재 대응 로봇 시스템 기획·설계. ESP32·IMU 센서 기반 자세·궤적 제어 및 온도 감응형 튜브 소화기 삽입 솔루션을 제안하여 초중고대 연합 창업경진대회 대학부 최우수상 수상.",
+          badges: ["TBM Drilling", "ESP32", "IMU Control", "ROS2 / micro-ROS", "Fire Safety"],
+          inquiryLabel: "상세 자료 문의 (Confidential)",
+          inquiryUrl: "mailto:och7905@naver.com?subject=%5B%EB%AC%B8%EC%9D%98%5D%20%ED%8C%A8%EB%84%90%EA%B0%80%EB%93%9C(Panel%20Guard)%20%EC%83%81%EC%84%B8%20%EC%9E%90%EB%A3%8C%20%EC%9A%94%EC%B2%AD",
+          inquiryNote:
+            "※ 창업 아이템 보안 및 지식재산권 보호를 위해 상세 기획서와 설계 자료는 비공개로 운영되며, 관련 문의는 연락처로 요청해 주시기 바랍니다.",
+        },
+        {
+          period: "2026. 11.",
           title: "소상공인 AI 마케팅 콘텐츠 자동 생성 웹 프로토타입",
           description:
             "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지 우수상 수상작. 소상공인의 온라인 홍보·광고 문구 및 SNS 콘텐츠 제작을 자동화하는 생성형 AI 웹 서비스 구현.",
@@ -578,7 +592,7 @@ export const portfolioDataByLang = {
           award: "최우수상 (대전대학교 총장상)",
           organizer: "대전대학교 앵커사업단 · SW중심대학사업단",
           description:
-            "지역사회 및 산업 현장의 문제를 해결하는 AI·SW 기반 기술 창업 비즈니스 모델 기획 및 프로토타입 설계·발표 평가를 주도하여 대학부 최우수상(총장상) 수상.",
+            "샌드위치 패널 내부 화재 대응 드릴링 로봇 시스템 '패널가드(Panel Guard)'의 기술 창업 비즈니스 모델 기획 및 시스템 설계·발표 평가를 주도하여 대학부 최우수상(총장상) 수상.",
           links: [
             {
               label: "공식 상장 사본 (PDF 업로드 예정)",
@@ -934,6 +948,17 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026. 11.",
+          title: "パネルガード (Panel Guard)",
+          description:
+            "サンドイッチパネル内部の急速な火災延焼に対応するため、TBM（トンネルボーリングマシン）原理を応用した穿孔進入型消火ロボットシステムを企画・設計。ESP32・IMUセンサーによる姿勢・軌跡制御および感熱チューブ消火器挿入ソリューションを提案し、小中高大連合創業コンテスト大学部最優秀賞を受賞。",
+          badges: ["TBM Drilling", "ESP32", "IMU Control", "ROS2 / micro-ROS", "Fire Safety"],
+          inquiryLabel: "詳細はお問い合わせください（非公開）",
+          inquiryUrl: "mailto:och7905@naver.com?subject=Panel%20Guard%20Inquiry",
+          inquiryNote:
+            "※ 知的財産および事業化保護のため、詳細な企画書・設計資料は非公開としております。お問い合わせは連絡先までご連絡ください。",
+        },
+        {
+          period: "2026. 11.",
           title: "小規模事業者向け AI マーケティングコンテンツ自動生成 Webプロトタイプ",
           description:
             "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ優秀賞受賞作。小規模事業者のオンライン広報・広告文およびSNSコンテンツ制作を自動化する生成AI Webサービスを実装。",
@@ -1053,7 +1078,7 @@ export const portfolioDataByLang = {
           award: "最優秀賞（大田大学校総長賞）",
           organizer: "大田大学校アンカー事業団・SW中心大学事業団",
           description:
-            "地域社会および産業現場の課題を解決するAI・SWベースの技術創業ビジネスモデルの企画およびプロトタイプ設計・発表評価を主導し、大学部最優秀賞（総長賞）を受賞。",
+            "サンドイッチパネル内部火災対応の穿孔進入型ロボットシステム『パネルガード (Panel Guard)』の技術創業ビジネスモデル企画およびシステム設計・発表評価を主導し、大学部最優秀賞（総長賞）を受賞。",
           links: [
             {
               label: "公式賞状（PDFアップロード予定）",
@@ -1409,6 +1434,17 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026. 11.",
+          title: "Panel Guard (패널가드)",
+          description:
+            "Conceptualized and designed a TBM-inspired drilling entry robot system for interior sandwich-panel fire suppression, featuring ESP32/IMU-based attitude/trajectory control and thermal tube extinguisher insertion. Won Grand Excellence Award (University Division) at the Joint Elementary-to-University Startup Competition.",
+          badges: ["TBM Drilling", "ESP32", "IMU Control", "ROS2 / micro-ROS", "Fire Safety"],
+          inquiryLabel: "Inquire for Details (Confidential)",
+          inquiryUrl: "mailto:och7905@naver.com?subject=Panel%20Guard%20Inquiry",
+          inquiryNote:
+            "※ Detailed business/technical documentation is kept confidential for IP and commercialization protection; please reach out via contact for inquiries.",
+        },
+        {
+          period: "2026. 11.",
           title: "AI Marketing Content Auto-Generation Web Prototype for SMBs",
           description:
             "Excellence Award winner at the 2026 DSC Shared University AI Practical Project Challenge. Built a generative AI web service automating online promotional copy and SNS content for small businesses.",
@@ -1529,7 +1565,7 @@ export const portfolioDataByLang = {
           award: "Excellence Award (President's Award)",
           organizer: "Daejeon University Anchor Project Group & SW University Project Group",
           description:
-            "Led business model planning, prototype design, and pitch evaluation for an AI/SW-based technology startup addressing regional and industrial challenges, winning the University Division Excellence Award (President's Award).",
+            "Led business model planning, system architecture design, and pitch evaluation for 'Panel Guard', a TBM-inspired drilling fire-suppression robot system, winning the University Division Excellence Award (President's Award).",
           links: [
             {
               label: "Official Certificate (PDF Coming Soon)",
@@ -1875,6 +1911,14 @@ export function PrintableCV({
                   <p className="text-[9.5px] text-zinc-600 mt-0.5">
                     {proj.githubUrl.replace(/^https?:\/\//, "")}
                   </p>
+                )}
+                {proj.inquiryLabel && (
+                  <p className="text-[9.5px] font-semibold text-zinc-700 mt-0.5">
+                    {proj.inquiryLabel} · och7905@naver.com
+                  </p>
+                )}
+                {proj.inquiryNote && (
+                  <p className="text-[9px] text-zinc-600 mt-0.5 leading-snug">{proj.inquiryNote}</p>
                 )}
               </div>
             </div>
@@ -2955,19 +2999,36 @@ export default function AcademicPortfolio() {
                       <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-400 leading-relaxed pt-0.5 font-normal">
                         {proj.description}
                       </p>
-                      {proj.githubUrl && (
+                      {(proj.githubUrl || proj.inquiryLabel) && (
                         <div className="pt-2 flex flex-wrap items-center gap-2">
-                          <a
-                            href={proj.githubUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-700/80 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/70 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
-                          >
-                            <GithubIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
-                            <span>{proj.githubLabel || "GitHub"}</span>
-                            <ExternalLink className="w-3 h-3 opacity-60 group-hover/chip:opacity-100 transition-opacity" />
-                          </a>
+                          {proj.githubUrl && (
+                            <a
+                              href={proj.githubUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-700/80 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/70 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
+                            >
+                              <GithubIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
+                              <span>{proj.githubLabel || "GitHub"}</span>
+                              <ExternalLink className="w-3 h-3 opacity-60 group-hover/chip:opacity-100 transition-opacity" />
+                            </a>
+                          )}
+                          {proj.inquiryLabel && (
+                            <a
+                              href={proj.inquiryUrl || "mailto:och7905@naver.com"}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
+                            >
+                              <Mail className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
+                              <span>{proj.inquiryLabel}</span>
+                              <ExternalLink className="w-3 h-3 opacity-60 group-hover/chip:opacity-100 transition-opacity" />
+                            </a>
+                          )}
                         </div>
+                      )}
+                      {proj.inquiryNote && (
+                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 pt-1 leading-relaxed">
+                          {proj.inquiryNote}
+                        </p>
                       )}
                     </div>
                   </div>
