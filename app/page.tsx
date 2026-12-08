@@ -409,6 +409,15 @@ export const portfolioDataByLang = {
       items: [
         {
           period: "2026",
+          title: "code-mentor-guard",
+          description:
+            "AI 생성 코드의 단순 복붙을 막고, 구조·파일 연결관계 분석과 퀴즈·직접 수정 과제로 자기주도 학습을 유도하는 AI 코딩 멘토 스킬 쇼케이스.",
+          badges: ["Python", "AI Coding Mentor", "Skill Guardrail"],
+          githubUrl: "https://github.com/och7905/code-mentor-guard-showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026",
           title: "algo-pulse",
           description:
             "실전 데스크톱 애플리케이션 아키텍처와 자동화된 데이터·AI 분석 파이프라인을 통합 구현한 쇼케이스 프로젝트.",
@@ -898,6 +907,15 @@ export const portfolioDataByLang = {
       items: [
         {
           period: "2026",
+          title: "code-mentor-guard",
+          description:
+            "AI生成コードの単純なコピペを防ぎ、構造・依存関係の分析とクイズ・直接修正課題によって自己主導学習を促すAIコーディングメンタースキルのショーケース。",
+          badges: ["Python", "AI Coding Mentor", "Skill Guardrail"],
+          githubUrl: "https://github.com/och7905/code-mentor-guard-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
           title: "algo-pulse",
           description:
             "実践的なデスクトップアプリケーションアーキテクチャと自動化されたデータ・AI分析パイプラインを統合実装したショーケースプロジェクト。",
@@ -1384,6 +1402,15 @@ export const portfolioDataByLang = {
     projects: {
       sectionTitle: "04. Projects",
       items: [
+        {
+          period: "2026",
+          title: "code-mentor-guard",
+          description:
+            "AI coding mentor skill showcase that prevents blind copy-pasting of generated code and guides self-directed learning through structure/dependency analysis, quizzes, and direct user edits.",
+          badges: ["Python", "AI Coding Mentor", "Skill Guardrail"],
+          githubUrl: "https://github.com/och7905/code-mentor-guard-showcase",
+          githubLabel: "GitHub",
+        },
         {
           period: "2026",
           title: "algo-pulse",
