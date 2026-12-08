@@ -441,9 +441,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "관련 보도기사 (업로드 예정)",
-              url: "#",
-              disabled: true,
+              label: "관련 보도기사",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555728&bbsId=2679&mi=7049",
               isExternal: true,
             },
           ],
@@ -463,9 +462,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "관련 보도기사 (업로드 예정)",
-              url: "#",
-              disabled: true,
+              label: "관련 보도기사",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
               isExternal: true,
             },
           ],
@@ -492,18 +490,8 @@ export const portfolioDataByLang = {
           ],
           links: [
             {
-              label: "뉴스1 보도기사",
-              url: "https://n.news.naver.com/article/421/0009266197?sid=102",
-              isExternal: true,
-            },
-            {
-              label: "한국대학신문",
-              url: "https://news.unn.net/news/articleView.html?idxno=599809",
-              isExternal: true,
-            },
-            {
-              label: "충남일보",
-              url: "http://www.chungnamilbo.co.kr/news/articleView.html?idxno=918410",
+              label: "관련 보도기사",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555184&bbsId=2679&mi=7049",
               isExternal: true,
             },
             {
@@ -816,9 +804,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "関連報道記事（公開予定）",
-              url: "#",
-              disabled: true,
+              label: "関連報道記事",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555728&bbsId=2679&mi=7049",
               isExternal: true,
             },
           ],
@@ -838,9 +825,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "関連報道記事（公開予定）",
-              url: "#",
-              disabled: true,
+              label: "関連報道記事",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
               isExternal: true,
             },
           ],
@@ -867,18 +853,8 @@ export const portfolioDataByLang = {
           ],
           links: [
             {
-              label: "News1 報道記事",
-              url: "https://n.news.naver.com/article/421/0009266197?sid=102",
-              isExternal: true,
-            },
-            {
-              label: "韓国大学新聞",
-              url: "https://news.unn.net/news/articleView.html?idxno=599809",
-              isExternal: true,
-            },
-            {
-              label: "忠南日報",
-              url: "http://www.chungnamilbo.co.kr/news/articleView.html?idxno=918410",
+              label: "関連報道記事",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555184&bbsId=2679&mi=7049",
               isExternal: true,
             },
             {
@@ -1193,9 +1169,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "Press Article (Coming Soon)",
-              url: "#",
-              disabled: true,
+              label: "Press Article",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555728&bbsId=2679&mi=7049",
               isExternal: true,
             },
           ],
@@ -1215,9 +1190,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "Press Article (Coming Soon)",
-              url: "#",
-              disabled: true,
+              label: "Press Article",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
               isExternal: true,
             },
           ],
@@ -1244,18 +1218,8 @@ export const portfolioDataByLang = {
           ],
           links: [
             {
-              label: "News1 Press Article",
-              url: "https://n.news.naver.com/article/421/0009266197?sid=102",
-              isExternal: true,
-            },
-            {
-              label: "UNN Press Article",
-              url: "https://news.unn.net/news/articleView.html?idxno=599809",
-              isExternal: true,
-            },
-            {
-              label: "Chungnam Ilbo",
-              url: "http://www.chungnamilbo.co.kr/news/articleView.html?idxno=918410",
+              label: "Press Article",
+              url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555184&bbsId=2679&mi=7049",
               isExternal: true,
             },
             {
