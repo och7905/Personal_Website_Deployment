@@ -417,7 +417,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub 보기",
         },
         {
-          period: "2026",
+          period: "2026.12.09",
           title: "algo-pulse",
           description:
             "실전 데스크톱 애플리케이션 아키텍처와 자동화된 데이터·AI 분석 파이프라인을 통합 구현한 쇼케이스 프로젝트.",
@@ -426,7 +426,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub 보기",
         },
         {
-          period: "2026",
+          period: "2026.12.08",
           title: "docu-pilot",
           description:
             "비전공자를 위한 AI 기반 Word(.docx)·PPT(.pptx) 문서 자동화 데스크톱 앱. 로컬 LLM(Ollama) 및 외부 API 하이브리드 구조와 스마트 표 양식 자동 채우기 구현.",
@@ -435,7 +435,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub 보기",
         },
         {
-          period: "2026",
+          period: "2026.12.07",
           title: "privacy-guard-ai",
           description:
             "온디바이스 AI 및 컴퓨터 비전 기술을 활용하여 민감한 개인정보를 외부 서버 전송 없이 로컬에서 안전하게 탐지·비식별화하는 데스크톱 애플리케이션.",
@@ -444,16 +444,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub 보기",
         },
         {
-          period: "2026",
-          title: "AIONE LAB 공식 포털 & 지원 시스템",
-          description:
-            "대전대학교 컴퓨터공학과 AI 연구실(AIONE LAB) 공식 웹사이트 구축 및 실시간 글자 수 카운터·로컬 자동 저장·Formspree 연동·PDF 자동 생성 지원서 시스템 개발.",
-          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
-          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
-          githubLabel: "GitHub 보기",
-        },
-        {
-          period: "2026",
+          period: "2026.12.02",
           title: "AGV/OHT 멀티모달 예지보전 프로토타입",
           description:
             "산업용 무인운반차(AGV/OHT)의 시계열 센서 데이터와 열화상 이미지를 결합해 설비 이상 징후를 조기 탐지하는 멀티모달 예지보전 AI 모델 프로토타입.",
@@ -462,16 +453,43 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub 보기",
         },
         {
-          period: "2025 – 2026",
-          title: "Vision-UP (Video-to-Audio 생성 연구)",
+          period: "2026.12.01",
+          title: "오픈소스 웹 포트폴리오 템플릿",
           description:
-            "무음 영상의 시각적 맥락을 분석해 프레임과 동기화된 효과음 및 오디오를 생성하는 멀티모달 생성 AI 연구 및 대규모 오디오-비디오 데이터 전처리 파이프라인 구축.",
-          badges: ["Python", "Deep Learning", "Multimodal"],
-          githubUrl: "https://github.com/och7905/Vision-UP",
+            "GDGoC 대전대학교 오픈 세션('Collect & Create: Agentic AI') 참가자 실습을 위해 제작·배포한 누구나 손쉽게 커스터마이징 가능한 웹 포트폴리오 템플릿.",
+          badges: ["HTML/CSS/JS", "Open Source"],
+          githubUrl: "https://github.com/och7905/portfolio-template",
           githubLabel: "GitHub 보기",
         },
         {
-          period: "2026. 11.",
+          period: "2026.10.29 ~ 2026.10.30",
+          title: "소상공인 AI 마케팅 콘텐츠 자동 생성 웹 프로토타입",
+          description:
+            "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지 우수상 수상작. 소상공인의 온라인 홍보·광고 문구 및 SNS 콘텐츠 제작을 자동화하는 생성형 AI 웹 서비스 구현.",
+          badges: ["TypeScript", "Generative AI", "Web"],
+          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026.10.26 ~",
+          title: "다국어 개인 학술·개발 포트폴리오 웹사이트",
+          description:
+            "한국어·영어·일본어(KO/EN/JA) 지원, 다크/라이트 테마 전환, 인쇄용 표준 CV 출력 및 SEO·구조화된 데이터(JSON-LD)를 적용한 개인 아카이브 웹 애플리케이션.",
+          badges: ["React", "TypeScript", "SEO"],
+          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026.10.09",
+          title: "AIONE LAB 공식 포털 & 지원 시스템",
+          description:
+            "대전대학교 컴퓨터공학과 AI 연구실(AIONE LAB) 공식 웹사이트 구축 및 실시간 글자 수 카운터·로컬 자동 저장·Formspree 연동·PDF 자동 생성 지원서 시스템 개발.",
+          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
+          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026.10.01",
           title: "패널가드 (Panel Guard)",
           description:
             "샌드위치 패널 내부 화재의 급속 확산 문제를 해결하기 위한 TBM(터널보링머신) 원리 응용 드릴링 진입형 화재 대응 로봇 시스템 기획·설계. ESP32·IMU 센서 기반 자세·궤적 제어 및 온도 감응형 튜브 소화기 삽입 솔루션을 제안하여 초중고대 연합 창업경진대회 대학부 최우수상 수상.",
@@ -482,39 +500,21 @@ export const portfolioDataByLang = {
             "※ 창업 아이템 보안 및 지식재산권 보호를 위해 상세 기획서와 설계 자료는 비공개로 운영되며, 관련 문의는 연락처로 요청해 주시기 바랍니다.",
         },
         {
-          period: "2026. 11.",
-          title: "소상공인 AI 마케팅 콘텐츠 자동 생성 웹 프로토타입",
+          period: "2026.8.18 ~",
+          title: "Vision-UP (Video-to-Audio 생성 연구)",
           description:
-            "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지 우수상 수상작. 소상공인의 온라인 홍보·광고 문구 및 SNS 콘텐츠 제작을 자동화하는 생성형 AI 웹 서비스 구현.",
-          badges: ["TypeScript", "Generative AI", "Web"],
-          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+            "무음 영상의 시각적 맥락을 분석해 프레임과 동기화된 효과음 및 오디오를 생성하는 멀티모달 생성 AI 연구 및 대규모 오디오-비디오 데이터 전처리 파이프라인 구축.",
+          badges: ["Python", "Deep Learning", "Multimodal"],
+          githubUrl: "https://github.com/och7905/Vision-UP",
           githubLabel: "GitHub 보기",
         },
         {
-          period: "2026",
-          title: "다국어 개인 학술·개발 포트폴리오 웹사이트",
-          description:
-            "한국어·영어·일본어(KO/EN/JA) 지원, 다크/라이트 테마 전환, 인쇄용 표준 CV 출력 및 SEO·구조화된 데이터(JSON-LD)를 적용한 개인 아카이브 웹 애플리케이션.",
-          badges: ["React", "TypeScript", "SEO"],
-          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
-          githubLabel: "GitHub 보기",
-        },
-        {
-          period: "2026",
+          period: "2026.07.13",
           title: "스마트 학습 집중력 케어 AIoT 시스템",
           subtitle: "Smart Study-Focus AIoT System",
           description:
             "Arduino UNO R4 WiFi와 oneM2M(Mobius) 표준 IoT 플랫폼을 연동해 학습자의 자세와 주변 환경 데이터를 실시간 수집·분석하는 AIoT 케어 서비스.",
           badges: ["C++", "Arduino", "oneM2M", "Python"],
-        },
-        {
-          period: "2026. 12.",
-          title: "오픈소스 웹 포트폴리오 템플릿",
-          description:
-            "GDGoC 대전대학교 오픈 세션('Collect & Create: Agentic AI') 참가자 실습을 위해 제작·배포한 누구나 손쉽게 커스터마이징 가능한 웹 포트폴리오 템플릿.",
-          badges: ["HTML/CSS/JS", "Open Source"],
-          githubUrl: "https://github.com/och7905/portfolio-template",
-          githubLabel: "GitHub 보기",
         },
       ],
     },
@@ -915,7 +915,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
+          period: "2026.12.09",
           title: "algo-pulse",
           description:
             "実践的なデスクトップアプリケーションアーキテクチャと自動化されたデータ・AI分析パイプラインを統合実装したショーケースプロジェクト。",
@@ -924,7 +924,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
+          period: "2026.12.08",
           title: "docu-pilot",
           description:
             "非エンジニア向けのAIベースWord(.docx)・PPT(.pptx)文書自動化デスクトップアプリ。ローカルLLM(Ollama)と外部APIのハイブリッド構成およびスマート表テンプレート自動入力を実装。",
@@ -933,7 +933,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
+          period: "2026.12.07",
           title: "privacy-guard-ai",
           description:
             "オンデバイスAIおよびコンピュータビジョン技術を活用し、機密個人情報を外部サーバーへ送信せずローカル環境で安全に検出・非識別化するデスクトップアプリケーション。",
@@ -942,16 +942,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
-          title: "AIONE LAB 公式ポータル & 応募システム",
-          description:
-            "大田大学校コンピュータ工学科 AI研究室(AIONE LAB)公式Webサイト構築、およびリアルタイム文字数カウンター・ローカル自動保存・Formspree連携・PDF自動生成応募フォームシステムを開発。",
-          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
-          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
-          githubLabel: "GitHub",
-        },
-        {
-          period: "2026",
+          period: "2026.12.02",
           title: "AGV/OHT マルチモーダル予知保全プロトタイプ",
           description:
             "産業用無人搬送車(AGV/OHT)の時系列センサーデータと熱画像データを融合し、設備の異常兆候を早期検知するマルチモーダル予知保全AIモデルプロトタイプ。",
@@ -960,16 +951,43 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2025 – 2026",
-          title: "Vision-UP (Video-to-Audio 生成研究)",
+          period: "2026.12.01",
+          title: "オープンソース Webポートフォリオテンプレート",
           description:
-            "無音映像の視覚的文脈を解析しフレームと同期した効果音・オーディオを生成するマルチモーダル生成AI研究、および大規模オーディオ・ビデオデータ前処理パイプラインの構築。",
-          badges: ["Python", "Deep Learning", "Multimodal"],
-          githubUrl: "https://github.com/och7905/Vision-UP",
+            "GDGoC大田大学校オープンセッション('Collect & Create: Agentic AI')参加者のハンズオン演習向けに制作・公開した、誰でも容易にカスタマイズ可能なWebポートフォリオテンプレート。",
+          badges: ["HTML/CSS/JS", "Open Source"],
+          githubUrl: "https://github.com/och7905/portfolio-template",
           githubLabel: "GitHub",
         },
         {
-          period: "2026. 11.",
+          period: "2026.10.29 ~ 2026.10.30",
+          title: "小規模事業者向け AI マーケティングコンテンツ自動生成 Webプロトタイプ",
+          description:
+            "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ優秀賞受賞作。小規模事業者のオンライン広報・広告文およびSNSコンテンツ制作を自動化する生成AI Webサービスを実装。",
+          badges: ["TypeScript", "Generative AI", "Web"],
+          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.10.26 ~",
+          title: "多言語対応 個人学術・開発ポートフォリオ Webサイト",
+          description:
+            "韓国語・英語・日本語(KO/EN/JA)対応、ダーク/ライトテーマ切替、印刷用標準CV出力およびSEO・構造化データ(JSON-LD)を実装した個人アーカイブWebアプリケーション。",
+          badges: ["React", "TypeScript", "SEO"],
+          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.10.09",
+          title: "AIONE LAB 公式ポータル & 応募システム",
+          description:
+            "大田大学校コンピュータ工学科 AI研究室(AIONE LAB)公式Webサイト構築、およびリアルタイム文字数カウンター・ローカル自動保存・Formspree連携・PDF自動生成応募フォームシステムを開発。",
+          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
+          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.10.01",
           title: "パネルガード (Panel Guard)",
           description:
             "サンドイッチパネル内部の急速な火災延焼に対応するため、TBM（トンネルボーリングマシン）原理を応用した穿孔進入型消火ロボットシステムを企画・設計。ESP32・IMUセンサーによる姿勢・軌跡制御および感熱チューブ消火器挿入ソリューションを提案し、小中高大連合創業コンテスト大学部最優秀賞を受賞。",
@@ -980,39 +998,21 @@ export const portfolioDataByLang = {
             "※ 知的財産および事業化保護のため、詳細な企画書・設計資料は非公開としております。お問い合わせは連絡先までご連絡ください。",
         },
         {
-          period: "2026. 11.",
-          title: "小規模事業者向け AI マーケティングコンテンツ自動生成 Webプロトタイプ",
+          period: "2026.8.18 ~",
+          title: "Vision-UP (Video-to-Audio 生成研究)",
           description:
-            "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ優秀賞受賞作。小規模事業者のオンライン広報・広告文およびSNSコンテンツ制作を自動化する生成AI Webサービスを実装。",
-          badges: ["TypeScript", "Generative AI", "Web"],
-          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+            "無音映像の視覚的文脈を解析しフレームと同期した効果音・オーディオを生成するマルチモーダル生成AI研究、および大規模オーディオ・ビデオデータ前処理パイプラインの構築。",
+          badges: ["Python", "Deep Learning", "Multimodal"],
+          githubUrl: "https://github.com/och7905/Vision-UP",
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
-          title: "多言語対応 個人学術・開発ポートフォリオ Webサイト",
-          description:
-            "韓国語・英語・日本語(KO/EN/JA)対応、ダーク/ライトテーマ切替、印刷用標準CV出力およびSEO・構造化データ(JSON-LD)を実装した個人アーカイブWebアプリケーション。",
-          badges: ["React", "TypeScript", "SEO"],
-          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
-          githubLabel: "GitHub",
-        },
-        {
-          period: "2026",
+          period: "2026.07.13",
           title: "スマート学習集中力ケア AIoT システム",
           subtitle: "Smart Study-Focus AIoT System",
           description:
             "Arduino UNO R4 WiFiとoneM2M(Mobius)標準IoTプラットフォームを連携し、学習者の姿勢と周辺環境データをリアルタイム収集・分析するAIoTケアサービス。",
           badges: ["C++", "Arduino", "oneM2M", "Python"],
-        },
-        {
-          period: "2026. 12.",
-          title: "オープンソース Webポートフォリオテンプレート",
-          description:
-            "GDGoC大田大学校オープンセッション('Collect & Create: Agentic AI')参加者のハンズオン演習向けに制作・公開した、誰でも容易にカスタマイズ可能なWebポートフォリオテンプレート。",
-          badges: ["HTML/CSS/JS", "Open Source"],
-          githubUrl: "https://github.com/och7905/portfolio-template",
-          githubLabel: "GitHub",
         },
       ],
     },
@@ -1412,7 +1412,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
+          period: "2026.12.09",
           title: "algo-pulse",
           description:
             "Showcase project integrating practical desktop application architecture with automated data processing and AI analytics pipelines.",
@@ -1421,7 +1421,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
+          period: "2026.12.08",
           title: "docu-pilot",
           description:
             "AI-powered Word (.docx) & PPT (.pptx) document automation desktop app for non-developers. Features a hybrid local LLM (Ollama) + external API architecture and smart table template auto-filling.",
@@ -1430,7 +1430,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
+          period: "2026.12.07",
           title: "privacy-guard-ai",
           description:
             "On-device AI and computer vision desktop application that detects and de-identifies sensitive personal information locally without external server transmission.",
@@ -1439,16 +1439,7 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
-          title: "AIONE LAB Official Portal & Application System",
-          description:
-            "Built the official website for Daejeon University's AIONE LAB and engineered a recruitment application system with real-time character counting, local auto-save, Formspree integration, and PDF export.",
-          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
-          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
-          githubLabel: "GitHub",
-        },
-        {
-          period: "2026",
+          period: "2026.12.02",
           title: "AGV/OHT Multimodal Predictive Maintenance Prototype",
           description:
             "Multimodal anomaly detection and predictive maintenance AI model prototype combining time-series sensor telemetry with thermal imaging for industrial AGVs and OHTs.",
@@ -1457,16 +1448,43 @@ export const portfolioDataByLang = {
           githubLabel: "GitHub",
         },
         {
-          period: "2025 – 2026",
-          title: "Vision-UP (Video-to-Audio Generation Research)",
+          period: "2026.12.01",
+          title: "Open-Source Web Portfolio Template",
           description:
-            "Multimodal generative AI research synthesizing synchronized sound effects and audio from silent video visual context, supported by a large-scale audio-video preprocessing pipeline.",
-          badges: ["Python", "Deep Learning", "Multimodal"],
-          githubUrl: "https://github.com/och7905/Vision-UP",
+            "Customizable web portfolio template created and open-sourced for hands-on participant practice at the GDGoC Daejeon University open session ('Collect & Create: Agentic AI').",
+          badges: ["HTML/CSS/JS", "Open Source"],
+          githubUrl: "https://github.com/och7905/portfolio-template",
           githubLabel: "GitHub",
         },
         {
-          period: "2026. 11.",
+          period: "2026.10.29 ~ 2026.10.30",
+          title: "AI Marketing Content Auto-Generation Web Prototype for SMBs",
+          description:
+            "Excellence Award winner at the 2026 DSC Shared University AI Practical Project Challenge. Built a generative AI web service automating online promotional copy and SNS content for small businesses.",
+          badges: ["TypeScript", "Generative AI", "Web"],
+          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.10.26 ~",
+          title: "Multilingual Academic & Developer Portfolio Website",
+          description:
+            "Personal archive web application featuring KO/EN/JA localization, dark/light theme switching, print-ready A4 standard CV generation, and SEO with structured JSON-LD metadata.",
+          badges: ["React", "TypeScript", "SEO"],
+          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.10.09",
+          title: "AIONE LAB Official Portal & Application System",
+          description:
+            "Built the official website for Daejeon University's AIONE LAB and engineered a recruitment application system with real-time character counting, local auto-save, Formspree integration, and PDF export.",
+          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
+          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.10.01",
           title: "Panel Guard (패널가드)",
           description:
             "Conceptualized and designed a TBM-inspired drilling entry robot system for interior sandwich-panel fire suppression, featuring ESP32/IMU-based attitude/trajectory control and thermal tube extinguisher insertion. Won Grand Excellence Award (University Division) at the Joint Elementary-to-University Startup Competition.",
@@ -1477,38 +1495,20 @@ export const portfolioDataByLang = {
             "※ Detailed business/technical documentation is kept confidential for IP and commercialization protection; please reach out via contact for inquiries.",
         },
         {
-          period: "2026. 11.",
-          title: "AI Marketing Content Auto-Generation Web Prototype for SMBs",
+          period: "2026.8.18 ~",
+          title: "Vision-UP (Video-to-Audio Generation Research)",
           description:
-            "Excellence Award winner at the 2026 DSC Shared University AI Practical Project Challenge. Built a generative AI web service automating online promotional copy and SNS content for small businesses.",
-          badges: ["TypeScript", "Generative AI", "Web"],
-          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+            "Multimodal generative AI research synthesizing synchronized sound effects and audio from silent video visual context, supported by a large-scale audio-video preprocessing pipeline.",
+          badges: ["Python", "Deep Learning", "Multimodal"],
+          githubUrl: "https://github.com/och7905/Vision-UP",
           githubLabel: "GitHub",
         },
         {
-          period: "2026",
-          title: "Multilingual Academic & Developer Portfolio Website",
-          description:
-            "Personal archive web application featuring KO/EN/JA localization, dark/light theme switching, print-ready A4 standard CV generation, and SEO with structured JSON-LD metadata.",
-          badges: ["React", "TypeScript", "SEO"],
-          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
-          githubLabel: "GitHub",
-        },
-        {
-          period: "2026",
+          period: "2026.07.13",
           title: "Smart Study-Focus AIoT System",
           description:
             "AIoT care service integrating Arduino UNO R4 WiFi with the oneM2M (Mobius) standard IoT platform to monitor learner posture and ambient environment in real time.",
           badges: ["C++", "Arduino", "oneM2M", "Python"],
-        },
-        {
-          period: "2026. 12.",
-          title: "Open-Source Web Portfolio Template",
-          description:
-            "Customizable web portfolio template created and open-sourced for hands-on participant practice at the GDGoC Daejeon University open session ('Collect & Create: Agentic AI').",
-          badges: ["HTML/CSS/JS", "Open Source"],
-          githubUrl: "https://github.com/och7905/portfolio-template",
-          githubLabel: "GitHub",
         },
       ],
     },
