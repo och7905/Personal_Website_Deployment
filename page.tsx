@@ -13,6 +13,7 @@ import {
   Award,
   Trophy,
   Code2,
+  FolderGit2,
   ExternalLink,
   Users,
   User,
@@ -126,6 +127,16 @@ export interface ExperienceItem {
   description: string;
 }
 
+export interface ProjectItem {
+  period: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  badges?: string[];
+  githubUrl?: string;
+  githubLabel?: string;
+}
+
 export interface FeaturedAwardMedia {
   src: string;
   caption: string;
@@ -229,6 +240,7 @@ export const portfolioDataByLang = {
       { id: "about", label: "소개" },
       { id: "education", label: "학력" },
       { id: "experience", label: "경력 및 활동" },
+      { id: "projects", label: "프로젝트" },
       { id: "publications", label: "연구 논문" },
       { id: "honors", label: "장학 내역" },
       { id: "competitions", label: "대회 및 해커톤" },
@@ -265,22 +277,46 @@ export const portfolioDataByLang = {
       sectionTitle: "03. Experience",
       items: [
         {
-          period: "2026 – 현재",
-          role: "멤버 / 개발자 (7기)",
-          institution: "일영 (GDGoC 대전대학교 챕터)",
+          period: "2026.03 – 2026.12",
+          role: "오픈 세션 기획·연사 및 멤버 (일영 7기)",
+          institution: "GDGoC 대전대학교 (일영 7기)",
           badges: ["GDGoC", "오픈 세션 연사", "Agentic AI"],
           location: "대전",
           description:
             "개발자 스터디 및 협업 프로젝트 참여. 'Collect & Create (C&C): Agentic AI' 교내 오픈 세션(2026.12)을 직접 기획·홍보하고, 웹 포트폴리오 제작·배포 및 AI 자동화 실습 강의를 연사로 진행.",
         },
         {
-          period: "2026 – 현재",
-          role: "스터디원 (1기)",
-          institution: "공동 (CS 전공 역량 및 직무 스터디)",
-          badges: ["CS 기초 스터디", "데이터 자격증"],
+          period: "2026. 11.",
+          role: "국가공인 AICE Associate 블렌디드 교육과정 수료",
+          institution: "대전대학교 앵커사업단",
           location: "대전",
+          badges: ["AICE Associate", "데이터 분석·ML", "AI 모델링"],
           description:
-            "컴퓨터공학 전공 필기 대비 CS 핵심 과목(자료구조, 알고리즘, 데이터베이스 등) 복습 및 데이터 직무 자격증 취득을 위한 정기 기술 스터디 진행.",
+            "온라인 VOD 및 오프라인 집중 특강(총 25.5시간)을 통해 Python 기반 데이터 전처리, 시각화, 머신러닝·딥러닝 모델링 역량을 습득하고 특별시험 응시 및 과정 수료.",
+        },
+        {
+          period: "2026. 06. 29. – 07. 03.",
+          role: "제5회 CO-Week Academy 첨단분야 교육과정 수료",
+          institution: "한국연구재단(NRF) & COSS 사업단 협의회",
+          certNo: "제 2026-2795호",
+          location: "대한민국",
+          badges: ["Amazon Bedrock RAG", "LLM 보안", "AI-IoT", "결측 데이터 분석"],
+          docLink: {
+            label: "공식 수료증 원본 (PDF)",
+            url: "/docs/coss_certificate.pdf",
+          },
+          description:
+            "교육부 및 한국연구재단이 주관하는 첨단분야 혁신융합대학(COSS) 집중 교육과정 이수 (총 15개 강좌 / 총 1,350분, 22.5시간 수강 완료). AI, 빅데이터, 보안, 차세대 네트워크 등 신기술 트랙 전반을 학습하며 최신 인공지능 및 시스템 인프라 직무 역량 강화.",
+        },
+        {
+          period: "2026.04 – 2026.12",
+          role: "전공 Level-Up 튜터링 튜터 (이산수학)",
+          institution: "대전대학교 교수학습개발원 (CTL)",
+          badges: ["전공 멘토링", "이산수학"],
+          location: "대전",
+          url: "https://www.dju.ac.kr/einnovation/main.do",
+          description:
+            "기초 이산수학 공식 8주 동료 튜터링 프로그램 운영, 논리 증명 및 이산 구조에 관한 학부생 멘토링.",
         },
         {
           period: "2026.03 – 2026.12",
@@ -303,78 +339,160 @@ export const portfolioDataByLang = {
             "소프트웨어 사업단 주요 성과 홍보 카드뉴스 및 기술 블로그 제작, 학술 교류 행사 기획 및 운영.",
         },
         {
-          period: "2026. 11.",
-          role: "국가공인 AICE Associate 블렌디드 교육과정 수료",
-          institution: "대전대학교 앵커사업단",
+          period: "2026.03 – 현재",
+          role: "스터디원 (1기)",
+          institution: "공동 (1기) — CS 전공 역량 및 직무 스터디",
+          badges: ["CS 기초 스터디", "데이터 자격증"],
           location: "대전",
-          badges: ["AICE Associate", "데이터 분석·ML", "AI 모델링"],
           description:
-            "온라인 VOD 및 오프라인 집중 특강(총 25.5시간)을 통해 Python 기반 데이터 전처리, 시각화, 머신러닝·딥러닝 모델링 실전 역량을 습득하고 특별시험 응시 및 과정 수료.",
+            "컴퓨터공학 전공 핵심 과목(자료구조, 알고리즘, 데이터베이스 등) 복습 및 데이터 분석 자격증 취득을 위한 정기 기술 스터디 진행.",
         },
         {
-          period: "2026. 06. 29. – 07. 03.",
-          role: "제5회 CO-Week Academy 첨단분야 집중 교육과정 수료",
-          institution: "교육부 · 한국연구재단(NRF) 및 첨단분야 혁신융합대학 사업단 협의회",
-          certNo: "제 2026-2795호",
+          period: "2026 – 현재",
+          role: "학생회원",
+          institution: "한국통신학회 (KICS)",
+          badges: ["학회 활동", "AI·통신"],
           location: "대한민국",
-          badges: [
-            "Amazon Bedrock RAG 챗봇",
-            "LLM 보안 & Jailbreaking 취약점 분석",
-            "AI-IoT 스마트 센서",
-            "결측 데이터 처리 분석",
-            "차세대 통신 트렌드",
-          ],
-          docLink: {
-            label: "공식 수료증 사본 (PDF)",
-            url: "/docs/coss_certificate.pdf",
-          },
           description:
-            "교육부 및 한국연구재단이 주관하는 첨단분야 혁신융합대학(COSS) 집중 교육과정 이수 (총 15개 강좌 / 총 1,350분, 22.5시간 수강 완료). AI, 빅데이터, 보안, 차세대 네트워크 등 신기술 트랙 전반을 학습하며 최신 인공지능 및 시스템 인프라 직무 역량 강화. (수료증 발급: 2026. 07. 08.)",
-        },
-        {
-          period: "2026.04 – 2026.12",
-          role: "피어 튜터 (전공기초 레벨업 튜터링 - 이산수학)",
-          institution: "대전대학교 교수학습개발원 (CTL)",
-          badges: ["전공 멘토링", "이산수학"],
-          location: "대전",
-          url: "https://www.dju.ac.kr/einnovation/main.do",
-          description:
-            "기초 이산수학 공식 8주 동료 튜터링 프로그램 운영, 논리 증명 및 이산 구조에 관한 학부생 멘토링.",
+            "AI, 차세대 네트워크 및 지능형 통신 융합 분야의 최신 학술 동향 탐색 및 연구 교류 활동 참여.",
         },
         {
           period: "2025.04 – 현재",
-          role: "학생 랩장 (3기) & 학부 연구생",
-          institution: "AIONE 연구실",
-          lab: "AIONE Lab",
+          role: "3기 학생 랩장 & 학부연구생",
+          institution: "AIONE 연구실 (AIONE Lab) — 대전대학교 컴퓨터공학과",
+          badges: ["AIONE Lab", "학생 랩장", "멀티모달 AI"],
           location: "대전",
           url: "https://sites.google.com/view/aionelab/education?authuser=0",
           description:
-            "2025년 4월 학부연구생으로 입실하여 멀티모달 비디오-투-오디오(Video-to-Audio) 생성 모델 연구 및 데이터 전처리 파이프라인을 구축했으며, 2026년 3월부터 3기 학생 랩장으로서 연구실 운영을 총괄.",
+            "2025년 4월 3기 학부연구생으로 입실하여 멀티모달 생성 모델 및 데이터 전처리 파이프라인을 연구했으며, 2026년 3월부터 3기 학생 랩장으로서 연구실 운영 및 신입 연구원 멘토링 총괄.",
         },
         {
-          period: "2023 – 2024",
-          role: "병장 만기전역 (1291기)",
+          period: "2023.02 – 2024.08",
+          role: "병장 만기전역 (병 1291기)",
           institution: "대한민국 해병대 (ROKMC)",
           url: "https://www.rokmc.mil.kr:10005/index.do",
-          badges: ["유격전 조교", "무선통신병"],
+          badges: ["병장 만기전역", "책임감·협업"],
           location: "대한민국",
           description:
             "무선 통신망 운용 임무 수행 및 유격 교육 조교로 활동하며 강한 책임감, 위기 대응 능력, 팀 통솔 리더십을 길렀습니다.",
         },
         {
-          period: "2022",
-          role: "봉사단원",
-          institution: "대전대학교 HRC 봉사단",
-          url: "https://www.dju.ac.kr/hrc/main.do",
-          badges: ["디지털 격차 해소", "사회공헌"],
+          period: "2022.03 – 2022.12",
+          role: "코딩 동아리 부원 (대전대학교 1학년)",
+          institution: "조이스틱 (Joystick)",
+          badges: ["프로그래밍 기초", "알고리즘"],
           location: "대전",
           description:
-            "지역 어르신 대상 스마트폰 기초 활용 및 필수 모바일 앱 실습 교육 진행. 디지털 정보 격차를 완화하고 비전공자 및 사용자 눈높이에 맞춘 커뮤니케이션 역량 체득.",
+            "C/Python 기반 프로그래밍 기초 학습 및 알고리즘 문제 풀이 스터디에 참여하며 소프트웨어 개발 기초 역량 배양.",
+        },
+        {
+          period: "2022.03 – 2022.06",
+          role: "봉사단원 (대전대학교 1학년)",
+          institution: "대전대학교 HRC 봉사단",
+          url: "https://www.dju.ac.kr/hrc/main.do",
+          badges: ["봉사활동", "커뮤니티"],
+          location: "대전",
+          description:
+            "지역 어르신 대상 스마트폰 기초 활용 및 필수 모바일 앱 실습 교육을 진행하며 디지털 격차 해소와 사용자 눈높이 커뮤니케이션 역량 체득.",
+        },
+      ],
+    },
+    projects: {
+      sectionTitle: "04. Projects",
+      items: [
+        {
+          period: "2026",
+          title: "algo-pulse",
+          description:
+            "실전 데스크톱 애플리케이션 아키텍처와 자동화된 데이터·AI 분석 파이프라인을 통합 구현한 쇼케이스 프로젝트.",
+          badges: ["Python", "Desktop App", "Data Pipeline"],
+          githubUrl: "https://github.com/och7905/algo-pulse-showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026",
+          title: "docu-pilot",
+          description:
+            "비전공자를 위한 AI 기반 Word(.docx)·PPT(.pptx) 문서 자동화 데스크톱 앱. 로컬 LLM(Ollama) 및 외부 API 하이브리드 구조와 스마트 표 양식 자동 채우기 구현.",
+          badges: ["Python", "CustomTkinter", "Ollama", "Document Automation"],
+          githubUrl: "https://github.com/och7905/docu-pilot-showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026",
+          title: "privacy-guard-ai",
+          description:
+            "온디바이스 AI 및 컴퓨터 비전 기술을 활용하여 민감한 개인정보를 외부 서버 전송 없이 로컬에서 안전하게 탐지·비식별화하는 데스크톱 애플리케이션.",
+          badges: ["Python", "Computer Vision", "On-Device AI"],
+          githubUrl: "https://github.com/och7905/privacy-guard-ai-showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026",
+          title: "AIONE LAB 공식 포털 & 지원 시스템",
+          description:
+            "대전대학교 컴퓨터공학과 AI 연구실(AIONE LAB) 공식 웹사이트 구축 및 실시간 글자 수 카운터·로컬 자동 저장·Formspree 연동·PDF 자동 생성 지원서 시스템 개발.",
+          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
+          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026",
+          title: "AGV/OHT 멀티모달 예지보전 프로토타입",
+          description:
+            "산업용 무인운반차(AGV/OHT)의 시계열 센서 데이터와 열화상 이미지를 결합해 설비 이상 징후를 조기 탐지하는 멀티모달 예지보전 AI 모델 프로토타입.",
+          badges: ["Python", "PyTorch", "Multimodal AI"],
+          githubUrl: "https://github.com/och7905/agv-oht-multimodal-predictive-maintenance-showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2025 – 2026",
+          title: "Vision-UP (Video-to-Audio 생성 연구)",
+          description:
+            "무음 영상의 시각적 맥락을 분석해 프레임과 동기화된 효과음 및 오디오를 생성하는 멀티모달 생성 AI 연구 및 대규모 오디오-비디오 데이터 전처리 파이프라인 구축.",
+          badges: ["Python", "Deep Learning", "Multimodal"],
+          githubUrl: "https://github.com/och7905/Vision-UP",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026. 11.",
+          title: "소상공인 AI 마케팅 콘텐츠 자동 생성 웹 프로토타입",
+          description:
+            "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지 우수상 수상작. 소상공인의 온라인 홍보·광고 문구 및 SNS 콘텐츠 제작을 자동화하는 생성형 AI 웹 서비스 구현.",
+          badges: ["TypeScript", "Generative AI", "Web"],
+          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026",
+          title: "다국어 개인 학술·개발 포트폴리오 웹사이트",
+          description:
+            "한국어·영어·일본어(KO/EN/JA) 지원, 다크/라이트 테마 전환, 인쇄용 표준 CV 출력 및 SEO·구조화된 데이터(JSON-LD)를 적용한 개인 아카이브 웹 애플리케이션.",
+          badges: ["React", "TypeScript", "SEO"],
+          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026",
+          title: "스마트 학습 집중력 케어 AIoT 시스템",
+          subtitle: "Smart Study-Focus AIoT System",
+          description:
+            "Arduino UNO R4 WiFi와 oneM2M(Mobius) 표준 IoT 플랫폼을 연동해 학습자의 자세와 주변 환경 데이터를 실시간 수집·분석하는 AIoT 케어 서비스.",
+          badges: ["C++", "Arduino", "oneM2M", "Python"],
+        },
+        {
+          period: "2026. 12.",
+          title: "오픈소스 웹 포트폴리오 템플릿",
+          description:
+            "GDGoC 대전대학교 오픈 세션('Collect & Create: Agentic AI') 참가자 실습을 위해 제작·배포한 누구나 손쉽게 커스터마이징 가능한 웹 포트폴리오 템플릿.",
+          badges: ["HTML/CSS/JS", "Open Source"],
+          githubUrl: "https://github.com/och7905/portfolio-template",
+          githubLabel: "GitHub 보기",
         },
       ],
     },
     publications: {
-      sectionTitle: "04. Publications",
+      sectionTitle: "05. Publications",
       items: [] as Array<{
         title: string;
         authors: string[];
@@ -384,14 +502,14 @@ export const portfolioDataByLang = {
       }>,
     },
     honors: {
-      sectionTitle: "05. Scholarships",
+      sectionTitle: "06. Scholarships",
       items: [
         {
           year: "2026. 11.",
           title: "2027 UNLV 해외 연수 프로그램 선발 (SW·AI 융합 분야)",
           issuer: "대전대학교 SW중심대학사업단",
           description:
-            "SW·AI 융합 역량 및 학업·프로젝트 성과를 인정받아 미국 네바다주립대학교(UNLV) 해외 연수 및 CES 2027 참관 프로그램 장학생으로 선발.",
+            "SW·AI 융합 역량 및 학업·프로젝트 성과를 인정받아 미국 네바다주립대학교(UNLV) 해외 연수 및 CES 2027 참관 장학생으로 선발.",
         },
         {
           year: "2026",
@@ -423,17 +541,22 @@ export const portfolioDataByLang = {
       ],
     },
     competitions: {
-      sectionTitle: "06. Competitions",
+      sectionTitle: "07. Competitions",
       featured: null,
       items: [
         {
-          year: "2026. 11. 27.",
+          year: "2026. 11.",
           title: "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지",
           award: "우수상",
-          organizer: "DSC 공유대학 · 우송대학교 앵커사업단",
+          organizer: "DSC 공유대학(대전형) · 우송대학교 앵커사업단",
           description:
-            "생성형 AI 기술을 활용하여 지역 현안(소상공인·중소기업·고객 응대 등)을 해결하는 실전 AI 프로토타입 기획 및 개발. 짧은 프로젝트 기간 내 문제 정의부터 AI 워크플로우 구현 및 발표까지 성공적으로 완수하여 우수상 수상.",
+            "소상공인 온라인 홍보·광고 콘텐츠 제작 부담을 줄이는 생성형 AI 마케팅 콘텐츠 자동 생성 웹 프로토타입을 기획·개발하고 발표를 완수하여 우수상 수상.",
           links: [
+            {
+              label: "GitHub 보기",
+              url: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+              isExternal: true,
+            },
             {
               label: "공식 상장 사본 (PDF 업로드 예정)",
               url: "/docs/dsc_ai_challenge_certificate.pdf",
@@ -448,12 +571,12 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026. 11. 26.",
+          year: "2026. 11.",
           title: "2026학년도 초중고대 연합 창업경진대회 (대학부)",
           award: "최우수상 (대전대학교 총장상)",
           organizer: "대전대학교 앵커사업단 · SW중심대학사업단",
           description:
-            "창의적인 기술 창업 및 지역사회 연계 아이디어를 바탕으로 사업 모델 구체화 및 발표 평가(5분 발표·5분 질의응답)를 수행하여 대학부 최우수상(대전대학교 총장상) 수상.",
+            "지역사회 및 산업 현장의 문제를 해결하는 AI·SW 기반 기술 창업 비즈니스 모델 기획 및 프로토타입 설계·발표 평가를 주도하여 대학부 최우수상(총장상) 수상.",
           links: [
             {
               label: "공식 상장 사본 (PDF 업로드 예정)",
@@ -469,13 +592,13 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026. 10. 30.",
-          title: "2026년 지역사회 문제해결 혁신적 소셜벤처 해커톤 대상",
+          year: "2026. 10.",
+          title: "2026년 지역사회 문제해결 혁신적 소셜벤처 해커톤",
           titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
-          award: "GRAND PRIZE (대상 · 1위)",
+          award: "대상 · 1위",
           organizer: "대전권 대학연합 산학협력협의체 및 지자체 소셜벤처 지원기관",
           description:
-            "지역사회 당면 과제를 해결하기 위한 혁신 기술 기반 소셜벤처 솔루션 개발. 시스템 기술 아키텍처 설계 및 구현을 총괄 주도하여 참가팀 중 전체 1위(대상) 수상.",
+            "대전 지역 소상공인 및 지역사회 과제를 해결하는 데이터·AI 기반 로컬 트렌드 분석 소셜벤처 솔루션의 시스템 아키텍처와 핵심 로직을 구현하여 전체 1위(대상) 수상.",
           media: [
             {
               src: "/images/hackathon_grandprize_panel.jpg",
@@ -503,40 +626,40 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
-          title: "The 2nd COSS Intelligent IoT Hackathon (제2회 지능 IoT해커톤 경진대회)",
+          title: "제2회 COSS 지능 IoT 해커톤 (The 2nd COSS Intelligent IoT Hackathon)",
           award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
+          organizer: "IoT 혁신융합대학사업단 (COSS)",
           description:
-            "Developed end-to-end data acquisition pipelines bridging edge sensors with cloud backend analytics.",
+            "엣지 센서 디바이스에서 수집한 실시간 환경 데이터를 클라우드 백엔드 분석 파이프라인으로 안정적으로 전송·처리하는 엔드투엔드 IoT 데이터 수집 시스템 구현.",
         },
         {
           year: "2026",
-          title: "2026 CO-SHOW IoT & AI Convergence University Challenge",
+          title: "2026 CO-SHOW IoT & AI 챌린지 (2026 CO-SHOW IoT & AI Convergence Challenge)",
           award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
+          organizer: "IoT 혁신융합대학사업단 (COSS)",
           description:
-            "Designed and implemented an intelligent IoT service prototype integrating embedded device telemetry with AI models.",
+            "임베디드 디바이스 텔레메트리와 AI 추론 모델을 결합하여 학습·생활 환경 상태를 실시간 진단하고 피드백을 제공하는 지능형 AIoT 서비스 프로토타입 설계 및 구현.",
         },
         {
           year: "2026",
-          title: "The 2nd IoT & AI Open Platform Challenge",
+          title: "제2회 IoT & AI 오픈플랫폼(Mobius) 챌린지 (The 2nd IoT & AI Open Platform Challenge)",
           award: "Participant",
-          organizer: "Korea Electronics Technology Institute (KETI) / IoT Forum",
+          organizer: "한국전자기술연구원 (KETI) / IoT 포럼",
           description:
-            "Built intelligent services leveraging the Mobius open-source standard IoT platform and data processing modules.",
+            "oneM2M 표준 기반 오픈소스 Mobius IoT 플랫폼을 연동하여 센서 등록, 리소스 트리 관리, 실시간 데이터 구독·분석 모듈 기반의 지능형 서비스 개발.",
         },
         {
           year: "2025",
-          title: "The 1st COSS Intelligent IoT Hackathon (지능 IoT해커톤 대회)",
+          title: "제1회 COSS 지능 IoT 해커톤 (The 1st COSS Intelligent IoT Hackathon)",
           award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
+          organizer: "IoT 혁신융합대학사업단 (COSS)",
           description:
-            "Competed in the inaugural campus IoT hackathon, interfacing embedded microcontrollers with network backend endpoints.",
+            "임베디드 마이크로컨트롤러(MCU) 기반 센서 노드와 네트워크 백엔드 API 엔드포인트를 직접 연동해 실시간 IoT 모니터링 프로토타입 구현.",
         },
       ],
     },
     skills: {
-      sectionTitle: "07. Technical Skills",
+      sectionTitle: "08. Technical Skills",
       groups: [
         {
           category: "프로그래밍 언어 (Programming Languages)",
@@ -593,6 +716,7 @@ export const portfolioDataByLang = {
       { id: "about", label: "紹介" },
       { id: "education", label: "学歴" },
       { id: "experience", label: "経歴" },
+      { id: "projects", label: "プロジェクト" },
       { id: "publications", label: "論文" },
       { id: "honors", label: "奨学金" },
       { id: "competitions", label: "コンペティション" },
@@ -629,26 +753,50 @@ export const portfolioDataByLang = {
       sectionTitle: "03. Experience",
       items: [
         {
-          period: "2026 – 現在",
-          role: "メンバー / 開発者 (7期)",
-          institution: "日迎（GDGoC 大田大学校チャプター）",
+          period: "2026.03 – 2026.12",
+          role: "オープンセッション企画・登壇者 & メンバー (日迎 7期)",
+          institution: "GDGoC 大田大学校（日迎 7期）",
           badges: ["GDGoC", "オープンセッション登壇", "Agentic AI"],
           location: "大田、韓国",
           description:
             "開発者勉強会および協業プロジェクトに参加。'Collect & Create (C&C): Agentic AI' 学内オープンセッション（2026.12）を自ら企画・広報し、Webポートフォリオ制作・デプロイおよびAI自動化ハンズオン講義の講師として登壇。",
         },
         {
-          period: "2026 – 現在",
-          role: "スタディメンバー (1期)",
-          institution: "共同 (CS専攻コア & 職務スタディ)",
-          badges: ["CS基礎スタディ", "データ資格"],
+          period: "2026. 11.",
+          role: "国家公認 AICE Associate ブレンディッド教育課程 修了",
+          institution: "大田大学校アンカー事業団",
           location: "大田、韓国",
+          badges: ["AICE Associate", "データ分析・ML", "AIモデリング"],
           description:
-            "コンピュータ工学専攻筆記試験に向けたCSコア科目（データ構造、アルゴリズム、DB等）の復習およびデータ職務資格取得のための定期技術勉強会に参加。",
+            "オンラインVODおよびオフライン集中特講（計25.5時間）を通じてPythonベースのデータ前処理、可視化、機械学習・深層学習モデリングの実践力を習得し、特別試験受験および課程を修了。",
+        },
+        {
+          period: "2026. 06. 29. – 07. 03.",
+          role: "第5回 CO-Week Academy 先端分野教育課程 修了",
+          institution: "韓国研究財団(NRF) & COSS 事業団協議会",
+          certNo: "第 2026-2795号",
+          location: "大韓民国",
+          badges: ["Amazon Bedrock RAG", "LLM セキュリティ", "AI-IoT", "欠損データ分析"],
+          docLink: {
+            label: "公式修了証（PDF）",
+            url: "/docs/coss_certificate.pdf",
+          },
+          description:
+            "教育部および韓国研究財団が主催する先端分野革新融合大学(COSS)集中教育課程を修了（計15講座 / 計1,350分、22.5時間受講完了）。AI、ビッグデータ、セキュリティ、次世代ネットワーク等の新技術トラック全般を学習し、最新のAIおよびシステムインフラ実務能力を強化。",
+        },
+        {
+          period: "2026.04 – 2026.12",
+          role: "専攻 Level-Up チュータリング チューター（離散数学）",
+          institution: "大田大学校 教授学習開発院（CTL）",
+          badges: ["専攻メンター", "離散数学"],
+          location: "大田、韓国",
+          url: "https://www.dju.ac.kr/einnovation/main.do",
+          description:
+            "基礎離散数学の公式8週間ピアチュータリングプログラムを運営、論理証明および離散構造に関する学部生のメンタリング指導。",
         },
         {
           period: "2026.03 – 2026.12",
-          role: "公式学生サポーターズ (2期)",
+          role: "SW中心大学事業団 公式学生サポーターズ (2期)",
           docLinks: [
             {
               label: "サポーターズ任命状（PDF）",
@@ -667,78 +815,160 @@ export const portfolioDataByLang = {
             "学部SW成果の広報カードニュースおよび技術ブログ制作、学術交流イベントの企画・運営。",
         },
         {
-          period: "2026. 11.",
-          role: "国家公認 AICE Associate ブレンディッド教育課程 修了",
-          institution: "大田大学校アンカー事業団",
+          period: "2026.03 – 現在",
+          role: "スタディメンバー (1期)",
+          institution: "共同 (1期) — CS専攻コア & 職務スタディ",
+          badges: ["CS基礎スタディ", "データ資格"],
           location: "大田、韓国",
-          badges: ["AICE Associate", "データ分析・ML", "AIモデリング"],
           description:
-            "オンラインVODおよびオフライン集中特講（計25.5時間）を通じてPythonベースのデータ前処理、可視化、機械学習・深層学習モデリングの実践力を習得し、特別試験受験および課程を修了。",
+            "コンピュータ工学専攻コア科目（データ構造、アルゴリズム、データベース等）の復習およびデータ分析資格取得のための定期技術勉強会を実施。",
         },
         {
-          period: "2026. 06. 29. – 07. 03.",
-          role: "第5回 CO-Week Academy 先端分野集中教育課程 修了",
-          institution: "教育部・韓国研究財団(NRF)および先端分野革新融合大学事業団協議会",
-          certNo: "第 2026-2795号",
+          period: "2026 – 現在",
+          role: "学生会員",
+          institution: "韓国通信学会 (KICS)",
+          badges: ["学会活動", "AI・通信"],
           location: "大韓民国",
-          badges: [
-            "Amazon Bedrock RAG チャットボット",
-            "LLM セキュリティ & Jailbreaking 脆弱性分析",
-            "AI-IoT スマートセンサー",
-            "欠損データ処理・分析",
-            "次世代通信トレンド",
-          ],
-          docLink: {
-            label: "公式修了証（PDF）",
-            url: "/docs/coss_certificate.pdf",
-          },
           description:
-            "教育部および韓国研究財団が主催する先端分野革新融合大学(COSS)集中教育課程を修了（計15講座 / 計1,350分、22.5時間受講完了）。AI、ビッグデータ、セキュリティ、次世代ネットワーク等の新技術トラック全般を学習し、最新のAIおよびシステムインフラ実務能力を強化。（修了証発行: 2026. 07. 08.）",
-        },
-        {
-          period: "2026.04 – 2026.12",
-          role: "ピアチューター（専攻基礎レベルアップチュータリング - 離散数学）",
-          institution: "大田大学校 教授学習開発院（CTL）",
-          badges: ["専攻メンター", "離散数学"],
-          location: "大田、韓国",
-          url: "https://www.dju.ac.kr/einnovation/main.do",
-          description:
-            "基礎離散数学の公式8週間ピアチュータリングプログラムを運営、論理証明および離散構造に関する学部生のメンタリング指導。",
+            "AI、次世代ネットワークおよび知能型通信融合分野における最新学術動向の調査および研究交流活動に参加。",
         },
         {
           period: "2025.04 – 現在",
-          role: "学生リーダー (3期) & 学部研究員",
-          institution: "AIONE 研究室",
-          lab: "AIONE Lab",
+          role: "第3期 学生リーダー & 学部研究員",
+          institution: "AIONE 研究室 (AIONE Lab) — 大田大学校 コンピュータ工学科",
+          badges: ["AIONE Lab", "学生リーダー", "マルチモーダルAI"],
           location: "大田、韓国",
           url: "https://sites.google.com/view/aionelab/education?authuser=0",
           description:
-            "2025年4月に学部研究員として入室し、マルチモーダル Video-to-Audio 生成モデル研究およびデータ前処理パイプラインを構築。2026年3月からは第3期学生リーダーとして研究室の運営を統括。",
+            "2025年4月に第3期学部研究員として入室し、マルチモーダル生成モデルおよびデータ前処理パイプラインを研究。2026年3月からは第3期学生リーダーとして研究室の運営および新入研究員のメンタリングを統括。",
         },
         {
-          period: "2023 – 2024",
-          role: "兵長 満期除隊（第1291期）",
+          period: "2023.02 – 2024.08",
+          role: "兵長 満期除隊（兵 第1291期）",
           institution: "大韓民国海兵隊 (ROKMC)",
           url: "https://www.rokmc.mil.kr:10005/index.do",
-          badges: ["遊撃戦助教", "無線通信兵"],
+          badges: ["兵長 満期除隊", "責任感・協業"],
           location: "大韓民国",
           description:
             "無線通信網の運用任務を遂行し、遊撃訓練助教として活動しながら、強い責任感、危機対応能力、チーム統率リーダーシップを培いました。",
         },
         {
-          period: "2022",
-          role: "ボランティア団員",
-          institution: "大田大学校 HRCボランティア団",
-          url: "https://www.dju.ac.kr/hrc/main.do",
-          badges: ["デジタル格差解消", "社会貢献"],
+          period: "2022.03 – 2022.12",
+          role: "プログラミングサークル部員（大田大学校 1年次）",
+          institution: "ジョイスティック (Joystick)",
+          badges: ["プログラミング基礎", "アルゴリズム"],
           location: "大田、韓国",
           description:
-            "地域高齢者向けのスマートフォン基礎活用および必須モバイルアプリ実践教育を実施。デジタル情報格差を緩和し、非専門家や利用者の目線に合わせたコミュニケーション能力を習得。",
+            "C/Pythonベースのプログラミング基礎学習およびアルゴリズム問題演習勉強会に参加し、ソフトウェア開発の基礎力を養成。",
+        },
+        {
+          period: "2022.03 – 2022.06",
+          role: "ボランティア団員（大田大学校 1年次）",
+          institution: "大田大学校 HRCボランティア団",
+          url: "https://www.dju.ac.kr/hrc/main.do",
+          badges: ["ボランティア", "コミュニティ"],
+          location: "大田、韓国",
+          description:
+            "地域高齢者向けのスマートフォン基礎活用および必須モバイルアプリ実践教育を実施。デジタル情報格差の緩和と利用者目線のコミュニケーション能力を習得。",
+        },
+      ],
+    },
+    projects: {
+      sectionTitle: "04. Projects",
+      items: [
+        {
+          period: "2026",
+          title: "algo-pulse",
+          description:
+            "実践的なデスクトップアプリケーションアーキテクチャと自動化されたデータ・AI分析パイプラインを統合実装したショーケースプロジェクト。",
+          badges: ["Python", "Desktop App", "Data Pipeline"],
+          githubUrl: "https://github.com/och7905/algo-pulse-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "docu-pilot",
+          description:
+            "非エンジニア向けのAIベースWord(.docx)・PPT(.pptx)文書自動化デスクトップアプリ。ローカルLLM(Ollama)と外部APIのハイブリッド構成およびスマート表テンプレート自動入力を実装。",
+          badges: ["Python", "CustomTkinter", "Ollama", "Document Automation"],
+          githubUrl: "https://github.com/och7905/docu-pilot-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "privacy-guard-ai",
+          description:
+            "オンデバイスAIおよびコンピュータビジョン技術を活用し、機密個人情報を外部サーバーへ送信せずローカル環境で安全に検出・非識別化するデスクトップアプリケーション。",
+          badges: ["Python", "Computer Vision", "On-Device AI"],
+          githubUrl: "https://github.com/och7905/privacy-guard-ai-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "AIONE LAB 公式ポータル & 応募システム",
+          description:
+            "大田大学校コンピュータ工学科 AI研究室(AIONE LAB)公式Webサイト構築、およびリアルタイム文字数カウンター・ローカル自動保存・Formspree連携・PDF自動生成応募フォームシステムを開発。",
+          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
+          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "AGV/OHT マルチモーダル予知保全プロトタイプ",
+          description:
+            "産業用無人搬送車(AGV/OHT)の時系列センサーデータと熱画像データを融合し、設備の異常兆候を早期検知するマルチモーダル予知保全AIモデルプロトタイプ。",
+          badges: ["Python", "PyTorch", "Multimodal AI"],
+          githubUrl: "https://github.com/och7905/agv-oht-multimodal-predictive-maintenance-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2025 – 2026",
+          title: "Vision-UP (Video-to-Audio 生成研究)",
+          description:
+            "無音映像の視覚的文脈を解析しフレームと同期した効果音・オーディオを生成するマルチモーダル生成AI研究、および大規模オーディオ・ビデオデータ前処理パイプラインの構築。",
+          badges: ["Python", "Deep Learning", "Multimodal"],
+          githubUrl: "https://github.com/och7905/Vision-UP",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026. 11.",
+          title: "小規模事業者向け AI マーケティングコンテンツ自動生成 Webプロトタイプ",
+          description:
+            "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ優秀賞受賞作。小規模事業者のオンライン広報・広告文およびSNSコンテンツ制作を自動化する生成AI Webサービスを実装。",
+          badges: ["TypeScript", "Generative AI", "Web"],
+          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "多言語対応 個人学術・開発ポートフォリオ Webサイト",
+          description:
+            "韓国語・英語・日本語(KO/EN/JA)対応、ダーク/ライトテーマ切替、印刷用標準CV出力およびSEO・構造化データ(JSON-LD)を実装した個人アーカイブWebアプリケーション。",
+          badges: ["React", "TypeScript", "SEO"],
+          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "スマート学習集中力ケア AIoT システム",
+          subtitle: "Smart Study-Focus AIoT System",
+          description:
+            "Arduino UNO R4 WiFiとoneM2M(Mobius)標準IoTプラットフォームを連携し、学習者の姿勢と周辺環境データをリアルタイム収集・分析するAIoTケアサービス。",
+          badges: ["C++", "Arduino", "oneM2M", "Python"],
+        },
+        {
+          period: "2026. 12.",
+          title: "オープンソース Webポートフォリオテンプレート",
+          description:
+            "GDGoC大田大学校オープンセッション('Collect & Create: Agentic AI')参加者のハンズオン演習向けに制作・公開した、誰でも容易にカスタマイズ可能なWebポートフォリオテンプレート。",
+          badges: ["HTML/CSS/JS", "Open Source"],
+          githubUrl: "https://github.com/och7905/portfolio-template",
+          githubLabel: "GitHub",
         },
       ],
     },
     publications: {
-      sectionTitle: "04. Publications",
+      sectionTitle: "05. Publications",
       items: [] as Array<{
         title: string;
         authors: string[];
@@ -748,7 +978,7 @@ export const portfolioDataByLang = {
       }>,
     },
     honors: {
-      sectionTitle: "05. Scholarships",
+      sectionTitle: "06. Scholarships",
       items: [
         {
           year: "2026. 11.",
@@ -786,17 +1016,22 @@ export const portfolioDataByLang = {
       ],
     },
     competitions: {
-      sectionTitle: "06. Competitions",
+      sectionTitle: "07. Competitions",
       featured: null,
       items: [
         {
-          year: "2026. 11. 27.",
+          year: "2026. 11.",
           title: "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ",
           award: "優秀賞",
-          organizer: "DSC共有大学・又松大学校アンカー事業団",
+          organizer: "DSC共有大学（大田型）・又松大学校アンカー事業団",
           description:
-            "生成AIを活用して地域の課題解決を目指す実践型AIプロトタイプを企画・開発。短期間でAIワークフローの実装から発表までを完遂し、優秀賞を受賞。",
+            "小規模事業者のオンライン広報・広告コンテンツ制作の負担を軽減する生成AIマーケティングコンテンツ自動生成Webプロトタイプを開発・発表し、優秀賞を受賞。",
           links: [
+            {
+              label: "GitHub",
+              url: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+              isExternal: true,
+            },
             {
               label: "公式賞状（PDFアップロード予定）",
               url: "/docs/dsc_ai_challenge_certificate.pdf",
@@ -811,12 +1046,12 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026. 11. 26.",
+          year: "2026. 11.",
           title: "2026年度 小・中・高・大学連合 創業アイデアコンテスト（大学部）",
           award: "最優秀賞（大田大学校総長賞）",
           organizer: "大田大学校アンカー事業団・SW中心大学事業団",
           description:
-            "創意的な技術創業および地域社会連携アイデアに基づくビジネスモデルを企画・発表し、大学部最優秀賞（大田大学校総長賞）を受賞。",
+            "地域社会および産業現場の課題を解決するAI・SWベースの技術創業ビジネスモデルの企画およびプロトタイプ設計・発表評価を主導し、大学部最優秀賞（総長賞）を受賞。",
           links: [
             {
               label: "公式賞状（PDFアップロード予定）",
@@ -832,13 +1067,13 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026. 10. 30.",
-          title: "2026年 地域社会課題解決 革新的ソーシャルベンチャーハッカソン 大賞",
+          year: "2026. 10.",
+          title: "2026年 地域社会課題解決 革新的ソーシャルベンチャーハッカソン",
           titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
-          award: "GRAND PRIZE (大賞 · 1位)",
+          award: "大賞 · 1位",
           organizer: "大田圏大学連合産学協力協議体および自治体ソーシャルベンチャー支援機関",
           description:
-            "地域社会の当面課題を解決するための革新的技術基盤ソーシャルベンチャーソリューションを開発。システムアーキテクチャ設計および実装を総括主導し、参加チーム中全体1位（大賞）を受賞。",
+            "大田地域の小規模事業者および地域社会の課題を解決するデータ・AIベースのローカルトレンド分析ソーシャルベンチャーソリューションのシステムアーキテクチャとコアロジックを実装し、全体1位（大賞）を受賞。",
           media: [
             {
               src: "/images/hackathon_grandprize_panel.jpg",
@@ -866,40 +1101,40 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
-          title: "The 2nd COSS Intelligent IoT Hackathon (제2회 지능 IoT해커톤 경진대회)",
+          title: "第2回 COSS 知能IoTハッカソン (The 2nd COSS Intelligent IoT Hackathon)",
           award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
+          organizer: "IoT革新融合大学事業団 (COSS)",
           description:
-            "Developed end-to-end data acquisition pipelines bridging edge sensors with cloud backend analytics.",
+            "エッジセンサーデバイスから収集したリアルタイム環境データをクラウドバックエンド分析パイプラインへ安定的に送信・処理するエンドツーエンドIoTデータ収集システムを実装。",
         },
         {
           year: "2026",
-          title: "2026 CO-SHOW IoT & AI Convergence University Challenge",
+          title: "2026 CO-SHOW IoT & AI チャレンジ (2026 CO-SHOW IoT & AI Convergence Challenge)",
           award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
+          organizer: "IoT革新融合大学事業団 (COSS)",
           description:
-            "Designed and implemented an intelligent IoT service prototype integrating embedded device telemetry with AI models.",
+            "組み込みデバイステレメトリとAI推論モデルを統合し、学習・生活環境の状態をリアルタイム診断してフィードバックを提供する知能型AIoTサービスプロトタイプを設計・実装。",
         },
         {
           year: "2026",
-          title: "The 2nd IoT & AI Open Platform Challenge",
+          title: "第2回 IoT & AI オープンプラットフォーム(Mobius)チャレンジ",
           award: "Participant",
-          organizer: "Korea Electronics Technology Institute (KETI) / IoT Forum",
+          organizer: "韓国電子技術研究院 (KETI) / IoTフォーラム",
           description:
-            "Built intelligent services leveraging the Mobius open-source standard IoT platform and data processing modules.",
+            "oneM2M標準ベースのオープンソースMobius IoTプラットフォームを連携し、センサー登録、リソースツリー管理、リアルタイムデータ購読・分析モジュールによる知能型サービスを開発。",
         },
         {
           year: "2025",
-          title: "The 1st COSS Intelligent IoT Hackathon (지능 IoT해커톤 대회)",
+          title: "第1回 COSS 知能IoTハッカソン (The 1st COSS Intelligent IoT Hackathon)",
           award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
+          organizer: "IoT革新融合大学事業団 (COSS)",
           description:
-            "Competed in the inaugural campus IoT hackathon, interfacing embedded microcontrollers with network backend endpoints.",
+            "組み込みマイクロコントローラ(MCU)ベースのセンサーノードとネットワークバックエンドAPIエンドポイントを連携し、リアルタイムIoTモニタリングプロトタイプを実装。",
         },
       ],
     },
     skills: {
-      sectionTitle: "07. Technical Skills",
+      sectionTitle: "08. Technical Skills",
       groups: [
         {
           category: "プログラミング言語 (Programming Languages)",
@@ -956,6 +1191,7 @@ export const portfolioDataByLang = {
       { id: "about", label: "About" },
       { id: "education", label: "Education" },
       { id: "experience", label: "Experience" },
+      { id: "projects", label: "Projects" },
       { id: "publications", label: "Publications" },
       { id: "honors", label: "Scholarships" },
       { id: "competitions", label: "Competitions" },
@@ -992,22 +1228,46 @@ export const portfolioDataByLang = {
       sectionTitle: "03. Experience",
       items: [
         {
-          period: "2026 – Present",
-          role: "Member / Developer (7th Cohort)",
-          institution: "Il-Young (GDGoC Daejeon University Chapter)",
+          period: "2026.03 – 2026.12",
+          role: "Open Session Organizer, Speaker & Member (7th Cohort)",
+          institution: "GDGoC Daejeon University (Il-Young 7th Cohort)",
           badges: ["GDGoC", "Open Session Speaker", "Agentic AI"],
           location: "Daejeon, Korea",
           description:
             "Participating in developer study sessions and collaborative projects. Planned and promoted the campus open session 'Collect & Create (C&C): Agentic AI' (Dec 2026), and delivered hands-on lectures as a speaker on web portfolio deployment and AI automation.",
         },
         {
-          period: "2026 – Present",
-          role: "Study Member (1st Cohort)",
-          institution: "Gong-Dong (CS Core & Career Study)",
-          badges: ["CS Fundamentals", "Data Certs"],
+          period: "2026. 11.",
+          role: "Completed National Certified AICE Associate Blended Program",
+          institution: "Daejeon University Anchor Project Group",
           location: "Daejeon, Korea",
+          badges: ["AICE Associate", "Data Analysis & ML", "AI Modeling"],
           description:
-            "Participating in regular technical study sessions reviewing core CS fundamentals (data structures, algorithms, databases) and preparing for professional data certifications.",
+            "Acquired practical skills in Python-based data preprocessing, visualization, and machine learning/deep learning modeling through online VOD and offline intensive lectures (25.5 hours total), completing the program and special certification exam.",
+        },
+        {
+          period: "2026. 06. 29. – 07. 03.",
+          role: "Completed the 5th CO-Week Academy Advanced Program",
+          institution: "National Research Foundation (NRF) & COSS Council",
+          certNo: "Cert. No. 2026-2795",
+          location: "Republic of Korea",
+          badges: ["Amazon Bedrock RAG", "LLM Security", "AI-IoT", "Missing Data Analysis"],
+          docLink: {
+            label: "Official Certificate (PDF)",
+            url: "/docs/coss_certificate.pdf",
+          },
+          description:
+            "Completed the advanced intensive training program organized by the Ministry of Education and NRF (15 courses / 1,350 minutes, 22.5 hours total). Strengthened practical AI and infrastructure engineering capabilities across emerging tech tracks including AI, Big Data, Security, and Next-Gen Networks.",
+        },
+        {
+          period: "2026.04 – 2026.12",
+          role: "Major Level-Up Peer Tutor (Discrete Mathematics)",
+          institution: "Center for Teaching and Learning (CTL), Daejeon University",
+          badges: ["Peer Tutoring", "Discrete Math"],
+          location: "Daejeon, Korea",
+          url: "https://www.dju.ac.kr/einnovation/main.do",
+          description:
+            "Led an official 8-week peer tutoring program for foundational Discrete Mathematics, mentoring undergraduate peers on logic proofs and discrete structures.",
         },
         {
           period: "2026.03 – 2026.12",
@@ -1030,78 +1290,159 @@ export const portfolioDataByLang = {
             "Promoted departmental SW milestones by creating technical card news, blog write-ups, and organizing academic outreach initiatives.",
         },
         {
-          period: "2026. 11.",
-          role: "Completed National Certified AICE Associate Blended Program",
-          institution: "Daejeon University Anchor Project Group",
+          period: "2026.03 – Present",
+          role: "Study Member (1st Cohort)",
+          institution: "Gong-Dong (1st Cohort) — CS Core & Career Study",
+          badges: ["CS Fundamentals", "Data Certs"],
           location: "Daejeon, Korea",
-          badges: ["AICE Associate", "Data Analysis & ML", "AI Modeling"],
           description:
-            "Acquired practical skills in Python-based data preprocessing, visualization, and machine learning/deep learning modeling through online VOD and offline intensive lectures (25.5 hours total), completing the program and special certification exam.",
+            "Participating in regular technical study sessions reviewing core CS fundamentals (data structures, algorithms, databases) and preparing for data analytics certifications.",
         },
         {
-          period: "2026. 06. 29. – 07. 03.",
-          role: "Completed the 5th CO-Week Academy (Convergence & Open Sharing System)",
-          institution: "Ministry of Education, NRF & COSS Council",
-          certNo: "Cert. No. 2026-2795",
+          period: "2026 – Present",
+          role: "Student Member",
+          institution: "The Korean Institute of Communications and Information Sciences (KICS)",
+          badges: ["Academic Society", "AI & Telecom"],
           location: "Republic of Korea",
-          badges: [
-            "Amazon Bedrock RAG Chatbot",
-            "LLM Security & Jailbreaking Vulnerability",
-            "AI-IoT Smart Sensors",
-            "Missing Data Imputation",
-            "Next-Gen Telecom Trends",
-          ],
-          docLink: {
-            label: "Official Certificate (PDF)",
-            url: "/docs/coss_certificate.pdf",
-          },
           description:
-            "Completed the advanced intensive training program organized by the Ministry of Education and NRF (15 courses / 1,350 minutes, 22.5 hours total). Strengthened practical AI and infrastructure engineering capabilities across emerging tech tracks including AI, Big Data, Security, and Next-Gen Networks. (Issued: July 08, 2026)",
+            "Exploring emerging academic trends and participating in research exchange across AI, next-generation networks, and intelligent communications convergence.",
         },
         {
-          period: "2026.04 – 2026.12",
-          role: "Peer Tutor (Major Foundational Level-Up Tutoring - Discrete Mathematics)",
-          institution: "Center for Teaching and Learning, Daejeon University",
-          badges: ["Peer Tutoring", "Discrete Math"],
-          location: "Daejeon, Korea",
-          url: "https://www.dju.ac.kr/einnovation/main.do",
-          description:
-            "Led an official 8-week peer tutoring program for foundational Discrete Mathematics, mentoring undergraduate peers on logic proofs and discrete structures.",
-        },
-        {
-          period: "Apr 2025 – Present",
-          role: "Student Lab Leader (3rd Cohort) & Undergraduate Researcher",
-          institution: "AIONE Laboratory",
-          lab: "AIONE Lab",
+          period: "2025.04 – Present",
+          role: "3rd Cohort Student Lab Leader & Undergraduate Researcher",
+          institution: "AIONE Lab — Dept. of Computer Engineering, Daejeon University",
+          badges: ["AIONE Lab", "Student Lab Leader", "Multimodal AI"],
           location: "Daejeon, Korea",
           url: "https://sites.google.com/view/aionelab/education?authuser=0",
           description:
-            "Joined as an undergraduate researcher in April 2025, conducting multimodal video-to-audio generation research and building data preprocessing pipelines; leading lab operations as the 3rd Cohort Student Lab Leader since March 2026.",
+            "Joined as a 3rd-cohort undergraduate researcher in April 2025, researching multimodal generative models and building data preprocessing pipelines; leading lab operations and mentoring new researchers as Student Lab Leader since March 2026.",
         },
         {
-          period: "2023 – 2024",
+          period: "2023.02 – 2024.08",
           role: "Sergeant (Honorably Discharged, 1291st Class)",
           institution: "Republic of Korea Marine Corps (ROKMC)",
           url: "https://www.rokmc.mil.kr:10005/index.do",
-          badges: ["Ranger Assistant Instructor", "Tactical Radio Operator"],
+          badges: ["Honorable Discharge", "Accountability & Teamwork"],
           location: "Republic of Korea",
           description:
             "Operated tactical wireless communication networks and served as a Ranger assistant instructor, cultivating strong accountability, crisis management, and team leadership.",
         },
         {
-          period: "2022",
-          role: "Volunteer Member",
-          institution: "HRC Volunteer Corps, Daejeon University",
-          url: "https://www.dju.ac.kr/hrc/main.do",
-          badges: ["Digital Divide Relief", "Social Contribution"],
+          period: "2022.03 – 2022.12",
+          role: "Coding Club Member (Freshman Year, Daejeon Univ.)",
+          institution: "Joystick",
+          badges: ["Programming Basics", "Algorithms"],
           location: "Daejeon, Korea",
           description:
-            "Conducted hands-on training for local senior citizens on essential smartphone utilization and daily mobile apps, bridging the digital information gap while mastering user-centric communication skills.",
+            "Built foundational software development skills by studying C/Python programming fundamentals and participating in algorithm problem-solving sessions.",
+        },
+        {
+          period: "2022.03 – 2022.06",
+          role: "Volunteer Member (Freshman Year, Daejeon Univ.)",
+          institution: "HRC Volunteer Corps, Daejeon University",
+          url: "https://www.dju.ac.kr/hrc/main.do",
+          badges: ["Volunteering", "Community"],
+          location: "Daejeon, Korea",
+          description:
+            "Conducted hands-on training for local senior citizens on essential smartphone utilization and daily mobile apps, bridging the digital divide and honing user-centric communication skills.",
+        },
+      ],
+    },
+    projects: {
+      sectionTitle: "04. Projects",
+      items: [
+        {
+          period: "2026",
+          title: "algo-pulse",
+          description:
+            "Showcase project integrating practical desktop application architecture with automated data processing and AI analytics pipelines.",
+          badges: ["Python", "Desktop App", "Data Pipeline"],
+          githubUrl: "https://github.com/och7905/algo-pulse-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "docu-pilot",
+          description:
+            "AI-powered Word (.docx) & PPT (.pptx) document automation desktop app for non-developers. Features a hybrid local LLM (Ollama) + external API architecture and smart table template auto-filling.",
+          badges: ["Python", "CustomTkinter", "Ollama", "Document Automation"],
+          githubUrl: "https://github.com/och7905/docu-pilot-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "privacy-guard-ai",
+          description:
+            "On-device AI and computer vision desktop application that detects and de-identifies sensitive personal information locally without external server transmission.",
+          badges: ["Python", "Computer Vision", "On-Device AI"],
+          githubUrl: "https://github.com/och7905/privacy-guard-ai-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "AIONE LAB Official Portal & Application System",
+          description:
+            "Built the official website for Daejeon University's AIONE LAB and engineered a recruitment application system with real-time character counting, local auto-save, Formspree integration, and PDF export.",
+          badges: ["HTML/CSS/JS", "Formspree", "html2pdf.js"],
+          githubUrl: "https://github.com/DJU-AIONE/AIONE_LAB",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "AGV/OHT Multimodal Predictive Maintenance Prototype",
+          description:
+            "Multimodal anomaly detection and predictive maintenance AI model prototype combining time-series sensor telemetry with thermal imaging for industrial AGVs and OHTs.",
+          badges: ["Python", "PyTorch", "Multimodal AI"],
+          githubUrl: "https://github.com/och7905/agv-oht-multimodal-predictive-maintenance-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2025 – 2026",
+          title: "Vision-UP (Video-to-Audio Generation Research)",
+          description:
+            "Multimodal generative AI research synthesizing synchronized sound effects and audio from silent video visual context, supported by a large-scale audio-video preprocessing pipeline.",
+          badges: ["Python", "Deep Learning", "Multimodal"],
+          githubUrl: "https://github.com/och7905/Vision-UP",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026. 11.",
+          title: "AI Marketing Content Auto-Generation Web Prototype for SMBs",
+          description:
+            "Excellence Award winner at the 2026 DSC Shared University AI Practical Project Challenge. Built a generative AI web service automating online promotional copy and SNS content for small businesses.",
+          badges: ["TypeScript", "Generative AI", "Web"],
+          githubUrl: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "Multilingual Academic & Developer Portfolio Website",
+          description:
+            "Personal archive web application featuring KO/EN/JA localization, dark/light theme switching, print-ready A4 standard CV generation, and SEO with structured JSON-LD metadata.",
+          badges: ["React", "TypeScript", "SEO"],
+          githubUrl: "https://github.com/och7905/Personal_Website_Deployment",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026",
+          title: "Smart Study-Focus AIoT System",
+          description:
+            "AIoT care service integrating Arduino UNO R4 WiFi with the oneM2M (Mobius) standard IoT platform to monitor learner posture and ambient environment in real time.",
+          badges: ["C++", "Arduino", "oneM2M", "Python"],
+        },
+        {
+          period: "2026. 12.",
+          title: "Open-Source Web Portfolio Template",
+          description:
+            "Customizable web portfolio template created and open-sourced for hands-on participant practice at the GDGoC Daejeon University open session ('Collect & Create: Agentic AI').",
+          badges: ["HTML/CSS/JS", "Open Source"],
+          githubUrl: "https://github.com/och7905/portfolio-template",
+          githubLabel: "GitHub",
         },
       ],
     },
     publications: {
-      sectionTitle: "04. Publications",
+      sectionTitle: "05. Publications",
       items: [] as Array<{
         title: string;
         authors: string[];
@@ -1111,7 +1452,7 @@ export const portfolioDataByLang = {
       }>,
     },
     honors: {
-      sectionTitle: "05. Scholarships",
+      sectionTitle: "06. Scholarships",
       items: [
         {
           year: "2026. 11.",
@@ -1151,17 +1492,22 @@ export const portfolioDataByLang = {
       ],
     },
     competitions: {
-      sectionTitle: "06. Competitions",
+      sectionTitle: "07. Competitions",
       featured: null,
       items: [
         {
-          year: "2026. 11. 27.",
+          year: "2026. 11.",
           title: "2026 DSC Shared University (Daejeon) AI Practical Project Challenge",
           award: "Excellence Award",
-          organizer: "DSC Shared University & Woosong Univ. Anchor Project Group",
+          organizer: "DSC Shared University (Daejeon) & Woosong Univ. Anchor Project Group",
           description:
-            "Planned and developed a practical generative AI prototype solving local business and administrative challenges. Led end-to-end AI workflow implementation and presentation within a sprint schedule, winning the Excellence Award.",
+            "Developed and pitched a generative AI marketing content auto-generation web prototype to ease online promotion burdens for small businesses, winning the Excellence Award.",
           links: [
+            {
+              label: "GitHub Repository",
+              url: "https://github.com/och7905/Hacathon_AI-Project-showcase",
+              isExternal: true,
+            },
             {
               label: "Official Certificate (PDF Coming Soon)",
               url: "/docs/dsc_ai_challenge_certificate.pdf",
@@ -1176,12 +1522,12 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026. 11. 26.",
+          year: "2026. 11.",
           title: "2026 Joint Elementary, Secondary, and University Startup Competition (University Division)",
           award: "Excellence Award (President's Award)",
           organizer: "Daejeon University Anchor Project Group & SW University Project Group",
           description:
-            "Developed and pitched an innovative technology-driven startup model addressing regional and ICT challenges, winning the Excellence Award (Daejeon University President's Award) in the university division.",
+            "Led business model planning, prototype design, and pitch evaluation for an AI/SW-based technology startup addressing regional and industrial challenges, winning the University Division Excellence Award (President's Award).",
           links: [
             {
               label: "Official Certificate (PDF Coming Soon)",
@@ -1197,13 +1543,13 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026. 10. 30.",
-          title: "Grand Prize (1st Place) - 2026 Regional Social Venture Innovation Hackathon",
+          year: "2026. 10.",
+          title: "2026 Regional Social Venture Innovation Hackathon",
           titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
-          award: "GRAND PRIZE (1st Place)",
+          award: "Grand Prize · 1st Place",
           organizer: "Daejeon Regional University-Industry Cooperation Council & Local Social Venture Support Agencies",
           description:
-            "Architected and engineered end-to-end IT-driven sustainable social venture solutions addressing regional community challenges. Spearheaded system architecture and technical implementation, winning 1st Place (Grand Prize).",
+            "Engineered the system architecture and core logic for a data- and AI-driven local trend analysis social venture solution addressing Daejeon small business and community challenges, winning 1st Place (Grand Prize).",
           media: [
             {
               src: "/images/hackathon_grandprize_panel.jpg",
@@ -1231,40 +1577,40 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
-          title: "The 2nd COSS Intelligent IoT Hackathon (제2회 지능 IoT해커톤 경진대회)",
+          title: "The 2nd COSS Intelligent IoT Hackathon",
           award: "Participant",
           organizer: "IoT Innovation & Convergence University Group (COSS)",
           description:
-            "Developed end-to-end data acquisition pipelines bridging edge sensors with cloud backend analytics.",
+            "Implemented an end-to-end IoT data acquisition system reliably streaming and processing real-time environmental telemetry from edge sensor devices to a cloud backend analytics pipeline.",
         },
         {
           year: "2026",
-          title: "2026 CO-SHOW IoT & AI Convergence University Challenge",
+          title: "2026 CO-SHOW IoT & AI Convergence Challenge",
           award: "Participant",
           organizer: "IoT Innovation & Convergence University Group (COSS)",
           description:
-            "Designed and implemented an intelligent IoT service prototype integrating embedded device telemetry with AI models.",
+            "Designed and implemented an intelligent AIoT service prototype integrating embedded device telemetry with AI inference models for real-time environment diagnosis and feedback.",
         },
         {
           year: "2026",
-          title: "The 2nd IoT & AI Open Platform Challenge",
+          title: "The 2nd IoT & AI Open Platform (Mobius) Challenge",
           award: "Participant",
           organizer: "Korea Electronics Technology Institute (KETI) / IoT Forum",
           description:
-            "Built intelligent services leveraging the Mobius open-source standard IoT platform and data processing modules.",
+            "Developed an intelligent service leveraging the oneM2M-standard open-source Mobius IoT platform with sensor registration, resource tree management, and real-time data subscription modules.",
         },
         {
           year: "2025",
-          title: "The 1st COSS Intelligent IoT Hackathon (지능 IoT해커톤 대회)",
+          title: "The 1st COSS Intelligent IoT Hackathon",
           award: "Participant",
           organizer: "IoT Innovation & Convergence University Group (COSS)",
           description:
-            "Competed in the inaugural campus IoT hackathon, interfacing embedded microcontrollers with network backend endpoints.",
+            "Interfaced embedded microcontroller (MCU) sensor nodes directly with network backend API endpoints to build a real-time IoT monitoring prototype.",
         },
       ],
     },
     skills: {
-      sectionTitle: "07. Technical Skills",
+      sectionTitle: "08. Technical Skills",
       groups: [
         {
           category: "Programming Languages",
@@ -1350,6 +1696,7 @@ export function PrintableCV({
       summary: "연구 관심사 및 요약 (Summary & Research Interests)",
       education: "학력 (Education)",
       experience: "연구 및 개발 활동 경력 (Research & Experience)",
+      projects: "주요 프로젝트 (Projects)",
       publications: "논문 및 학술 연구 성과 (Publications)",
       honors: "장학 수혜 내역 (Scholarships)",
       competitions: "경진대회 및 해커톤 (Competitions & Hackathons)",
@@ -1359,6 +1706,7 @@ export function PrintableCV({
       summary: "研究関心・要約 (Summary & Research Interests)",
       education: "学歴 (Education)",
       experience: "研究・開発活動経歴 (Research & Experience)",
+      projects: "主要プロジェクト (Projects)",
       publications: "論文・研究成果 (Publications)",
       honors: "奨学金受給内訳 (Scholarships)",
       competitions: "コンペティション・ハッカソン (Competitions)",
@@ -1368,6 +1716,7 @@ export function PrintableCV({
       summary: "Summary & Research Interests",
       education: "Education",
       experience: "Research & Development Experience",
+      projects: "Projects",
       publications: "Publications",
       honors: "Scholarships",
       competitions: "Competitions & Hackathons",
@@ -1497,7 +1846,42 @@ export function PrintableCV({
       </section>
 
       {/* -------------------------------------------------------------
-          04. PUBLICATIONS (if any)
+          04. PROJECTS
+          ------------------------------------------------------------- */}
+      <section className="mb-4">
+        <h2 className="text-[11px] font-bold text-black border-b border-black pb-0.5 mb-2">
+          {sectionHeadings.projects}
+        </h2>
+        <div className="space-y-2">
+          {data.projects.items.map((proj: ProjectItem, idx: number) => (
+            <div key={idx} className="break-inside-avoid grid grid-cols-[105px_1fr] gap-2 items-baseline">
+              <span className="text-[10.5px] font-semibold text-zinc-700 tabular-nums">
+                {proj.period}
+              </span>
+              <div>
+                <div className="flex flex-wrap items-baseline gap-1.5">
+                  <span className="text-[11px] font-bold text-black">{proj.title}</span>
+                  {proj.subtitle && (
+                    <span className="text-[10px] font-semibold text-zinc-700">({proj.subtitle})</span>
+                  )}
+                  {proj.badges?.map((b: string, bIdx: number) => (
+                    <span key={bIdx} className="text-[10px] font-semibold text-zinc-700">[{b}]</span>
+                  ))}
+                </div>
+                <p className="text-[10px] text-zinc-700 mt-0.5 leading-snug">{proj.description}</p>
+                {proj.githubUrl && (
+                  <p className="text-[9.5px] text-zinc-600 mt-0.5">
+                    {proj.githubUrl.replace(/^https?:\/\//, "")}
+                  </p>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------------
+          05. PUBLICATIONS (if any)
           ------------------------------------------------------------- */}
       {data.publications.items.length > 0 && (
         <section className="mb-4 break-inside-avoid">
@@ -1883,7 +2267,7 @@ export default function AcademicPortfolio() {
       }
 
       // 3. 중간 섹션들 좌표 계산 (상단 오프셋 고려한 트리거 라인)
-      const sectionIds = ["about", "education", "experience", "publications", "honors", "competitions", "skills"];
+      const sectionIds = ["about", "education", "experience", "projects", "publications", "honors", "competitions", "skills"];
       const triggerOffset = scrollY + 220; // 상단 헤더 및 시선 위치 고려
 
       let currentSection = "about";
@@ -2474,7 +2858,67 @@ export default function AcademicPortfolio() {
             </section>
 
             {/* ---------------------------------------------------------------
-                04. PUBLICATIONS
+                04. PROJECTS
+                --------------------------------------------------------------- */}
+            <section id="projects" className="scroll-mt-24">
+              <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold mb-4 flex items-center gap-2">
+                <FolderGit2 className="w-3.5 h-3.5" />
+                <span>{data.projects.sectionTitle}</span>
+              </h2>
+
+              <div className="space-y-2">
+                {data.projects.items.map((proj: ProjectItem, idx: number) => (
+                  <div
+                    key={idx}
+                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-1 sm:gap-4 items-baseline"
+                  >
+                    <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
+                      {proj.period}
+                    </span>
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <h3 className="text-sm sm:text-base font-extrabold text-black dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                          {proj.title}
+                        </h3>
+                        {proj.subtitle && (
+                          <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                            ({proj.subtitle})
+                          </span>
+                        )}
+                        {proj.badges?.map((badge: string, bIdx: number) => (
+                          <span
+                            key={bIdx}
+                            className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 tracking-tight font-mono"
+                          >
+                            [{badge}]
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-400 leading-relaxed pt-0.5 font-normal">
+                        {proj.description}
+                      </p>
+                      {proj.githubUrl && (
+                        <div className="pt-2 flex flex-wrap items-center gap-2">
+                          <a
+                            href={proj.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-700/80 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/70 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
+                          >
+                            <GithubIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
+                            <span>{proj.githubLabel || "GitHub"}</span>
+                            <ExternalLink className="w-3 h-3 opacity-60 group-hover/chip:opacity-100 transition-opacity" />
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* ---------------------------------------------------------------
+                05. PUBLICATIONS
                 --------------------------------------------------------------- */}
             <section id="publications" className="scroll-mt-24">
               <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold mb-4 flex items-center gap-2">
