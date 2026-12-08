@@ -20,6 +20,8 @@ import {
   Menu,
   X,
   ZoomIn,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 
 // ============================================================================
@@ -2171,6 +2173,57 @@ export default function AcademicPortfolio() {
     caption: string;
     alt: string;
   } | null>(null);
+  const [expandedSections, setExpandedSections] = useState<{
+    experience: boolean;
+    projects: boolean;
+    competitions: boolean;
+  }>({
+    experience: false,
+    projects: false,
+    competitions: false,
+  });
+
+  const toggleSection = (key: "experience" | "projects" | "competitions") => {
+    setExpandedSections((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const renderAccordionToggle = (
+    key: "experience" | "projects" | "competitions",
+    totalCount: number
+  ) => {
+    if (totalCount <= 4) return null;
+    const isExpanded = expandedSections[key];
+    const remaining = totalCount - 4;
+    const label = isExpanded
+      ? language === "ko"
+        ? "접기"
+        : language === "ja"
+        ? "折りたたむ"
+        : "Show Less"
+      : language === "ko"
+      ? `더보기 (+${remaining}개 항목)`
+      : language === "ja"
+      ? `もっと見る (+${remaining}件)`
+      : `Show More (+${remaining} items)`;
+
+    return (
+      <div className="pt-3 flex justify-center sm:justify-start">
+        <button
+          type="button"
+          onClick={() => toggleSection(key)}
+          aria-expanded={isExpanded}
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold border border-zinc-200 dark:border-zinc-700/80 bg-zinc-50 hover:bg-rose-50 text-zinc-700 hover:text-rose-600 hover:border-rose-200 dark:bg-zinc-900/70 dark:hover:bg-rose-500/10 dark:text-zinc-300 dark:hover:text-rose-400 dark:hover:border-rose-500/30 transition-all duration-200 shadow-xs"
+        >
+          <span>{label}</span>
+          {isExpanded ? (
+            <ChevronUp className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronDown className="w-3.5 h-3.5" />
+          )}
+        </button>
+      </div>
+    );
+  };
 
   // 현재 선택된 언어의 데이터
   const data = portfolioDataByLang[language];
@@ -2784,7 +2837,9 @@ export default function AcademicPortfolio() {
               </h2>
 
               <div className="space-y-2">
-                {data.experience.items.map((exp: ExperienceItem, idx: number) => (
+                {data.experience.items
+                  .slice(0, expandedSections.experience ? undefined : 4)
+                  .map((exp: ExperienceItem, idx: number) => (
                   <div
                     key={idx}
                     className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-1 sm:gap-4 items-baseline"
@@ -2855,6 +2910,7 @@ export default function AcademicPortfolio() {
                   </div>
                 ))}
               </div>
+              {renderAccordionToggle("experience", data.experience.items.length)}
             </section>
 
             {/* ---------------------------------------------------------------
@@ -2867,7 +2923,9 @@ export default function AcademicPortfolio() {
               </h2>
 
               <div className="space-y-2">
-                {data.projects.items.map((proj: ProjectItem, idx: number) => (
+                {data.projects.items
+                  .slice(0, expandedSections.projects ? undefined : 4)
+                  .map((proj: ProjectItem, idx: number) => (
                   <div
                     key={idx}
                     className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-1 sm:gap-4 items-baseline"
@@ -2915,6 +2973,7 @@ export default function AcademicPortfolio() {
                   </div>
                 ))}
               </div>
+              {renderAccordionToggle("projects", data.projects.items.length)}
             </section>
 
             {/* ---------------------------------------------------------------
@@ -3025,7 +3084,9 @@ export default function AcademicPortfolio() {
               </h2>
 
               <div className="space-y-2">
-                {data.competitions.items.map((comp, idx) => (
+                {data.competitions.items
+                  .slice(0, expandedSections.competitions ? undefined : 4)
+                  .map((comp, idx) => (
                   <div
                     key={idx}
                     className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4 items-baseline"
@@ -3157,6 +3218,7 @@ export default function AcademicPortfolio() {
                   </div>
                 ))}
               </div>
+              {renderAccordionToggle("competitions", data.competitions.items.length)}
             </section>
 
             {/* ---------------------------------------------------------------
