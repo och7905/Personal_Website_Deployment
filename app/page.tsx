@@ -678,8 +678,8 @@ export const portfolioDataByLang = {
       sectionTitle: "08. Technical Skills",
       groups: [
         {
-          category: "프로그래밍 언어 (Programming Languages)",
-          items: ["C / C++", "Python", "SQL"],
+          category: "프로그래밍 언어 · 구현 경험 (Programming Languages)",
+          items: ["Python", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
           category: "AI & 데이터 기초 (AI & Data Basics)",
@@ -694,7 +694,7 @@ export const portfolioDataByLang = {
           items: ["Git / GitHub", "Linux / Ubuntu", "VS Code"],
         },
         {
-          category: "관심 분야 (Interests)",
+          category: "탐구 중인 관심 분야 (Interests · Learning)",
           items: ["Backend Development", "Data Engineering", "Generative Models"],
         },
       ],
@@ -1164,8 +1164,8 @@ export const portfolioDataByLang = {
       sectionTitle: "08. Technical Skills",
       groups: [
         {
-          category: "プログラミング言語 (Programming Languages)",
-          items: ["C / C++", "Python", "SQL"],
+          category: "プログラミング言語・実装経験 (Programming Languages)",
+          items: ["Python", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
           category: "AI & データ基礎 (AI & Data Basics)",
@@ -1180,7 +1180,7 @@ export const portfolioDataByLang = {
           items: ["Git / GitHub", "Linux / Ubuntu", "VS Code"],
         },
         {
-          category: "関心分野 (Interests)",
+          category: "探究中の関心分野 (Interests · Learning)",
           items: ["Backend Development", "Data Engineering", "Generative Models"],
         },
       ],
@@ -1651,8 +1651,8 @@ export const portfolioDataByLang = {
       sectionTitle: "08. Technical Skills",
       groups: [
         {
-          category: "Programming Languages",
-          items: ["C / C++", "Python", "SQL"],
+          category: "Programming Languages (Applied)",
+          items: ["Python", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
           category: "AI & Data Basics",
@@ -1667,7 +1667,7 @@ export const portfolioDataByLang = {
           items: ["Git / GitHub", "Linux / Ubuntu", "VS Code"],
         },
         {
-          category: "Interests",
+          category: "Interests & Learning Focus",
           items: ["Backend Development", "Data Engineering", "Generative Models"],
         },
       ],
