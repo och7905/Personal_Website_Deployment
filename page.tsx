@@ -240,6 +240,8 @@ export const portfolioDataByLang = {
       emptyPub: "현재 등재 준비 중인 논문 및 연구 성과가 업데이트될 예정입니다.",
       copyright: `© ${new Date().getFullYear()} 오창현. All rights reserved.`,
       footerNote: "학술 연구원 미니멀 테마 기반 제작",
+      archiveNotice:
+        "📌 본 페이지는 취업 준비 전 학부 과정에서 탐구하고 경험한 모든 학습·연구·프로젝트 과정을 기록한 마스터 아카이브입니다.",
     },
     navigation: [
       { id: "about", label: "소개" },
@@ -727,6 +729,8 @@ export const portfolioDataByLang = {
       emptyPub: "現在準備中の論文および研究成果が更新される予定です。",
       copyright: `© ${new Date().getFullYear()} Changhyeon Oh. All rights reserved.`,
       footerNote: "アカデミック・ミニマルデザイン",
+      archiveNotice:
+        "📌 本ページは、就職活動前の学部課程で探究・経験したすべての学習・研究・プロジェクトの過程を記録したマスターアーカイブです。",
     },
     navigation: [
       { id: "about", label: "紹介" },
@@ -1213,6 +1217,8 @@ export const portfolioDataByLang = {
       emptyPub: "Publications and research outputs will be updated here.",
       copyright: `© ${new Date().getFullYear()} Changhyeon Oh. All rights reserved.`,
       footerNote: "Designed with an academic & minimalist aesthetic.",
+      archiveNotice:
+        "📌 This page serves as a comprehensive master archive documenting all learning, research, and project experiences explored throughout my undergraduate journey prior to job applications.",
     },
     navigation: [
       { id: "about", label: "About" },
@@ -2792,7 +2798,11 @@ export default function AcademicPortfolio() {
               RIGHT: MAIN CONTENT AREA (우측 메인 콘텐츠)
               ================================================================= */}
           <main className="flex-1 min-w-0 space-y-16 lg:space-y-20 pb-32">
-            
+            {/* 마스터 아카이브 안내 배너 */}
+            <div className="px-4 py-3 rounded-xl bg-zinc-100/80 dark:bg-zinc-900/80 border border-zinc-200 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              {data.ui.archiveNotice}
+            </div>
+
             {/* ---------------------------------------------------------------
                 01. ABOUT ME
                 --------------------------------------------------------------- */}
