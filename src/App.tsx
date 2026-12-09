@@ -505,7 +505,7 @@ export const portfolioDataByLang = {
           description:
             "무음 영상의 시각적 맥락을 분석해 프레임과 동기화된 효과음 및 오디오를 생성하는 멀티모달 생성 AI 연구 및 대규모 오디오-비디오 데이터 전처리 파이프라인 구축.",
           badges: ["Python", "Deep Learning", "Multimodal"],
-          githubUrl: "https://github.com/och7905/Vision-UP",
+          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub 보기",
         },
         {
@@ -1003,7 +1003,7 @@ export const portfolioDataByLang = {
           description:
             "無音映像の視覚的文脈を解析しフレームと同期した効果音・オーディオを生成するマルチモーダル生成AI研究、および大規模オーディオ・ビデオデータ前処理パイプラインの構築。",
           badges: ["Python", "Deep Learning", "Multimodal"],
-          githubUrl: "https://github.com/och7905/Vision-UP",
+          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub",
         },
         {
@@ -1500,7 +1500,7 @@ export const portfolioDataByLang = {
           description:
             "Multimodal generative AI research synthesizing synchronized sound effects and audio from silent video visual context, supported by a large-scale audio-video preprocessing pipeline.",
           badges: ["Python", "Deep Learning", "Multimodal"],
-          githubUrl: "https://github.com/och7905/Vision-UP",
+          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub",
         },
         {
