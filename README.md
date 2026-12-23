@@ -2,6 +2,8 @@
 
 React 18, TypeScript, Tailwind CSS, Lucide React, Vite를 기반으로 제작된 **학술 연구원 및 개발자(Academic Researcher & Developer) 전용 미니멀 포트폴리오 웹사이트**입니다.
 
+<img width="480" alt="Changhyeon Oh Portfolio" src="docs/04_browser_portfolio_cv_animated.gif" />
+
 한국어, 일본어(日本語), 영어(English) 3개 국어를 원클릭으로 실시간 전환할 수 있으며, 최신 포트폴리오 데이터를 기반으로 표준 A4 학술 CV(이력서)를 즉시 PDF로 인쇄/다운로드할 수 있습니다. 첫 방문 시 눈이 편안한 **다크 모드(Dark Mode First)**를 기본으로 제공하며, 고대비 텍스트와 로즈 포인트 컬러를 통해 학술적 전문성과 엔지니어의 감성을 균형 있게 표현했습니다.
 
 ---
