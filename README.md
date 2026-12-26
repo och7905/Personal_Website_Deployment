@@ -128,6 +128,7 @@ React 18, TypeScript, Tailwind CSS, Lucide React, Vite를 기반으로 제작된
 ├── .env                     # Supabase 로컬 환경변수 (Git 제외 대상)
 ├── .env.example             # 환경변수 템플릿 예시
 ├── CONTEXT.md               # 프로젝트 설계 맥락 및 인수인계 문서
+├── LICENSE                  # 저작권 및 라이선스 (All Rights Reserved)
 └── README.md                # 포트폴리오 사용자 및 배포 안내서
 ```
 
@@ -336,5 +337,6 @@ publications: {
 
 ## 📄 라이선스
 
-© 2026 Changhyeon Oh. All rights reserved.  
-Academic Minimalist Portfolio Template.
+© 2026 Changhyeon Oh. All rights reserved.
+
+본 프로젝트의 소스 코드, 디자인 및 콘텐츠에 대한 모든 권리는 저작권자에게 있으며, 사전 서면 허가 없이 무단 복제, 수정 및 재배포할 수 없습니다. 자세한 내용은 [LICENSE](./LICENSE) 파일을 참고해 주세요.
