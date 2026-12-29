@@ -104,6 +104,24 @@ const BlogIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const OrcidIcon = ({ className }: { className?: string }) => (
+  <svg
+    aria-hidden="true"
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9 10v5" />
+    <circle cx="9" cy="7.5" r="0.6" fill="currentColor" stroke="none" />
+    <path d="M12.5 15V10h1.8a2.5 2.5 0 0 1 0 5h-1.8" />
+  </svg>
+);
+
 // ============================================================================
 // 2. 다국어 지원 (한국어 / 日本語 / English) 포트폴리오 데이터
 // ============================================================================
@@ -2843,6 +2861,12 @@ export const socials = [
     label: "GitHub",
   },
   {
+    name: "ORCID",
+    url: "https://orcid.org/0009-0001-7652-309X",
+    icon: OrcidIcon,
+    label: "0009-0001-7652-309X",
+  },
+  {
     name: "Study Blog",
     url: "https://blog.naver.com/och7905",
     icon: BlogIcon,
@@ -5559,18 +5583,18 @@ export default function AcademicPortfolio() {
 
             {viewerItem.kind === "pdf" && (
               <div className="flex-1 flex flex-col min-h-0">
-                <div className="px-4 py-1.5 text-[11px] bg-zinc-50 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 shrink-0 break-keep">
+                <div className="relative z-10 px-4 py-2 text-[11px] leading-relaxed bg-zinc-50 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 shrink-0 break-keep">
                   {language === "ko"
                     ? "브라우저·모바일 환경에 따라 PDF가 비어 보일 수 있습니다. 보이지 않으면 우측 상단 '새 탭에서 열기'를 눌러주세요."
                     : language === "ja"
                     ? "ブラウザ環境によりPDFが表示されない場合があります。その場合は右上の「新しいタブで開く」をご利用ください。"
                     : "PDF preview may appear blank in some browsers. If so, click 'Open in New Tab' above."}
                 </div>
-                <div className="flex-1 w-full bg-zinc-100 dark:bg-zinc-900 min-h-0">
+                <div className="relative z-0 flex-1 w-full bg-zinc-100 dark:bg-zinc-900 min-h-0 overflow-hidden">
                   <iframe
                     src={viewerItem.url}
                     title={viewerItem.title}
-                    className="w-full h-full border-0 bg-white"
+                    className="w-full h-full border-0 bg-white block"
                   />
                 </div>
               </div>
