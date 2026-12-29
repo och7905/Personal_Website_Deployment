@@ -366,6 +366,7 @@ const formatInlineLatex = (expr: string): string => {
     .replace(/\\text\{([^}]*)\}/g, "$1")
     .replace(/\\mathrm\{([^}]*)\}/g, "$1")
     .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "$1/$2")
+    .replace(/\\(log|ln|exp|sin|cos|tan|min|max)\b/g, "$1")
     .replace(/\\rho/g, "ρ")
     .replace(/\\alpha/g, "α")
     .replace(/\\beta/g, "β")
@@ -437,17 +438,36 @@ const renderGitHubReadmeToSafeHtml = (
     bq.classList.add(`gh-alert-${type}`);
     firstP.innerHTML = firstP.innerHTML.replace(match[0], "");
     // 콜아웃 내부에 파싱되지 않고 남은 **볼드** / `코드` 보정
-    bq.querySelectorAll("p, li").forEach((el) => {
-      if (el.innerHTML.includes("**") || el.innerHTML.includes("`")) {
-        el.innerHTML = el.innerHTML
-          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-          .replace(/`([^`]+)`/g, "<code>$1</code>");
-      }
-    });
     const titleEl = doc.createElement("p");
     titleEl.className = "gh-alert-title";
     titleEl.textContent = type.toUpperCase();
     bq.insertBefore(titleEl, bq.firstChild);
+  });
+
+  // CJK 조사·괄호 인접으로 CommonMark가 놓친 본문 내 잔여 **볼드** 보정 (코드 블록 제외)
+  doc.querySelectorAll("p, li, td, th").forEach((el) => {
+    if (!el.innerHTML.includes("**")) return;
+    const walker2 = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    let cur: Node | null;
+    while ((cur = walker2.nextNode())) {
+      const parent = cur.parentElement;
+      if (!parent || parent.closest("pre, code")) continue;
+      if (cur.nodeValue && cur.nodeValue.includes("**")) {
+        nodes.push(cur as Text);
+      }
+    }
+    nodes.forEach((tn) => {
+      const txt = tn.nodeValue || "";
+      if (!/\*\*[^*\n]+\*\*/.test(txt)) return;
+      const span = doc.createElement("span");
+      const escaped = txt
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      span.innerHTML = escaped.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+      tn.replaceWith(span);
+    });
   });
 
   // 코드 블록 외 텍스트 노드의 인라인 LaTeX ($...$) 가독성 변환
@@ -550,12 +570,12 @@ export const portfolioDataByLang = {
       sectionTitle: "02. Education",
       items: [
         {
-          period: "2022 – 현재",
+          period: "2022 – 2028.02",
           degree: "컴퓨터공학과 학사 과정 (B.Eng.)",
           institution: "대전대학교",
           location: "대전",
           url: "https://www.dju.ac.kr",
-          description: "학부 재학 / 백엔드 및 AI 엔지니어링 전공 탐구",
+          description: "2028년 2월 졸업 예정 · 병역 필 · 백엔드 및 AI 엔지니어링 전공",
         },
       ],
     },
@@ -986,7 +1006,6 @@ export const portfolioDataByLang = {
           period: "2026.07",
           category: "AIoT",
           title: "스마트 학습 집중력 케어 AIoT 시스템",
-          subtitle: "Smart Study-Focus AIoT System",
           description:
             "Arduino UNO R4 WiFi와 oneM2M(Mobius) 표준 IoT 플랫폼을 연동해 학습자의 자세와 주변 환경 데이터를 실시간 수집·분석하는 AIoT 케어 서비스.",
           badges: ["C++", "Arduino", "oneM2M", "Python"],
@@ -1285,12 +1304,12 @@ export const portfolioDataByLang = {
       sectionTitle: "02. Education",
       items: [
         {
-          period: "2022 – 現在",
+          period: "2022 – 2028.02",
           degree: "コンピュータ工学科 学士課程 (B.Eng.)",
           institution: "大田大学校",
           location: "大田、韓国",
           url: "https://www.dju.ac.kr",
-          description: "学部在学 / バックエンドおよびAIエンジニアリング専攻",
+          description: "2028年2月卒業予定・兵役済・バックエンドおよびAIエンジニアリング専攻",
         },
       ],
     },
@@ -1721,7 +1740,6 @@ export const portfolioDataByLang = {
           period: "2026.07",
           category: "AIoT",
           title: "スマート学習集中力ケア AIoT システム",
-          subtitle: "Smart Study-Focus AIoT System",
           description:
             "Arduino UNO R4 WiFiとoneM2M(Mobius)標準IoTプラットフォームを連携し、学習者の姿勢と周辺環境データをリアルタイム収集・分析するAIoTケアサービス。",
           badges: ["C++", "Arduino", "oneM2M", "Python"],
@@ -2019,12 +2037,12 @@ export const portfolioDataByLang = {
       sectionTitle: "02. Education",
       items: [
         {
-          period: "2022 – Present",
+          period: "2022 – 2028.02",
           degree: "B.Eng. in Computer Engineering",
           institution: "Daejeon University",
           location: "Daejeon, Korea",
           url: "https://www.dju.ac.kr",
-          description: "Undergraduate Student / Focus on Backend & AI Engineering",
+          description: "Expected Graduation: Feb 2028 · Military Service Completed · Focus on Backend & AI Engineering",
         },
       ],
     },
@@ -5341,7 +5359,7 @@ export default function AcademicPortfolio() {
 
             {viewerItem.kind === "pdf" && (
               <div className="flex-1 flex flex-col min-h-0">
-                <div className="px-4 py-1.5 text-[11px] bg-zinc-50 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 shrink-0">
+                <div className="px-4 py-1.5 text-[11px] bg-zinc-50 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 shrink-0 break-keep">
                   {language === "ko"
                     ? "브라우저·모바일 환경에 따라 PDF가 비어 보일 수 있습니다. 보이지 않으면 우측 상단 '새 탭에서 열기'를 눌러주세요."
                     : language === "ja"
