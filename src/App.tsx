@@ -418,6 +418,34 @@ const fixCjkBoldMarkdown = (markdown: string): string => {
     .join("");
 };
 
+const getProjectFilterGroup = (proj: ProjectItem): "ai" | "web" | "tools" => {
+  const cat = (proj.category || "").toLowerCase();
+  if (
+    cat.includes("연구") ||
+    cat.includes("研究") ||
+    cat.includes("research") ||
+    cat.includes("백엔드") ||
+    cat.includes("バックエンド") ||
+    cat.includes("backend") ||
+    cat.includes("aiot") ||
+    cat.includes("창업") ||
+    cat.includes("起業") ||
+    cat.includes("startup")
+  ) {
+    return "ai";
+  }
+  if (
+    cat.includes("웹") ||
+    cat.includes("web") ||
+    cat.includes("알고리즘") ||
+    cat.includes("アルゴリズム") ||
+    cat.includes("algorithm")
+  ) {
+    return "web";
+  }
+  return "tools";
+};
+
 const renderGitHubReadmeToSafeHtml = (
   markdown: string,
   owner: string,
@@ -3797,6 +3825,7 @@ export default function AcademicPortfolio() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [activeSection, setActiveSection] = useState("about");
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState<"all" | "ai" | "web" | "tools">("all");
   const [viewerItem, setViewerItem] = useState<ViewerItem | null>(null);
   const [readmeState, setReadmeState] = useState<{
     status: "idle" | "loading" | "success" | "error";
@@ -4803,93 +4832,145 @@ export default function AcademicPortfolio() {
                 04. PROJECTS
                 --------------------------------------------------------------- */}
             <section id="projects" className="scroll-mt-24">
-              <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold mb-4 flex items-center gap-2">
-                <FolderGit2 className="w-3.5 h-3.5" />
-                <span>{data.projects.sectionTitle}</span>
-              </h2>
+              <div className="mb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold flex items-center gap-2">
+                  <FolderGit2 className="w-3.5 h-3.5" />
+                  <span>{data.projects.sectionTitle}</span>
+                </h2>
+                <div className="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Project categories">
+                  {(
+                    [
+                      { key: "all", ko: "전체", ja: "すべて", en: "All" },
+                      { key: "ai", ko: "AI·연구", ja: "AI・研究", en: "AI & Research" },
+                      { key: "web", ko: "웹·서비스", ja: "Web・サービス", en: "Web & Apps" },
+                      { key: "tools", ko: "도구·실험", ja: "ツール・実験", en: "Tools & OSS" },
+                    ] as const
+                  ).map((tab) => {
+                    const count =
+                      tab.key === "all"
+                        ? data.projects.items.length
+                        : data.projects.items.filter(
+                            (p: ProjectItem) => getProjectFilterGroup(p) === tab.key
+                          ).length;
+                    const isActive = projectFilter === tab.key;
+                    const tabLabel = language === "ko" ? tab.ko : language === "ja" ? tab.ja : tab.en;
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() => setProjectFilter(tab.key)}
+                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors ${
+                          isActive
+                            ? "bg-rose-500 text-white border-rose-500 dark:bg-rose-500/90 dark:text-white dark:border-rose-500"
+                            : "bg-zinc-50 hover:bg-zinc-100 text-zinc-700 border-zinc-200 dark:bg-zinc-900/70 dark:hover:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700/80"
+                        }`}
+                      >
+                        <span>{tabLabel}</span>
+                        <span className={isActive ? "opacity-90 font-mono" : "text-zinc-400 dark:text-zinc-500 font-mono"}>
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               <div className="space-y-2">
-                {data.projects.items
-                  .slice(0, expandedSections.projects ? undefined : 4)
-                  .map((proj: ProjectItem, idx: number) => (
-                  <div
-                    key={idx}
-                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[136px_1fr] gap-1 sm:gap-4 items-baseline"
-                  >
-                    {proj.category ? (
-                      <div className="flex sm:flex-col items-baseline gap-2 sm:gap-0.5 shrink-0">
-                        <span className="text-xs font-bold text-zinc-900 dark:text-zinc-200 tracking-tight break-keep">
-                          {proj.category}
-                        </span>
-                        <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-500 tabular-nums tracking-tight break-keep">
+                {(() => {
+                  const indexed = data.projects.items.map((proj: ProjectItem, origIdx: number) => ({
+                    proj,
+                    origIdx,
+                  }));
+                  const filtered =
+                    projectFilter === "all"
+                      ? indexed
+                      : indexed.filter(({ proj }) => getProjectFilterGroup(proj) === projectFilter);
+                  const visible =
+                    projectFilter === "all" && !expandedSections.projects
+                      ? filtered.slice(0, 4)
+                      : filtered;
+                  return visible.map(({ proj, origIdx }) => (
+                    <div
+                      key={origIdx}
+                      className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[136px_1fr] gap-1 sm:gap-4 items-baseline"
+                    >
+                      {proj.category ? (
+                        <div className="flex sm:flex-col items-baseline gap-2 sm:gap-0.5 shrink-0">
+                          <span className="text-xs font-bold text-zinc-900 dark:text-zinc-200 tracking-tight break-keep">
+                            {proj.category}
+                          </span>
+                          <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-500 tabular-nums tracking-tight break-keep">
+                            {proj.period}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
                           {proj.period}
                         </span>
-                      </div>
-                    ) : (
-                      <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
-                        {proj.period}
-                      </span>
-                    )}
-                    <div className="space-y-1">
-                      <div className="flex flex-wrap items-baseline gap-2">
-                        <h3 className="text-sm sm:text-base font-extrabold text-black dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
-                          {proj.title}
-                        </h3>
-                        {proj.subtitle && (
-                          <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
-                            ({proj.subtitle})
-                          </span>
-                        )}
-                        {proj.badges?.map((badge: string, bIdx: number) => (
-                          <span
-                            key={bIdx}
-                            className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 tracking-tight font-mono"
-                          >
-                            {badge}
-                          </span>
-                        ))}
-                      </div>
-                      <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-400 leading-relaxed pt-0.5 font-normal">
-                        {proj.description}
-                      </p>
-                      {(proj.githubUrl || proj.inquiryLabel) && (
-                        <div className="pt-2 flex flex-wrap items-center gap-2">
-                          {proj.githubUrl && (
-                            <a
-                              href={proj.githubUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              onClick={(e) => openLinkInViewer(e, proj.githubUrl!, proj.title)}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-700/80 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/70 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
-                            >
-                              <GithubIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
-                              <span>{proj.githubLabel || "GitHub"}</span>
-                              <ExternalLink className="w-3 h-3 opacity-60 group-hover/chip:opacity-100 transition-opacity" />
-                            </a>
+                      )}
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-baseline gap-2">
+                          <h3 className="text-sm sm:text-base font-extrabold text-black dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                            {proj.title}
+                          </h3>
+                          {proj.subtitle && (
+                            <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                              ({proj.subtitle})
+                            </span>
                           )}
-                          {proj.inquiryLabel && (
-                            <a
-                              href={proj.inquiryUrl || "mailto:och7905@naver.com"}
-                              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
+                          {proj.badges?.map((badge: string, bIdx: number) => (
+                            <span
+                              key={bIdx}
+                              className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 tracking-tight font-mono"
                             >
-                              <Mail className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
-                              <span>{proj.inquiryLabel}</span>
-                              <ExternalLink className="w-3 h-3 opacity-60 group-hover/chip:opacity-100 transition-opacity" />
-                            </a>
-                          )}
+                              {badge}
+                            </span>
+                          ))}
                         </div>
-                      )}
-                      {proj.inquiryNote && (
-                        <p className="text-[11px] text-zinc-500 dark:text-zinc-400 pt-1 leading-relaxed">
-                          {proj.inquiryNote}
+                        <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-400 leading-relaxed pt-0.5 font-normal">
+                          {proj.description}
                         </p>
-                      )}
-                      {renderArchiveDetails(`proj-${idx}`, proj.details)}
+                        {(proj.githubUrl || proj.inquiryLabel) && (
+                          <div className="pt-2 flex flex-wrap items-center gap-2">
+                            {proj.githubUrl && (
+                              <a
+                                href={proj.githubUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => openLinkInViewer(e, proj.githubUrl!, proj.title)}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-700/80 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/70 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
+                              >
+                                <GithubIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
+                                <span>{proj.githubLabel || "GitHub"}</span>
+                                <ExternalLink className="w-3 h-3 opacity-60 group-hover/chip:opacity-100 transition-opacity" />
+                              </a>
+                            )}
+                            {proj.inquiryLabel && (
+                              <a
+                                href={proj.inquiryUrl || "mailto:och7905@naver.com"}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-300 border border-rose-200/80 dark:border-rose-500/30 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
+                              >
+                                <Mail className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
+                                <span>{proj.inquiryLabel}</span>
+                                <ExternalLink className="w-3 h-3 opacity-60 group-hover/chip:opacity-100 transition-opacity" />
+                              </a>
+                            )}
+                          </div>
+                        )}
+                        {proj.inquiryNote && (
+                          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 pt-1 leading-relaxed">
+                            {proj.inquiryNote}
+                          </p>
+                        )}
+                        {renderArchiveDetails(`proj-${origIdx}`, proj.details)}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  ));
+                })()}
               </div>
-              {renderAccordionToggle("projects", data.projects.items.length)}
+              {projectFilter === "all" && renderAccordionToggle("projects", data.projects.items.length)}
             </section>
 
             {/* ---------------------------------------------------------------
