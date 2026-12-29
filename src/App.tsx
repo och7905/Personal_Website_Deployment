@@ -2867,8 +2867,8 @@ export function PrintableCV({
                 <div className="flex flex-wrap items-baseline gap-1.5">
                   <span className="text-[11px] font-bold text-black">{exp.role}</span>
                   <span className="text-[11px] font-semibold text-zinc-800">@ {exp.institution}</span>
-                  {exp.lab && <span className="text-[10px] font-semibold text-zinc-700">[{exp.lab}]</span>}
-                  {exp.certNo && <span className="text-[10px] font-semibold text-zinc-700">[{exp.certNo}]</span>}
+                  {exp.lab && <span className="text-[10px] font-semibold text-zinc-700">({exp.lab})</span>}
+                  {exp.certNo && <span className="text-[10px] font-semibold text-zinc-700">({exp.certNo})</span>}
                   {exp.badges?.map((b: string, bIdx: number) => (
                     <span key={bIdx} className="text-[10px] font-semibold text-zinc-700">[{b}]</span>
                   ))}
@@ -4595,7 +4595,7 @@ export default function AcademicPortfolio() {
                         )}
                         {exp.lab && (
                           <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 tracking-tight font-mono">
-                            [{exp.lab}]
+                            {exp.lab}
                           </span>
                         )}
                         {exp.certNo && (
@@ -4608,7 +4608,7 @@ export default function AcademicPortfolio() {
                             key={bIdx}
                             className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 tracking-tight font-mono"
                           >
-                            [{badge}]
+                            {badge}
                           </span>
                         ))}
                       </div>
@@ -4687,7 +4687,7 @@ export default function AcademicPortfolio() {
                             key={bIdx}
                             className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 tracking-tight font-mono"
                           >
-                            [{badge}]
+                            {badge}
                           </span>
                         ))}
                       </div>
