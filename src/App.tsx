@@ -2844,7 +2844,7 @@ export const socials = [
   },
   {
     name: "LinkedIn",
-    url: "https://www.linkedin.com/in/%EC%B0%BD%ED%98%84-%EC%98%A4-365565459/",
+    url: "https://www.linkedin.com/in/och7905/",
     icon: LinkedinIcon,
     label: "LinkedIn",
   },
