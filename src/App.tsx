@@ -1172,7 +1172,7 @@ export const portfolioDataByLang = {
           award: "우수상",
           organizer: "DSC 공유대학(대전형) · 우송대학교 앵커사업단",
           description:
-            "소상공인 온라인 홍보·광고 콘텐츠 제작 부담을 줄이는 생성형 AI 마케팅 콘텐츠 자동 생성 웹 프로토타입을 기획·개발하고 발표를 완수하여 우수상 수상.",
+            "팀 M.T 머시닝 소속. 소상공인 온라인 홍보·광고 콘텐츠 제작 부담을 줄이는 생성형 AI 마케팅 콘텐츠 자동 생성 웹 프로토타입을 기획·개발하고 발표를 완수하여 우수상 수상.",
           links: [
             {
               label: "GitHub 보기",
@@ -1185,8 +1185,13 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "관련 보도기사",
+              label: "학과 수상 게시글",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555728&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "한국대학신문",
+              url: "https://news.unn.net/news/articleView.html?idxno=601679",
               isExternal: true,
             },
           ],
@@ -1208,8 +1213,13 @@ export const portfolioDataByLang = {
             "샌드위치 패널 내부 화재 대응 드릴링 로봇 시스템 '패널가드(Panel Guard)'의 기술 창업 비즈니스 모델 기획 및 시스템 설계·발표 평가를 주도하여 대학부 최우수상(총장상) 수상.",
           links: [
             {
-              label: "관련 보도기사",
+              label: "학과 수상 게시글",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "뉴시스",
+              url: "https://www.newsis.com/view/NISX20261127_0003886116",
               isExternal: true,
             },
           ],
@@ -1228,7 +1238,7 @@ export const portfolioDataByLang = {
           award: "대상 · 1위 (대전권대학 산학협의체 회장상)",
           organizer: "대전권 대학연합 산학협력협의체 및 지자체 소셜벤처 지원기관",
           description:
-            "대전 지역 소상공인 및 지역사회 과제를 해결하는 데이터·AI 기반 로컬 트렌드 분석 소셜벤처 솔루션의 시스템 아키텍처와 핵심 로직을 구현하여 전체 1위(대상) 수상.",
+            "팀 M.T 머시닝 소속. 대전 지역 소상공인 및 지역사회 과제를 해결하는 데이터·AI 기반 로컬 트렌드 분석 소셜벤처 솔루션의 시스템 아키텍처와 핵심 로직을 구현하여 전체 1위(대상) 수상.",
           media: [
             {
               src: "/images/2026-10_social-venture-hackathon-panel.jpg",
@@ -1243,8 +1253,18 @@ export const portfolioDataByLang = {
           ],
           links: [
             {
-              label: "관련 보도기사",
+              label: "학과 수상 게시글",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555184&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "한국대학신문",
+              url: "https://news.unn.net/news/articleView.html?idxno=599809",
+              isExternal: true,
+            },
+            {
+              label: "네이버 뉴스 (뉴스1)",
+              url: "https://n.news.naver.com/article/421/0009266197?sid=102",
               isExternal: true,
             },
             {
@@ -1905,7 +1925,7 @@ export const portfolioDataByLang = {
           award: "優秀賞",
           organizer: "DSC共有大学（大田型）・又松大学校アンカー事業団",
           description:
-            "小規模事業者のオンライン広報・広告コンテンツ制作の負担を軽減する生成AIマーケティングコンテンツ自動生成Webプロトタイプを開発・発表し、優秀賞を受賞。",
+            "チームM.T 머시닝所属。小規模事業者のオンライン広報・広告コンテンツ制作の負担を軽減する生成AIマーケティングコンテンツ自動生成Webプロトタイプを開発・発表し、優秀賞を受賞。",
           links: [
             {
               label: "GitHub",
@@ -1918,8 +1938,13 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "関連報道記事",
+              label: "学科受賞記事",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555728&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "韓国大学新聞",
+              url: "https://news.unn.net/news/articleView.html?idxno=601679",
               isExternal: true,
             },
           ],
@@ -1941,8 +1966,13 @@ export const portfolioDataByLang = {
             "サンドイッチパネル内部火災対応の穿孔進入型ロボットシステム『パネルガード (Panel Guard)』の技術創業ビジネスモデル企画およびシステム設計・発表評価を主導し、大学部最優秀賞（総長賞）を受賞。",
           links: [
             {
-              label: "関連報道記事",
+              label: "学科受賞記事",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "Newsis",
+              url: "https://www.newsis.com/view/NISX20261127_0003886116",
               isExternal: true,
             },
           ],
@@ -1961,7 +1991,7 @@ export const portfolioDataByLang = {
           award: "大賞 · 1位（大田圏大学産学協議体会長賞）",
           organizer: "大田圏大学連合産学協力協議体および自治体ソーシャルベンチャー支援機関",
           description:
-            "大田地域の小規模事業者および地域社会の課題を解決するデータ・AIベースのローカルトレンド分析ソーシャルベンチャーソリューションのシステムアーキテクチャとコアロジックを実装し、全体1位（大賞）を受賞。",
+            "チームM.T 머시닝所属。大田地域の小規模事業者および地域社会の課題を解決するデータ・AIベースのローカルトレンド分析ソーシャルベンチャーソリューションのシステムアーキテクチャとコアロジックを実装し、全体1位（大賞）を受賞。",
           media: [
             {
               src: "/images/2026-10_social-venture-hackathon-panel.jpg",
@@ -1976,8 +2006,18 @@ export const portfolioDataByLang = {
           ],
           links: [
             {
-              label: "関連報道記事",
+              label: "学科受賞記事",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555184&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "韓国大学新聞",
+              url: "https://news.unn.net/news/articleView.html?idxno=599809",
+              isExternal: true,
+            },
+            {
+              label: "Naver News (News1)",
+              url: "https://n.news.naver.com/article/421/0009266197?sid=102",
               isExternal: true,
             },
             {
@@ -2640,7 +2680,7 @@ export const portfolioDataByLang = {
           award: "Excellence Award",
           organizer: "DSC Shared University (Daejeon) & Woosong Univ. Anchor Project Group",
           description:
-            "Developed and pitched a generative AI marketing content auto-generation web prototype to ease online promotion burdens for small businesses, winning the Excellence Award.",
+            "Team M.T Machining. Developed and pitched a generative AI marketing content auto-generation web prototype to ease online promotion burdens for small businesses, winning the Excellence Award.",
           links: [
             {
               label: "GitHub Repository",
@@ -2653,8 +2693,13 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "Press Article",
+              label: "Department Post",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555728&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "UNN News",
+              url: "https://news.unn.net/news/articleView.html?idxno=601679",
               isExternal: true,
             },
           ],
@@ -2676,8 +2721,13 @@ export const portfolioDataByLang = {
             "Led business model planning, system architecture design, and pitch evaluation for 'Panel Guard', a TBM-inspired drilling fire-suppression robot system, winning the University Division Excellence Award (President's Award).",
           links: [
             {
-              label: "Press Article",
+              label: "Department Post",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "Newsis",
+              url: "https://www.newsis.com/view/NISX20261127_0003886116",
               isExternal: true,
             },
           ],
@@ -2696,7 +2746,7 @@ export const portfolioDataByLang = {
           award: "Grand Prize · 1st Place (Daejeon Univ.-Industry Council President's Award)",
           organizer: "Daejeon Regional University-Industry Cooperation Council & Local Social Venture Support Agencies",
           description:
-            "Engineered the system architecture and core logic for a data- and AI-driven local trend analysis social venture solution addressing Daejeon small business and community challenges, winning 1st Place (Grand Prize).",
+            "Team M.T Machining. Engineered the system architecture and core logic for a data- and AI-driven local trend analysis social venture solution addressing Daejeon small business and community challenges, winning 1st Place (Grand Prize).",
           media: [
             {
               src: "/images/2026-10_social-venture-hackathon-panel.jpg",
@@ -2711,8 +2761,18 @@ export const portfolioDataByLang = {
           ],
           links: [
             {
-              label: "Press Article",
+              label: "Department Post",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555184&bbsId=2679&mi=7049",
+              isExternal: true,
+            },
+            {
+              label: "UNN News",
+              url: "https://news.unn.net/news/articleView.html?idxno=599809",
+              isExternal: true,
+            },
+            {
+              label: "Naver News (News1)",
+              url: "https://n.news.naver.com/article/421/0009266197?sid=102",
               isExternal: true,
             },
             {
