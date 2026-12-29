@@ -560,8 +560,8 @@ export const portfolioDataByLang = {
       ],
       highlights: [
         { keyword: "AIONE 연구실", url: "https://sites.google.com/view/aionelab/education?authuser=0" },
-        { keyword: "FastAPI 기반 백엔드 API", url: "#skills" },
-        { keyword: "멀티모달 생성 모델", url: "#experience" },
+        { keyword: "FastAPI 기반 백엔드 API" },
+        { keyword: "멀티모달 생성 모델" },
       ],
       hobbyNote:
         "연구와 코딩 외 시간에는 활력 유지를 위한 웨이트 트레이닝과 리그 오브 레전드(LoL)를 즐깁니다.",
@@ -1294,8 +1294,8 @@ export const portfolioDataByLang = {
       ],
       highlights: [
         { keyword: "AIONE研究室", url: "https://sites.google.com/view/aionelab/education?authuser=0" },
-        { keyword: "FastAPIベースのバックエンドAPI", url: "#skills" },
-        { keyword: "マルチモーダル生成モデル", url: "#experience" },
+        { keyword: "FastAPIベースのバックエンドAPI" },
+        { keyword: "マルチモーダル生成モデル" },
       ],
       hobbyNote:
         "研究やコーディング以外の時間には、体力を維持するためのウェイトトレーニングや League of Legends を楽しんでいます。",
@@ -2027,8 +2027,8 @@ export const portfolioDataByLang = {
       ],
       highlights: [
         { keyword: "AIONE Lab", url: "https://sites.google.com/view/aionelab/education?authuser=0" },
-        { keyword: "FastAPI backend APIs", url: "#skills" },
-        { keyword: "multimodal generative models", url: "#experience" },
+        { keyword: "FastAPI backend APIs" },
+        { keyword: "multimodal generative models" },
       ],
       hobbyNote:
         "Outside of research and coding, I enjoy resistance weight training to stay energized and playing League of Legends.",
@@ -4214,10 +4214,10 @@ export default function AcademicPortfolio() {
     }
   };
 
-  // 8) 본문 속 하이라이트 키워드 하이퍼링크 렌더링 함수
+  // 8) 본문 속 하이라이트 키워드 (링크가 있으면 하이퍼링크, 없으면 단순 강조) 렌더링 함수
   const renderParagraphWithHighlights = (
     paragraph: string,
-    highlights: Array<{ keyword: string; url: string }>
+    highlights: Array<{ keyword: string; url?: string }>
   ) => {
     if (!highlights || highlights.length === 0) return paragraph;
     const escapedKeywords = highlights
@@ -4230,16 +4230,27 @@ export default function AcademicPortfolio() {
     return parts.map((part, pIdx) => {
       const matched = highlights.find((h) => h.keyword === part);
       if (matched) {
+        if (!matched.url) {
+          return (
+            <strong
+              key={pIdx}
+              className="font-bold text-zinc-950 dark:text-zinc-100"
+            >
+              {part}
+            </strong>
+          );
+        }
         const isExternal = matched.url.startsWith("http");
+        const targetUrl = matched.url;
         return (
           <a
             key={pIdx}
-            href={matched.url}
+            href={targetUrl}
             target={isExternal ? "_blank" : undefined}
             rel={isExternal ? "noopener noreferrer" : undefined}
             onClick={
-              !isExternal && matched.url.startsWith("#")
-                ? (e) => scrollToSection(e, matched.url.slice(1))
+              !isExternal && targetUrl.startsWith("#")
+                ? (e) => scrollToSection(e, targetUrl.slice(1))
                 : undefined
             }
             className="inline-flex items-baseline gap-1 font-bold text-rose-700 dark:text-rose-300 bg-rose-500/10 dark:bg-rose-500/15 px-1.5 py-0.5 rounded-md border border-rose-500/20 hover:border-rose-500/50 hover:bg-rose-500/20 dark:hover:bg-rose-500/25 transition-colors duration-200 cursor-pointer tracking-tight"
