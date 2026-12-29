@@ -150,6 +150,7 @@ export interface ExperienceItem {
 
 export interface ProjectItem {
   period: string;
+  category?: string;
   title: string;
   subtitle?: string;
   description: string;
@@ -711,23 +712,25 @@ export const portfolioDataByLang = {
       sectionTitle: "04. Projects",
       items: [
         {
-          period: "2026.12.23",
-          title: "edge-track-blackjack",
+          period: "2026.08 – 2026.12",
+          category: "연구",
+          title: "Vision-UP (Video-to-Audio 생성 연구)",
           description:
-            "확률 연구·연습용 유한 덱 블랙잭 잔여 슈(A~K) 추적 및 정밀 DP 기반 기댓값(EV) 의사결정 시뮬레이터 오프라인 웹 앱. Hi-Lo 카운팅·인덱스 편차 탐지, 5개 액션 조건부 EV 비교 및 30만 핸드 몬테카를로 백테스트 검증 구현.",
-          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
-          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+            "Vision-UP 진로탐색학점제 2등 수상·장학금 수혜(팀 AIONE+ 팀장). 영상 속 물리적 단서(질량 추정) 검증을 통한 자동 음향 생성(PAVAS) 개선 연구 및 대규모 오디오-비디오 데이터 전처리 파이프라인 구축.",
+          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
+          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub 보기",
           details: {
-            why: "유한 덱 환경에서 카드 구성 변화에 따른 정확한 기댓값(EV)과 단순 카운팅 전략의 차이를 직접 계산·검증해 보고자 기획함.",
-            role: "개인 프로젝트로 확률 계산 엔진(DP·몬테카를로), FastAPI 백엔드, 오프라인 웹 UI 설계·구현.",
-            decision: "단순 경험 법칙 대신 잔여 슈(A~K) 상태를 추적하는 정밀 DP로 5개 액션의 조건부 EV를 비교하고, Hi-Lo 인덱스 편차 탐지와 30만 핸드 백테스트를 분리 검증함.",
-            result: "오프라인 웹 시뮬레이터 구현 및 30만 핸드 몬테카를로 백테스트 검증 완료.",
-            learning: "상태 공간이 커질수록 연산 비용이 증가하므로, 캐싱·근사 전략 비교와 실행 시간 벤치마크를 함께 정리하면 기술 설득력이 더 높아짐.",
+            why: "기존 PAVAS는 VLM(Qwen2.5-VL)의 확률적 추측에 의존해 철구·스티로폼 오분류 같은 시각 착시에 취약하고, [m, v] 2개 변수 병목으로 재질·충돌 음향 정합성이 저하됨.",
+            role: "팀 AIONE+(3명: 오창현 팀장·권관우·장준혁, 지도교수 전승현) 팀장으로 연구 방향 및 파이프라인 총괄.",
+            decision: "대규모 VLM·MMAudio DiT 백본 재학습은 Out of Scope로 동결하고, 3D 기하 적분(SAM 2+CUT3R)·광학 밀도(MINC/ViT)·충실도(α) 수식 산출과 경량 FiLM/AdaLN 질량 물리 엔진 어댑터만 학습해 파라미터를 경량화함.",
+            result: "2026.09~12(15주·총 108시간) 수행, 목표 달성률 100%, Vision-UP 진로탐색학점제 2등 수상 및 장학금(팀 40만 원) 수혜.",
+            learning: "데이터 축소 10% 기준 검증이므로 전체 데이터셋 일반화 성능과 은닉 구조 충실도 기본값(0.5) 추정의 정밀화가 남은 한계임.",
           },
         },
         {
-          period: "2026.12.23",
+          period: "2026.12",
+          category: "웹 · 서비스",
           title: "MyTimePyo",
           description:
             "대전대학교 시간표·학점·졸업자가진단·출석·공지·학식 올인원 캠퍼스 웹 앱. 엑셀·에브리타임 스크린샷 OCR 자동 인식, 55개+ 학과 졸업기준·캠퍼스맵 동선 경고, GitHub Actions 스냅샷·Vercel 프록시 이중 구조 적용.",
@@ -743,23 +746,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.23",
-          title: "github-logo-studio",
-          description:
-            "GitHub README용 픽셀·모던 로고 및 투명 배경 애니메이션 GIF89a 제작·검증 AI 에이전트 Skill & 레퍼런스 아카이브. 무의존성 인코더·전 프레임 검증기 내장 및 레퍼런스 13종 수록.",
-          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
-          githubUrl: "https://github.com/och7905/github-logo-studio",
-          githubLabel: "GitHub 보기",
-          details: {
-            why: "GitHub README 배너를 만들 때마다 외부 라이브러리 설치·투명 배경 깨짐·프레임 잔상 문제가 반복되어 재사용 가능한 워크플로우가 필요했음.",
-            role: "Skill 워크플로우 설계, 무의존성 GIF89a 인코더·전 프레임 검증기 구현, 레퍼런스 13종 아카이브 구축.",
-            decision: "외부 이미지 패키지 의존성을 없앤 직접 인코더를 구성하고, 생성 후 모든 프레임을 자동 검증해 깨짐·오류를 사전에 걸러내도록 설계함.",
-            result: "AI 에이전트 Skill 패키지 및 레퍼런스 13종 공개.",
-            learning: "출력 결과를 눈으로만 확인하지 않고 프레임 단위 자동 검증을 끼워 넣은 방식이 생성형 워크플로우 품질을 안정화하는 데 효과적이었음.",
-          },
-        },
-        {
-          period: "2026.12.23",
+          period: "2026.12",
+          category: "AI · 백엔드",
           title: "gridguard-hvac",
           description:
             "공간 등급제·결정론적 하드 가드레일 기반 캠퍼스 HVAC 에너지 절감 시뮬레이터 및 관제 대시보드. 가정치 기준 -17.1% 절감 시뮬레이션, Shadow Mode·Kill Switch·승인 게이트 내장.",
@@ -775,7 +763,42 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026",
+          period: "2026.12",
+          category: "알고리즘 · 웹",
+          title: "edge-track-blackjack",
+          description:
+            "확률 연구·연습용 유한 덱 블랙잭 잔여 슈(A~K) 추적 및 정밀 DP 기반 기댓값(EV) 의사결정 시뮬레이터 오프라인 웹 앱. Hi-Lo 카운팅·인덱스 편차 탐지, 5개 액션 조건부 EV 비교 및 30만 핸드 몬테카를로 백테스트 검증 구현.",
+          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
+          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+          githubLabel: "GitHub 보기",
+          details: {
+            why: "유한 덱 환경에서 카드 구성 변화에 따른 정확한 기댓값(EV)과 단순 카운팅 전략의 차이를 직접 계산·검증해 보고자 기획함.",
+            role: "개인 프로젝트로 확률 계산 엔진(DP·몬테카를로), FastAPI 백엔드, 오프라인 웹 UI 설계·구현.",
+            decision: "단순 경험 법칙 대신 잔여 슈(A~K) 상태를 추적하는 정밀 DP로 5개 액션의 조건부 EV를 비교하고, Hi-Lo 인덱스 편차 탐지와 30만 핸드 백테스트를 분리 검증함.",
+            result: "오프라인 웹 시뮬레이터 구현 및 30만 핸드 몬테카를로 백테스트 검증 완료.",
+            learning: "상태 공간이 커질수록 연산 비용이 증가하므로, 캐싱·근사 전략 비교와 실행 시간 벤치마크를 함께 정리하면 기술 설득력이 더 높아짐.",
+          },
+        },
+        {
+          period: "2026.12",
+          category: "AI · 도구",
+          title: "github-logo-studio",
+          description:
+            "GitHub README용 픽셀·모던 로고 및 투명 배경 애니메이션 GIF89a 제작·검증 AI 에이전트 Skill & 레퍼런스 아카이브. 무의존성 인코더·전 프레임 검증기 내장 및 레퍼런스 13종 수록.",
+          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
+          githubUrl: "https://github.com/och7905/github-logo-studio",
+          githubLabel: "GitHub 보기",
+          details: {
+            why: "GitHub README 배너를 만들 때마다 외부 라이브러리 설치·투명 배경 깨짐·프레임 잔상 문제가 반복되어 재사용 가능한 워크플로우가 필요했음.",
+            role: "Skill 워크플로우 설계, 무의존성 GIF89a 인코더·전 프레임 검증기 구현, 레퍼런스 13종 아카이브 구축.",
+            decision: "외부 이미지 패키지 의존성을 없앤 직접 인코더를 구성하고, 생성 후 모든 프레임을 자동 검증해 깨짐·오류를 사전에 걸러내도록 설계함.",
+            result: "AI 에이전트 Skill 패키지 및 레퍼런스 13종 공개.",
+            learning: "출력 결과를 눈으로만 확인하지 않고 프레임 단위 자동 검증을 끼워 넣은 방식이 생성형 워크플로우 품질을 안정화하는 데 효과적이었음.",
+          },
+        },
+        {
+          period: "2026.12",
+          category: "AI · 도구",
           title: "code-mentor-guard",
           description:
             "AI 생성 코드의 단순 복붙을 막고, 구조·파일 연결관계 분석과 퀴즈·직접 수정 과제로 자기주도 학습을 유도하는 AI 코딩 멘토 스킬 쇼케이스.",
@@ -791,7 +814,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.09",
+          period: "2026.12",
+          category: "데스크톱 앱",
           title: "algo-pulse",
           description:
             "본인 SNS 계정 세션 기반 개인화 알고리즘 역분석 및 실시간 트렌드 탐지 데스크톱 앱. Zero-Trust 로컬 세션 격리·마스킹, 다중 채널 라우팅 및 .exe 배포 구현.",
@@ -807,7 +831,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.08",
+          period: "2026.12",
+          category: "데스크톱 앱",
           title: "docu-pilot",
           description:
             "비전공자를 위한 AI 기반 Word(.docx)·PPT(.pptx) 문서 자동화 데스크톱 앱. 로컬 LLM(Ollama) 및 외부 API 하이브리드 구조와 스마트 표 양식 자동 채우기 구현.",
@@ -823,7 +848,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.07",
+          period: "2026.12",
+          category: "데스크톱 앱",
           title: "privacy-guard-ai",
           description:
             "온디바이스 AI 및 컴퓨터 비전 기술을 활용하여 민감한 개인정보를 외부 서버 전송 없이 로컬에서 안전하게 탐지·비식별화하는 데스크톱 애플리케이션.",
@@ -839,7 +865,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.02",
+          period: "2026.12",
+          category: "AI · 연구",
           title: "AGV/OHT 멀티모달 예지보전 프로토타입",
           description:
             "산업용 무인운반차(AGV/OHT)의 시계열 센서 데이터와 열화상 이미지를 결합해 설비 이상 징후를 조기 탐지하는 멀티모달 예지보전 AI 모델 프로토타입.",
@@ -855,7 +882,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.01",
+          period: "2026.12",
+          category: "오픈소스",
           title: "오픈소스 웹 포트폴리오 템플릿",
           description:
             "GDGoC 대전대학교 오픈 세션('Collect & Create: Agentic AI') 참가자 실습을 위해 제작·배포한 누구나 손쉽게 커스터마이징 가능한 웹 포트폴리오 템플릿.",
@@ -871,7 +899,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.29 ~ 2026.10.30",
+          period: "2026.10.29 – 10.30",
+          category: "대회 · 웹",
           title: "소상공인 AI 마케팅 콘텐츠 자동 생성 웹 프로토타입",
           description:
             "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지 우수상 수상작. 소상공인의 온라인 홍보·광고 문구 및 SNS 콘텐츠 제작을 자동화하는 생성형 AI 웹 서비스 구현.",
@@ -887,7 +916,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.26 ~",
+          period: "2026.10 – 현재",
+          category: "웹 · 서비스",
           title: "다국어 개인 학술·개발 포트폴리오 웹사이트",
           description:
             "한국어·영어·일본어(KO/EN/JA) 지원, 다크/라이트 테마 전환, 인쇄용 표준 CV 출력 및 SEO·구조화된 데이터(JSON-LD)를 적용한 개인 아카이브 웹 애플리케이션.",
@@ -903,7 +933,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.09",
+          period: "2026.10",
+          category: "웹 · 서비스",
           title: "AIONE LAB 공식 포털 & 지원 시스템",
           description:
             "대전대학교 컴퓨터공학과 AI 연구실(AIONE LAB) 공식 웹사이트 구축 및 실시간 글자 수 카운터·로컬 자동 저장·Formspree 연동·PDF 자동 생성 지원서 시스템 개발.",
@@ -919,7 +950,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.01",
+          period: "2026.10",
+          category: "대회 · 창업",
           title: "패널가드 (Panel Guard)",
           description:
             "샌드위치 패널 내부 화재의 급속 확산 문제를 해결하기 위한 TBM(터널보링머신) 원리 응용 드릴링 진입형 화재 대응 로봇 시스템 기획·설계. ESP32·IMU 센서 기반 자세·궤적 제어 및 온도 감응형 튜브 소화기 삽입 솔루션을 제안하여 초중고대 연합 창업경진대회 대학부 최우수상 수상.",
@@ -937,23 +969,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.8.18 ~",
-          title: "Vision-UP (Video-to-Audio 생성 연구)",
-          description:
-            "Vision-UP 진로탐색학점제 2등 수상·장학금 수혜(팀 AIONE+ 팀장). 영상 속 물리적 단서(질량 추정) 검증을 통한 자동 음향 생성(PAVAS) 개선 연구 및 대규모 오디오-비디오 데이터 전처리 파이프라인 구축.",
-          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
-          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
-          githubLabel: "GitHub 보기",
-          details: {
-            why: "기존 PAVAS는 VLM(Qwen2.5-VL)의 확률적 추측에 의존해 철구·스티로폼 오분류 같은 시각 착시에 취약하고, [m, v] 2개 변수 병목으로 재질·충돌 음향 정합성이 저하됨.",
-            role: "팀 AIONE+(3명: 오창현 팀장·권관우·장준혁, 지도교수 전승현) 팀장으로 연구 방향 및 파이프라인 총괄.",
-            decision: "대규모 VLM·MMAudio DiT 백본 재학습은 Out of Scope로 동결하고, 3D 기하 적분(SAM 2+CUT3R)·광학 밀도(MINC/ViT)·충실도(α) 수식 산출과 경량 FiLM/AdaLN 질량 물리 엔진 어댑터만 학습해 파라미터를 경량화함.",
-            result: "2026.09~12(15주·총 108시간) 수행, 목표 달성률 100%, Vision-UP 진로탐색학점제 2등 수상 및 장학금(팀 40만 원) 수혜.",
-            learning: "데이터 축소 10% 기준 검증이므로 전체 데이터셋 일반화 성능과 은닉 구조 충실도 기본값(0.5) 추정의 정밀화가 남은 한계임.",
-          },
-        },
-        {
-          period: "2026.07.13",
+          period: "2026.07",
+          category: "AIoT",
           title: "스마트 학습 집중력 케어 AIoT 시스템",
           subtitle: "Smart Study-Focus AIoT System",
           description:
@@ -1421,23 +1438,25 @@ export const portfolioDataByLang = {
       sectionTitle: "04. Projects",
       items: [
         {
-          period: "2026.12.23",
-          title: "edge-track-blackjack",
+          period: "2026.08 – 2026.12",
+          category: "研究",
+          title: "Vision-UP (Video-to-Audio 生成研究)",
           description:
-            "確率研究・練習用の有限デッキ・ブラックジャック残余シュー(A~K)追跡および精密DPベースの期待値(EV)意思決定シミュレーター（オフラインWebアプリ）。Hi-Loカウンティング・インデックス偏差検出、5アクションの条件付きEV比較、30万ハンドのモンテカルロバックテスト検証を実装。",
-          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
-          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+            "Vision-UP 進路探索単位制 2位受賞・奨学金受給（チーム AIONE+ リーダー）。映像内の物理的手がかり（質量推定）検証を通じた自動音響生成（PAVAS）改善研究および大規模オーディオ・ビデオデータ前処理パイプラインの構築。",
+          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
+          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub",
           details: {
-            why: "有限デッキ環境でカード構成の変化に伴う正確な期待値(EV)と単純なカウンティング戦略の差を定量検証するため開発。",
-            role: "個人開発としてDP/モンテカルロ計算エンジン、FastAPIバックエンド、オフラインWeb UIを設計・実装。",
-            decision: "経験則ではなく残余シュー(A~K)を追跡する精密DPで5アクションの条件付きEVを比較し、30万ハンドのバックテストで裏付けた。",
-            result: "オフラインWebシミュレーターおよび30万ハンドのモンテカルロバックテスト検証を完了。",
-            learning: "状態空間拡大に伴う計算コストを抑えるキャッシュ・近似比較と処理時間ベンチマークの追加が今後の課題。",
+            why: "既存PAVASはVLM(Qwen2.5-VL)の推測依存で視覚錯視に弱く、[m, v]の2変数ボトルネックにより材質・衝突音の整合性が低下していた。",
+            role: "チームAIONE+（3名：オ・チャンヒョン（リーダー）、クォン・グァヌ、チャン・ジュンヒョク、指導教員：チョン・スンヒョン）のリーダーとして研究とパイプラインを統括。",
+            decision: "大規模バックボーン再学習をOut of Scopeとして凍結し、3D幾何積分(SAM 2+CUT3R)・光学密度(MINC/ViT)・充填度(α)の数式算出と軽量FiLM/AdaLNアダプターのみを学習した。",
+            result: "15週間（計108時間）遂行・目標達成率100%、2位受賞および奨学金（チーム40万ウォン）を受給。",
+            learning: "データ縮小10%での検証のため、全体データでの汎化性能と隠蔽構造の充填度初期値(0.5)の精緻化が課題。",
           },
         },
         {
-          period: "2026.12.23",
+          period: "2026.12",
+          category: "Web・サービス",
           title: "MyTimePyo",
           description:
             "大田大学校の時間割・単位・卒業自己診断・出席・お知らせ・学食を統合したオールインワン・キャンパスWebアプリ。Excel/EverytimeスクショOCR自動認識、55学科以上の卒業要件・キャンパスマップ動線警告、GitHub ActionsスナップショットとVercelプロキシの二重構成を採用。",
@@ -1453,23 +1472,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.23",
-          title: "github-logo-studio",
-          description:
-            "GitHub README用のピクセル・モダンロゴおよび透過背景アニメーションGIF89aの制作・検証AIエージェントSkill & リファレンスアーカイブ。ゼロ依存エンコーダー・全フレーム検証器を内蔵し、リファレンス13種を収録。",
-          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
-          githubUrl: "https://github.com/och7905/github-logo-studio",
-          githubLabel: "GitHub",
-          details: {
-            why: "READMEバナー制作のたびに依存パッケージ導入や透過崩れ・残像が発生し、再利用可能なワークフローが必要だった。",
-            role: "Skill設計、ゼロ依存GIF89aエンコーダーおよび全フレーム検証器実装、リファレンス13種整備。",
-            decision: "外部画像ライブラリに頼らないエンコーダーを採用し、生成後に全フレームを自動検証して崩れを事前検出する構成にした。",
-            result: "AIエージェントSkillおよびリファレンス13種をGitHubで公開。",
-            learning: "目視だけでなくフレーム単位の自動検証を組み込むことで、生成系ワークフローの品質が安定した。",
-          },
-        },
-        {
-          period: "2026.12.23",
+          period: "2026.12",
+          category: "AI・バックエンド",
           title: "gridguard-hvac",
           description:
             "空間等級制・決定論的ハードガードレールに基づくキャンパスHVAC省エネルギーシミュレーターおよび管制ダッシュボード。仮定値ベースで-17.1%削減シミュレーション、Shadow Mode・Kill Switch・承認ゲートを内蔵。",
@@ -1485,7 +1489,42 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026",
+          period: "2026.12",
+          category: "アルゴリズム・Web",
+          title: "edge-track-blackjack",
+          description:
+            "確率研究・練習用の有限デッキ・ブラックジャック残余シュー(A~K)追跡および精密DPベースの期待値(EV)意思決定シミュレーター（オフラインWebアプリ）。Hi-Loカウンティング・インデックス偏差検出、5アクションの条件付きEV比較、30万ハンドのモンテカルロバックテスト検証を実装。",
+          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
+          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+          githubLabel: "GitHub",
+          details: {
+            why: "有限デッキ環境でカード構成の変化に伴う正確な期待値(EV)と単純なカウンティング戦略の差を定量検証するため開発。",
+            role: "個人開発としてDP/モンテカルロ計算エンジン、FastAPIバックエンド、オフラインWeb UIを設計・実装。",
+            decision: "経験則ではなく残余シュー(A~K)を追跡する精密DPで5アクションの条件付きEVを比較し、30万ハンドのバックテストで裏付けた。",
+            result: "オフラインWebシミュレーターおよび30万ハンドのモンテカルロバックテスト検証を完了。",
+            learning: "状態空間拡大に伴う計算コストを抑えるキャッシュ・近似比較と処理時間ベンチマークの追加が今後の課題。",
+          },
+        },
+        {
+          period: "2026.12",
+          category: "AI・ツール",
+          title: "github-logo-studio",
+          description:
+            "GitHub README用のピクセル・モダンロゴおよび透過背景アニメーションGIF89aの制作・検証AIエージェントSkill & リファレンスアーカイブ。ゼロ依存エンコーダー・全フレーム検証器を内蔵し、リファレンス13種を収録。",
+          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
+          githubUrl: "https://github.com/och7905/github-logo-studio",
+          githubLabel: "GitHub",
+          details: {
+            why: "READMEバナー制作のたびに依存パッケージ導入や透過崩れ・残像が発生し、再利用可能なワークフローが必要だった。",
+            role: "Skill設計、ゼロ依存GIF89aエンコーダーおよび全フレーム検証器実装、リファレンス13種整備。",
+            decision: "外部画像ライブラリに頼らないエンコーダーを採用し、生成後に全フレームを自動検証して崩れを事前検出する構成にした。",
+            result: "AIエージェントSkillおよびリファレンス13種をGitHubで公開。",
+            learning: "目視だけでなくフレーム単位の自動検証を組み込むことで、生成系ワークフローの品質が安定した。",
+          },
+        },
+        {
+          period: "2026.12",
+          category: "AI・ツール",
           title: "code-mentor-guard",
           description:
             "AI生成コードの単純なコピペを防ぎ、構造・依存関係の分析とクイズ・直接修正課題によって自己主導学習を促すAIコーディングメンタースキルのショーケース。",
@@ -1501,7 +1540,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.09",
+          period: "2026.12",
+          category: "デスクトップアプリ",
           title: "algo-pulse",
           description:
             "本人SNSアカウントのセッションに基づくパーソナライズアルゴリズム逆解析およびリアルタイムトレンド検出デスクトップアプリ。Zero-Trustローカルセッション隔離・マスキング、マルチチャネルルーティングおよび.exe配布を実装。",
@@ -1517,7 +1557,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.08",
+          period: "2026.12",
+          category: "デスクトップアプリ",
           title: "docu-pilot",
           description:
             "非エンジニア向けのAIベースWord(.docx)・PPT(.pptx)文書自動化デスクトップアプリ。ローカルLLM(Ollama)と外部APIのハイブリッド構成およびスマート表テンプレート自動入力を実装。",
@@ -1533,7 +1574,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.07",
+          period: "2026.12",
+          category: "デスクトップアプリ",
           title: "privacy-guard-ai",
           description:
             "オンデバイスAIおよびコンピュータビジョン技術を活用し、機密個人情報を外部サーバーへ送信せずローカル環境で安全に検出・非識別化するデスクトップアプリケーション。",
@@ -1549,7 +1591,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.02",
+          period: "2026.12",
+          category: "AI・研究",
           title: "AGV/OHT マルチモーダル予知保全プロトタイプ",
           description:
             "産業用無人搬送車(AGV/OHT)の時系列センサーデータと熱画像データを融合し、設備の異常兆候を早期検知するマルチモーダル予知保全AIモデルプロトタイプ。",
@@ -1565,7 +1608,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.01",
+          period: "2026.12",
+          category: "OSS",
           title: "オープンソース Webポートフォリオテンプレート",
           description:
             "GDGoC大田大学校オープンセッション('Collect & Create: Agentic AI')参加者のハンズオン演習向けに制作・公開した、誰でも容易にカスタマイズ可能なWebポートフォリオテンプレート。",
@@ -1581,7 +1625,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.29 ~ 2026.10.30",
+          period: "2026.10.29 – 10.30",
+          category: "大会・Web",
           title: "小規模事業者向け AI マーケティングコンテンツ自動生成 Webプロトタイプ",
           description:
             "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ優秀賞受賞作。小規模事業者のオンライン広報・広告文およびSNSコンテンツ制作を自動化する生成AI Webサービスを実装。",
@@ -1597,7 +1642,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.26 ~",
+          period: "2026.10 – 現在",
+          category: "Web・サービス",
           title: "多言語対応 個人学術・開発ポートフォリオ Webサイト",
           description:
             "韓国語・英語・日本語(KO/EN/JA)対応、ダーク/ライトテーマ切替、印刷用標準CV出力およびSEO・構造化データ(JSON-LD)を実装した個人アーカイブWebアプリケーション。",
@@ -1613,7 +1659,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.09",
+          period: "2026.10",
+          category: "Web・サービス",
           title: "AIONE LAB 公式ポータル & 応募システム",
           description:
             "大田大学校コンピュータ工学科 AI研究室(AIONE LAB)公式Webサイト構築、およびリアルタイム文字数カウンター・ローカル自動保存・Formspree連携・PDF自動生成応募フォームシステムを開発。",
@@ -1629,7 +1676,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.01",
+          period: "2026.10",
+          category: "大会・創業",
           title: "パネルガード (Panel Guard)",
           description:
             "サンドイッチパネル内部の急速な火災延焼に対応するため、TBM（トンネルボーリングマシン）原理を応用した穿孔進入型消火ロボットシステムを企画・設計。ESP32・IMUセンサーによる姿勢・軌跡制御および感熱チューブ消火器挿入ソリューションを提案し、小中高大連合創業コンテスト大学部最優秀賞を受賞。",
@@ -1647,23 +1695,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.8.18 ~",
-          title: "Vision-UP (Video-to-Audio 生成研究)",
-          description:
-            "Vision-UP 進路探索単位制 2位受賞・奨学金受給（チーム AIONE+ リーダー）。映像内の物理的手がかり（質量推定）検証を通じた自動音響生成（PAVAS）改善研究および大規模オーディオ・ビデオデータ前処理パイプラインの構築。",
-          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
-          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
-          githubLabel: "GitHub",
-          details: {
-            why: "既存PAVASはVLM(Qwen2.5-VL)の推測依存で視覚錯視に弱く、[m, v]の2変数ボトルネックにより材質・衝突音の整合性が低下していた。",
-            role: "チームAIONE+（3名：オ・チャンヒョン（リーダー）、クォン・グァヌ、チャン・ジュンヒョク、指導教員：チョン・スンヒョン）のリーダーとして研究とパイプラインを統括。",
-            decision: "大規模バックボーン再学習をOut of Scopeとして凍結し、3D幾何積分(SAM 2+CUT3R)・光学密度(MINC/ViT)・充填度(α)の数式算出と軽量FiLM/AdaLNアダプターのみを学習した。",
-            result: "15週間（計108時間）遂行・目標達成率100%、2位受賞および奨学金（チーム40万ウォン）を受給。",
-            learning: "データ縮小10%での検証のため、全体データでの汎化性能と隠蔽構造の充填度初期値(0.5)の精緻化が課題。",
-          },
-        },
-        {
-          period: "2026.07.13",
+          period: "2026.07",
+          category: "AIoT",
           title: "スマート学習集中力ケア AIoT システム",
           subtitle: "Smart Study-Focus AIoT System",
           description:
@@ -2130,23 +2163,25 @@ export const portfolioDataByLang = {
       sectionTitle: "04. Projects",
       items: [
         {
-          period: "2026.12.23",
-          title: "edge-track-blackjack",
+          period: "2026.08 – 2026.12",
+          category: "Research",
+          title: "Vision-UP (Video-to-Audio Generation Research)",
           description:
-            "Offline web simulator tracking remaining cards (A–K) in finite-deck blackjack with exact DP-based expected value (EV) decision analysis for probability study and practice. Includes Hi-Lo counting, index deviation detection, 5-action conditional EV comparison, and 300k-hand Monte Carlo backtesting.",
-          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
-          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+            "2nd Place & Scholarship recipient in the Vision-UP Career Exploration Credit Program (Team AIONE+ Lead). Researched improving physics-grounded automatic audio generation (PAVAS) via video-based physical cue (mass estimation) verification and built a large-scale audio-video preprocessing pipeline.",
+          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
+          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub",
           details: {
-            why: "Wanted to quantitatively verify exact expected value (EV) under changing finite-deck composition versus simplified counting heuristics.",
-            role: "Solo project: DP/Monte Carlo engine, FastAPI backend, and offline web UI.",
-            decision: "Used exact DP over remaining A–K shoe states to compare conditional EV across 5 actions, backed by 300k-hand Monte Carlo backtesting.",
-            result: "Delivered offline web simulator verified with 300k-hand Monte Carlo backtests.",
-            learning: "As state space grows, adding memoization/approximation comparisons and runtime benchmarks would strengthen technical rigor.",
+            why: "Baseline PAVAS relied on VLM (Qwen2.5-VL) guesswork, suffering visual illusions and a [m, v] 2-scalar bottleneck affecting material/impact audio consistency.",
+            role: "Team AIONE+ Lead (3 members: Changhyeon Oh, Gwanwoo Kwon, Junhyeok Jang; Advisor: Prof. Seunghyun Jeon).",
+            decision: "Froze large VLM and MMAudio DiT backbones (out of scope) and trained only a lightweight FiLM/AdaLN mass-physics adapter fed by 3D geometry (SAM 2+CUT3R), optical density (MINC/ViT), and solidity (α).",
+            result: "Completed 15 weeks (108 hours, 100% goal completion); won 2nd Place and a team scholarship (400,000 KRW).",
+            learning: "Validated on a 10% reduced dataset; full-dataset generalization and occluded-solidity defaults (0.5) remain open limits.",
           },
         },
         {
-          period: "2026.12.23",
+          period: "2026.12",
+          category: "Web App",
           title: "MyTimePyo",
           description:
             "All-in-one Daejeon University campus web app for timetables, grades, graduation self-audit, attendance, notices, and dining menus. Features Excel/Everytime screenshot OCR, 55+ department graduation rules, campus route warnings, and a dual GitHub Actions snapshot + Vercel proxy architecture.",
@@ -2162,23 +2197,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.23",
-          title: "github-logo-studio",
-          description:
-            "AI agent Skill & reference archive for generating and validating pixel/modern logos and transparent animated GIF89a banners for GitHub READMEs. Includes a zero-dependency encoder, full-frame validator, and 13 curated references.",
-          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
-          githubUrl: "https://github.com/och7905/github-logo-studio",
-          githubLabel: "GitHub",
-          details: {
-            why: "Creating GitHub README banners repeatedly caused dependency bloat, broken transparency, and frame artifacts.",
-            role: "Designed the Skill workflow, built the zero-dependency GIF89a encoder and full-frame validator, and curated 13 references.",
-            decision: "Eliminated external image dependencies with a custom encoder and added automated full-frame validation before output.",
-            result: "Published the AI agent Skill package and 13 reference templates on GitHub.",
-            learning: "Automated frame-level checks proved far more reliable than visual spot-checking for generative workflows.",
-          },
-        },
-        {
-          period: "2026.12.23",
+          period: "2026.12",
+          category: "AI · Backend",
           title: "gridguard-hvac",
           description:
             "Campus HVAC energy-saving simulator and control dashboard built on spatial tiers and deterministic hard guardrails. Simulates -17.1% energy savings under assumed parameters with Shadow Mode, Kill Switch, and approval gates.",
@@ -2194,7 +2214,42 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026",
+          period: "2026.12",
+          category: "Algorithm · Web",
+          title: "edge-track-blackjack",
+          description:
+            "Offline web simulator tracking remaining cards (A–K) in finite-deck blackjack with exact DP-based expected value (EV) decision analysis for probability study and practice. Includes Hi-Lo counting, index deviation detection, 5-action conditional EV comparison, and 300k-hand Monte Carlo backtesting.",
+          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
+          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+          githubLabel: "GitHub",
+          details: {
+            why: "Wanted to quantitatively verify exact expected value (EV) under changing finite-deck composition versus simplified counting heuristics.",
+            role: "Solo project: DP/Monte Carlo engine, FastAPI backend, and offline web UI.",
+            decision: "Used exact DP over remaining A–K shoe states to compare conditional EV across 5 actions, backed by 300k-hand Monte Carlo backtesting.",
+            result: "Delivered offline web simulator verified with 300k-hand Monte Carlo backtests.",
+            learning: "As state space grows, adding memoization/approximation comparisons and runtime benchmarks would strengthen technical rigor.",
+          },
+        },
+        {
+          period: "2026.12",
+          category: "AI · Tooling",
+          title: "github-logo-studio",
+          description:
+            "AI agent Skill & reference archive for generating and validating pixel/modern logos and transparent animated GIF89a banners for GitHub READMEs. Includes a zero-dependency encoder, full-frame validator, and 13 curated references.",
+          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
+          githubUrl: "https://github.com/och7905/github-logo-studio",
+          githubLabel: "GitHub",
+          details: {
+            why: "Creating GitHub README banners repeatedly caused dependency bloat, broken transparency, and frame artifacts.",
+            role: "Designed the Skill workflow, built the zero-dependency GIF89a encoder and full-frame validator, and curated 13 references.",
+            decision: "Eliminated external image dependencies with a custom encoder and added automated full-frame validation before output.",
+            result: "Published the AI agent Skill package and 13 reference templates on GitHub.",
+            learning: "Automated frame-level checks proved far more reliable than visual spot-checking for generative workflows.",
+          },
+        },
+        {
+          period: "2026.12",
+          category: "AI · Tooling",
           title: "code-mentor-guard",
           description:
             "AI coding mentor skill showcase that prevents blind copy-pasting of generated code and guides self-directed learning through structure/dependency analysis, quizzes, and direct user edits.",
@@ -2210,7 +2265,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.09",
+          period: "2026.12",
+          category: "Desktop App",
           title: "algo-pulse",
           description:
             "Desktop app for personal SNS session-based algorithm reverse-engineering and real-time trend detection. Features Zero-Trust local session isolation and masking, multi-channel routing, and standalone .exe packaging.",
@@ -2226,7 +2282,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.08",
+          period: "2026.12",
+          category: "Desktop App",
           title: "docu-pilot",
           description:
             "AI-powered Word (.docx) & PPT (.pptx) document automation desktop app for non-developers. Features a hybrid local LLM (Ollama) + external API architecture and smart table template auto-filling.",
@@ -2242,7 +2299,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.07",
+          period: "2026.12",
+          category: "Desktop App",
           title: "privacy-guard-ai",
           description:
             "On-device AI and computer vision desktop application that detects and de-identifies sensitive personal information locally without external server transmission.",
@@ -2258,7 +2316,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.02",
+          period: "2026.12",
+          category: "AI · Research",
           title: "AGV/OHT Multimodal Predictive Maintenance Prototype",
           description:
             "Multimodal anomaly detection and predictive maintenance AI model prototype combining time-series sensor telemetry with thermal imaging for industrial AGVs and OHTs.",
@@ -2274,7 +2333,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.12.01",
+          period: "2026.12",
+          category: "Open Source",
           title: "Open-Source Web Portfolio Template",
           description:
             "Customizable web portfolio template created and open-sourced for hands-on participant practice at the GDGoC Daejeon University open session ('Collect & Create: Agentic AI').",
@@ -2290,7 +2350,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.29 ~ 2026.10.30",
+          period: "2026.10.29 – 10.30",
+          category: "Competition · Web",
           title: "AI Marketing Content Auto-Generation Web Prototype for SMBs",
           description:
             "Excellence Award winner at the 2026 DSC Shared University AI Practical Project Challenge. Built a generative AI web service automating online promotional copy and SNS content for small businesses.",
@@ -2306,7 +2367,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.26 ~",
+          period: "2026.10 – Present",
+          category: "Web App",
           title: "Multilingual Academic & Developer Portfolio Website",
           description:
             "Personal archive web application featuring KO/EN/JA localization, dark/light theme switching, print-ready A4 standard CV generation, and SEO with structured JSON-LD metadata.",
@@ -2322,7 +2384,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.09",
+          period: "2026.10",
+          category: "Web App",
           title: "AIONE LAB Official Portal & Application System",
           description:
             "Built the official website for Daejeon University's AIONE LAB and engineered a recruitment application system with real-time character counting, local auto-save, Formspree integration, and PDF export.",
@@ -2338,7 +2401,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.10.01",
+          period: "2026.10",
+          category: "Competition",
           title: "Panel Guard (패널가드)",
           description:
             "Conceptualized and designed a TBM-inspired drilling entry robot system for interior sandwich-panel fire suppression, featuring ESP32/IMU-based attitude/trajectory control and thermal tube extinguisher insertion. Won Grand Excellence Award (University Division) at the Joint Elementary-to-University Startup Competition.",
@@ -2356,23 +2420,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026.8.18 ~",
-          title: "Vision-UP (Video-to-Audio Generation Research)",
-          description:
-            "2nd Place & Scholarship recipient in the Vision-UP Career Exploration Credit Program (Team AIONE+ Lead). Researched improving physics-grounded automatic audio generation (PAVAS) via video-based physical cue (mass estimation) verification and built a large-scale audio-video preprocessing pipeline.",
-          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
-          githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
-          githubLabel: "GitHub",
-          details: {
-            why: "Baseline PAVAS relied on VLM (Qwen2.5-VL) guesswork, suffering visual illusions and a [m, v] 2-scalar bottleneck affecting material/impact audio consistency.",
-            role: "Team AIONE+ Lead (3 members: Changhyeon Oh, Gwanwoo Kwon, Junhyeok Jang; Advisor: Prof. Seunghyun Jeon).",
-            decision: "Froze large VLM and MMAudio DiT backbones (out of scope) and trained only a lightweight FiLM/AdaLN mass-physics adapter fed by 3D geometry (SAM 2+CUT3R), optical density (MINC/ViT), and solidity (α).",
-            result: "Completed 15 weeks (108 hours, 100% goal completion); won 2nd Place and a team scholarship (400,000 KRW).",
-            learning: "Validated on a 10% reduced dataset; full-dataset generalization and occluded-solidity defaults (0.5) remain open limits.",
-          },
-        },
-        {
-          period: "2026.07.13",
+          period: "2026.07",
+          category: "AIoT",
           title: "Smart Study-Focus AIoT System",
           description:
             "AIoT care service integrating Arduino UNO R4 WiFi with the oneM2M (Mobius) standard IoT platform to monitor learner posture and ambient environment in real time.",
@@ -4650,11 +4699,22 @@ export default function AcademicPortfolio() {
                   .map((proj: ProjectItem, idx: number) => (
                   <div
                     key={idx}
-                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-1 sm:gap-4 items-baseline"
+                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[136px_1fr] gap-1 sm:gap-4 items-baseline"
                   >
-                    <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
-                      {proj.period}
-                    </span>
+                    {proj.category ? (
+                      <div className="flex sm:flex-col items-baseline gap-2 sm:gap-0.5 shrink-0">
+                        <span className="text-xs font-bold text-zinc-900 dark:text-zinc-200 tracking-tight break-keep">
+                          {proj.category}
+                        </span>
+                        <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-500 tabular-nums tracking-tight break-keep">
+                          {proj.period}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
+                        {proj.period}
+                      </span>
+                    )}
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-baseline gap-2">
                         <h3 className="text-sm sm:text-base font-extrabold text-black dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
