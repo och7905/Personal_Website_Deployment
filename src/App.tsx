@@ -572,7 +572,7 @@ export const portfolioDataByLang = {
     personal: {
       name: "오창현",
       nameSub: "Changhyeon Oh",
-      title: "학부 연구생 / AI 서비스 개발자",
+      title: "학부 연구생 / AI & 백엔드 개발자",
       department: "컴퓨터공학과",
       affiliation: "대전대학교",
       lab: "AIONE 연구실 (AIONE Lab)",
@@ -1306,7 +1306,7 @@ export const portfolioDataByLang = {
     personal: {
       name: "オ・チャンヒョン",
       nameSub: "Changhyeon Oh (오창현)",
-      title: "学部研究員 / AIサービス開発者",
+      title: "学部研究員 / AI & バックエンド開発者",
       department: "コンピュータ工学科",
       affiliation: "大田（テジョン）大学校",
       lab: "AIONE 研究室 (AIONE Lab)",
@@ -2039,7 +2039,7 @@ export const portfolioDataByLang = {
     personal: {
       name: "Changhyeon Oh",
       nameSub: "오창현",
-      title: "Undergraduate Researcher / AI Service Developer",
+      title: "Undergraduate Researcher / AI & Backend Developer",
       department: "Department of Computer Engineering",
       affiliation: "Daejeon University",
       lab: "AIONE Laboratory",
