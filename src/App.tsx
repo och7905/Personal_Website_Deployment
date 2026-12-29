@@ -4569,14 +4569,14 @@ export default function AcademicPortfolio() {
                   </button>
                 </div>
 
-                {/* 프로필 이미지 (모서리 둥근 사각형, 좌측 정렬) */}
-                <div className="relative group w-36 h-36 rounded-2xl overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800 shadow-md bg-white shrink-0">
+                {/* 프로필 이미지 (증명사진 3:4 비율 맞춤, 좌측 정렬) */}
+                <div className="relative group w-32 aspect-[3/4] rounded-2xl overflow-hidden ring-1 ring-zinc-200 dark:ring-zinc-800 shadow-md bg-white shrink-0">
                   <img
                     src={getAssetUrl(data.personal.profileImage)}
                     alt={data.personal.name}
                     loading="eager"
                     decoding="async"
-                    className="w-full h-full object-cover object-top transition-opacity duration-300"
+                    className="w-full h-full object-cover object-center transition-opacity duration-300"
                     onError={(e) => {
                       const target = e.currentTarget;
                       if (!target.dataset.fallbackTried) {
