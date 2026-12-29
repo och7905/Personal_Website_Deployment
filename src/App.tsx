@@ -5238,12 +5238,21 @@ export default function AcademicPortfolio() {
             )}
 
             {viewerItem.kind === "pdf" && (
-              <div className="flex-1 w-full bg-zinc-100 dark:bg-zinc-900">
-                <iframe
-                  src={viewerItem.url}
-                  title={viewerItem.title}
-                  className="w-full h-full border-0 bg-white"
-                />
+              <div className="flex-1 flex flex-col min-h-0">
+                <div className="px-4 py-1.5 text-[11px] bg-zinc-50 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 shrink-0">
+                  {language === "ko"
+                    ? "브라우저·모바일 환경에 따라 PDF가 비어 보일 수 있습니다. 보이지 않으면 우측 상단 '새 탭에서 열기'를 눌러주세요."
+                    : language === "ja"
+                    ? "ブラウザ環境によりPDFが表示されない場合があります。その場合は右上の「新しいタブで開く」をご利用ください。"
+                    : "PDF preview may appear blank in some browsers. If so, click 'Open in New Tab' above."}
+                </div>
+                <div className="flex-1 w-full bg-zinc-100 dark:bg-zinc-900 min-h-0">
+                  <iframe
+                    src={viewerItem.url}
+                    title={viewerItem.title}
+                    className="w-full h-full border-0 bg-white"
+                  />
+                </div>
               </div>
             )}
 
