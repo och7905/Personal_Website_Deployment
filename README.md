@@ -58,7 +58,7 @@ React 18, TypeScript, Tailwind CSS, Lucide React, Vite 6를 기반으로 제작�
 - `03. Experience` (`Briefcase`): 유형 + 날짜 2단 좌측 컬럼, `더보기` 아코디언
 - `04. Projects` (`FolderGit2`): 카테고리 필터, `더보기` 아코디언, GitHub README 뷰어 연동
 - `05. Scholarships` (`Award`) *(데이터 키: `honors`)*
-- `06. Competitions` (`Trophy`): 주요 수상 상장·사진·보도기사 연동, IoT 참가 이력 통합 표시
+- `06. Competitions` (`Trophy`): 주요 수상 상장·사진·`학과 수상 게시글`·언론 기사(한국대학신문·뉴시스·네이버 뉴스/뉴스1) 연동, `팀 M.T 머시닝` 소속 명시, IoT 참가 이력 통합 표시
 - `07. Technical Skills` (`Code2`): 실제 프로젝트에 적용한 기술 스택 위주 구성
 
 ### 6. 📱 모바일 상단 고정 헤더 바 & 다크 모드 우선
