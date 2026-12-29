@@ -408,6 +408,42 @@ export const portfolioDataByLang = {
       sectionTitle: "04. Projects",
       items: [
         {
+          period: "2026.12.23",
+          title: "edge-track-blackjack",
+          description:
+            "확률 연구·연습용 유한 덱 블랙잭 잔여 슈(A~K) 추적 및 정밀 DP 기반 기댓값(EV) 의사결정 시뮬레이터 오프라인 웹 앱. Hi-Lo 카운팅·인덱스 편차 탐지, 5개 액션 조건부 EV 비교 및 30만 핸드 몬테카를로 백테스트 검증 구현.",
+          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
+          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026.12.23",
+          title: "MyTimePyo",
+          description:
+            "대전대학교 시간표·학점·졸업자가진단·출석·공지·학식 올인원 캠퍼스 웹 앱. 엑셀·에브리타임 스크린샷 OCR 자동 인식, 55개+ 학과 졸업기준·캠퍼스맵 동선 경고, GitHub Actions 스냅샷·Vercel 프록시 이중 구조 적용.",
+          badges: ["React", "TypeScript", "Tailwind CSS", "SheetJS", "Tesseract.js"],
+          githubUrl: "https://github.com/och7905/MyTimePyo_showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026.12.23",
+          title: "github-logo-studio",
+          description:
+            "GitHub README용 픽셀·모던 로고 및 투명 배경 애니메이션 GIF89a 제작·검증 AI 에이전트 Skill & 레퍼런스 아카이브. 무의존성 인코더·전 프레임 검증기 내장 및 레퍼런스 13종 수록.",
+          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
+          githubUrl: "https://github.com/och7905/github-logo-studio",
+          githubLabel: "GitHub 보기",
+        },
+        {
+          period: "2026.12.23",
+          title: "gridguard-hvac",
+          description:
+            "공간 등급제·결정론적 하드 가드레일 기반 캠퍼스 HVAC 에너지 절감 시뮬레이터 및 관제 대시보드. 가정치 기준 -17.1% 절감 시뮬레이션, Shadow Mode·Kill Switch·승인 게이트 내장.",
+          badges: ["Python", "FastAPI", "HTML/CSS/JS", "Mock MQTT", "Hard Guardrail"],
+          githubUrl: "https://github.com/och7905/gridguard-hvac-showcase",
+          githubLabel: "GitHub 보기",
+        },
+        {
           period: "2026",
           title: "code-mentor-guard",
           description:
@@ -420,8 +456,8 @@ export const portfolioDataByLang = {
           period: "2026.12.09",
           title: "algo-pulse",
           description:
-            "실전 데스크톱 애플리케이션 아키텍처와 자동화된 데이터·AI 분석 파이프라인을 통합 구현한 쇼케이스 프로젝트.",
-          badges: ["Python", "Desktop App", "Data Pipeline"],
+            "본인 SNS 계정 세션 기반 개인화 알고리즘 역분석 및 실시간 트렌드 탐지 데스크톱 앱. Zero-Trust 로컬 세션 격리·마스킹, 다중 채널 라우팅 및 .exe 배포 구현.",
+          badges: ["Python", "CustomTkinter", "Agent-Reach", "Gemini API", "PyInstaller"],
           githubUrl: "https://github.com/och7905/algo-pulse-showcase",
           githubLabel: "GitHub 보기",
         },
@@ -503,8 +539,8 @@ export const portfolioDataByLang = {
           period: "2026.8.18 ~",
           title: "Vision-UP (Video-to-Audio 생성 연구)",
           description:
-            "무음 영상의 시각적 맥락을 분석해 프레임과 동기화된 효과음 및 오디오를 생성하는 멀티모달 생성 AI 연구 및 대규모 오디오-비디오 데이터 전처리 파이프라인 구축.",
-          badges: ["Python", "Deep Learning", "Multimodal"],
+            "Vision-UP 진로탐색학점제 2등 수상·장학금 수혜(팀 AIONE+ 팀장). 영상 속 물리적 단서(질량 추정) 검증을 통한 자동 음향 생성(PAVAS) 개선 연구 및 대규모 오디오-비디오 데이터 전처리 파이프라인 구축.",
+          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
           githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub 보기",
         },
@@ -531,6 +567,13 @@ export const portfolioDataByLang = {
     honors: {
       sectionTitle: "06. Scholarships",
       items: [
+        {
+          year: "2026. 12.",
+          title: "Vision-UP 진로탐색학점제 2등 수상 장학금",
+          issuer: "대전대학교",
+          description:
+            "팀 AIONE+ 팀장으로서 영상 속 물리적 단서(질량 추정) 검증을 통한 자동 음향 생성(PAVAS) 개선 연구를 수행하여 2등 수상 및 장학금 수혜.",
+        },
         {
           year: "2026. 11.",
           title: "2027 UNLV 해외 연수 프로그램 선발 (SW·AI 융합 분야)",
@@ -571,6 +614,21 @@ export const portfolioDataByLang = {
       sectionTitle: "07. Competitions",
       featured: null,
       items: [
+        {
+          year: "2026. 12.",
+          title: "Vision-UP 진로탐색학점제",
+          award: "2등",
+          organizer: "대전대학교",
+          description:
+            "팀 AIONE+ 팀장으로서 영상 속 물리적 단서(질량 추정) 검증을 통한 자동 음향 생성(PAVAS) 개선 연구를 수행하여 2등 수상 및 장학금 수혜.",
+          links: [
+            {
+              label: "GitHub 보기",
+              url: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
+              isExternal: true,
+            },
+          ],
+        },
         {
           year: "2026. 11.",
           title: "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지",
@@ -622,7 +680,7 @@ export const portfolioDataByLang = {
           year: "2026. 10.",
           title: "2026년 지역사회 문제해결 혁신적 소셜벤처 해커톤",
           titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
-          award: "대상 · 1위",
+          award: "대상 · 1위 (대전권대학 산학협의체 회장상)",
           organizer: "대전권 대학연합 산학협력협의체 및 지자체 소셜벤처 지원기관",
           description:
             "대전 지역 소상공인 및 지역사회 과제를 해결하는 데이터·AI 기반 로컬 트렌드 분석 소셜벤처 솔루션의 시스템 아키텍처와 핵심 로직을 구현하여 전체 1위(대상) 수상.",
@@ -690,15 +748,21 @@ export const portfolioDataByLang = {
       groups: [
         {
           category: "프로그래밍 언어 · 구현 경험 (Programming Languages)",
-          items: ["Python", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
+          items: ["Python", "TypeScript", "JavaScript", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
-          category: "AI & 데이터 기초 (AI & Data Basics)",
+          category: "AI & 데이터 (AI & Data)",
           items: [
             "Python Data Structures",
             "Machine Learning Basics",
             "PyTorch (Basic)",
+            "OpenCV",
+            "Pandas",
           ],
+        },
+        {
+          category: "백엔드 & 인프라 (Backend & Infra)",
+          items: ["FastAPI", "Docker", "Google Apps Script"],
         },
         {
           category: "도구 및 개발 환경 (Tools & Environments)",
@@ -906,6 +970,42 @@ export const portfolioDataByLang = {
       sectionTitle: "04. Projects",
       items: [
         {
+          period: "2026.12.23",
+          title: "edge-track-blackjack",
+          description:
+            "確率研究・練習用の有限デッキ・ブラックジャック残余シュー(A~K)追跡および精密DPベースの期待値(EV)意思決定シミュレーター（オフラインWebアプリ）。Hi-Loカウンティング・インデックス偏差検出、5アクションの条件付きEV比較、30万ハンドのモンテカルロバックテスト検証を実装。",
+          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
+          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.12.23",
+          title: "MyTimePyo",
+          description:
+            "大田大学校の時間割・単位・卒業自己診断・出席・お知らせ・学食を統合したオールインワン・キャンパスWebアプリ。Excel/EverytimeスクショOCR自動認識、55学科以上の卒業要件・キャンパスマップ動線警告、GitHub ActionsスナップショットとVercelプロキシの二重構成を採用。",
+          badges: ["React", "TypeScript", "Tailwind CSS", "SheetJS", "Tesseract.js"],
+          githubUrl: "https://github.com/och7905/MyTimePyo_showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.12.23",
+          title: "github-logo-studio",
+          description:
+            "GitHub README用のピクセル・モダンロゴおよび透過背景アニメーションGIF89aの制作・検証AIエージェントSkill & リファレンスアーカイブ。ゼロ依存エンコーダー・全フレーム検証器を内蔵し、リファレンス13種を収録。",
+          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
+          githubUrl: "https://github.com/och7905/github-logo-studio",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.12.23",
+          title: "gridguard-hvac",
+          description:
+            "空間等級制・決定論的ハードガードレールに基づくキャンパスHVAC省エネルギーシミュレーターおよび管制ダッシュボード。仮定値ベースで-17.1%削減シミュレーション、Shadow Mode・Kill Switch・承認ゲートを内蔵。",
+          badges: ["Python", "FastAPI", "HTML/CSS/JS", "Mock MQTT", "Hard Guardrail"],
+          githubUrl: "https://github.com/och7905/gridguard-hvac-showcase",
+          githubLabel: "GitHub",
+        },
+        {
           period: "2026",
           title: "code-mentor-guard",
           description:
@@ -918,8 +1018,8 @@ export const portfolioDataByLang = {
           period: "2026.12.09",
           title: "algo-pulse",
           description:
-            "実践的なデスクトップアプリケーションアーキテクチャと自動化されたデータ・AI分析パイプラインを統合実装したショーケースプロジェクト。",
-          badges: ["Python", "Desktop App", "Data Pipeline"],
+            "本人SNSアカウントのセッションに基づくパーソナライズアルゴリズム逆解析およびリアルタイムトレンド検出デスクトップアプリ。Zero-Trustローカルセッション隔離・マスキング、マルチチャネルルーティングおよび.exe配布を実装。",
+          badges: ["Python", "CustomTkinter", "Agent-Reach", "Gemini API", "PyInstaller"],
           githubUrl: "https://github.com/och7905/algo-pulse-showcase",
           githubLabel: "GitHub",
         },
@@ -1001,8 +1101,8 @@ export const portfolioDataByLang = {
           period: "2026.8.18 ~",
           title: "Vision-UP (Video-to-Audio 生成研究)",
           description:
-            "無音映像の視覚的文脈を解析しフレームと同期した効果音・オーディオを生成するマルチモーダル生成AI研究、および大規模オーディオ・ビデオデータ前処理パイプラインの構築。",
-          badges: ["Python", "Deep Learning", "Multimodal"],
+            "Vision-UP 進路探索単位制 2位受賞・奨学金受給（チーム AIONE+ リーダー）。映像内の物理的手がかり（質量推定）検証を通じた自動音響生成（PAVAS）改善研究および大規模オーディオ・ビデオデータ前処理パイプラインの構築。",
+          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
           githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub",
         },
@@ -1029,6 +1129,13 @@ export const portfolioDataByLang = {
     honors: {
       sectionTitle: "06. Scholarships",
       items: [
+        {
+          year: "2026. 12.",
+          title: "Vision-UP 進路探索単位制 2位受賞 奨学金",
+          issuer: "大田大学校",
+          description:
+            "チーム AIONE+ リーダーとして映像内の物理的手がかり（質量推定）検証を通じた自動音響生成（PAVAS）改善研究を遂行し、2位受賞および奨学金を受給。",
+        },
         {
           year: "2026. 11.",
           title: "2027 UNLV 海外研修プログラム選抜（SW・AI融合分野）",
@@ -1068,6 +1175,21 @@ export const portfolioDataByLang = {
       sectionTitle: "07. Competitions",
       featured: null,
       items: [
+        {
+          year: "2026. 12.",
+          title: "Vision-UP 進路探索単位制",
+          award: "2位",
+          organizer: "大田大学校",
+          description:
+            "チーム AIONE+ リーダーとして映像内の物理的手がかり（質量推定）検証を通じた自動音響生成（PAVAS）改善研究を遂行し、2位受賞および奨学金を受給。",
+          links: [
+            {
+              label: "GitHub",
+              url: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
+              isExternal: true,
+            },
+          ],
+        },
         {
           year: "2026. 11.",
           title: "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ",
@@ -1119,7 +1241,7 @@ export const portfolioDataByLang = {
           year: "2026. 10.",
           title: "2026年 地域社会課題解決 革新的ソーシャルベンチャーハッカソン",
           titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
-          award: "大賞 · 1位",
+          award: "大賞 · 1位（大田圏大学産学協議体会長賞）",
           organizer: "大田圏大学連合産学協力協議体および自治体ソーシャルベンチャー支援機関",
           description:
             "大田地域の小規模事業者および地域社会の課題を解決するデータ・AIベースのローカルトレンド分析ソーシャルベンチャーソリューションのシステムアーキテクチャとコアロジックを実装し、全体1位（大賞）を受賞。",
@@ -1187,15 +1309,21 @@ export const portfolioDataByLang = {
       groups: [
         {
           category: "プログラミング言語・実装経験 (Programming Languages)",
-          items: ["Python", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
+          items: ["Python", "TypeScript", "JavaScript", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
-          category: "AI & データ基礎 (AI & Data Basics)",
+          category: "AI & データ (AI & Data)",
           items: [
             "Python Data Structures",
             "Machine Learning Basics",
             "PyTorch (Basic)",
+            "OpenCV",
+            "Pandas",
           ],
+        },
+        {
+          category: "バックエンド & インフラ (Backend & Infra)",
+          items: ["FastAPI", "Docker", "Google Apps Script"],
         },
         {
           category: "ツール & 開発環境 (Tools & Environments)",
@@ -1403,6 +1531,42 @@ export const portfolioDataByLang = {
       sectionTitle: "04. Projects",
       items: [
         {
+          period: "2026.12.23",
+          title: "edge-track-blackjack",
+          description:
+            "Offline web simulator tracking remaining cards (A–K) in finite-deck blackjack with exact DP-based expected value (EV) decision analysis for probability study and practice. Includes Hi-Lo counting, index deviation detection, 5-action conditional EV comparison, and 300k-hand Monte Carlo backtesting.",
+          badges: ["Python", "FastAPI", "NumPy", "HTML/CSS/JS", "DP / Monte Carlo"],
+          githubUrl: "https://github.com/och7905/edge-track-blackjack",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.12.23",
+          title: "MyTimePyo",
+          description:
+            "All-in-one Daejeon University campus web app for timetables, grades, graduation self-audit, attendance, notices, and dining menus. Features Excel/Everytime screenshot OCR, 55+ department graduation rules, campus route warnings, and a dual GitHub Actions snapshot + Vercel proxy architecture.",
+          badges: ["React", "TypeScript", "Tailwind CSS", "SheetJS", "Tesseract.js"],
+          githubUrl: "https://github.com/och7905/MyTimePyo_showcase",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.12.23",
+          title: "github-logo-studio",
+          description:
+            "AI agent Skill & reference archive for generating and validating pixel/modern logos and transparent animated GIF89a banners for GitHub READMEs. Includes a zero-dependency encoder, full-frame validator, and 13 curated references.",
+          badges: ["Node.js", "PowerShell", "GIF89a", "SVG", "AI Skill"],
+          githubUrl: "https://github.com/och7905/github-logo-studio",
+          githubLabel: "GitHub",
+        },
+        {
+          period: "2026.12.23",
+          title: "gridguard-hvac",
+          description:
+            "Campus HVAC energy-saving simulator and control dashboard built on spatial tiers and deterministic hard guardrails. Simulates -17.1% energy savings under assumed parameters with Shadow Mode, Kill Switch, and approval gates.",
+          badges: ["Python", "FastAPI", "HTML/CSS/JS", "Mock MQTT", "Hard Guardrail"],
+          githubUrl: "https://github.com/och7905/gridguard-hvac-showcase",
+          githubLabel: "GitHub",
+        },
+        {
           period: "2026",
           title: "code-mentor-guard",
           description:
@@ -1415,8 +1579,8 @@ export const portfolioDataByLang = {
           period: "2026.12.09",
           title: "algo-pulse",
           description:
-            "Showcase project integrating practical desktop application architecture with automated data processing and AI analytics pipelines.",
-          badges: ["Python", "Desktop App", "Data Pipeline"],
+            "Desktop app for personal SNS session-based algorithm reverse-engineering and real-time trend detection. Features Zero-Trust local session isolation and masking, multi-channel routing, and standalone .exe packaging.",
+          badges: ["Python", "CustomTkinter", "Agent-Reach", "Gemini API", "PyInstaller"],
           githubUrl: "https://github.com/och7905/algo-pulse-showcase",
           githubLabel: "GitHub",
         },
@@ -1498,8 +1662,8 @@ export const portfolioDataByLang = {
           period: "2026.8.18 ~",
           title: "Vision-UP (Video-to-Audio Generation Research)",
           description:
-            "Multimodal generative AI research synthesizing synchronized sound effects and audio from silent video visual context, supported by a large-scale audio-video preprocessing pipeline.",
-          badges: ["Python", "Deep Learning", "Multimodal"],
+            "2nd Place & Scholarship recipient in the Vision-UP Career Exploration Credit Program (Team AIONE+ Lead). Researched improving physics-grounded automatic audio generation (PAVAS) via video-based physical cue (mass estimation) verification and built a large-scale audio-video preprocessing pipeline.",
+          badges: ["Python", "PyTorch", "Computer Vision", "Audio"],
           githubUrl: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
           githubLabel: "GitHub",
         },
@@ -1525,6 +1689,13 @@ export const portfolioDataByLang = {
     honors: {
       sectionTitle: "06. Scholarships",
       items: [
+        {
+          year: "2026. 12.",
+          title: "Vision-UP Career Exploration Credit Program 2nd Place Scholarship",
+          issuer: "Daejeon University",
+          description:
+            "Led Team AIONE+ in researching physics-grounded automatic audio generation (PAVAS) via video-based physical cue (mass estimation) verification, earning 2nd place and a scholarship.",
+        },
         {
           year: "2026. 11.",
           title: "Selected for 2027 UNLV Overseas Training Program (SW & AI Convergence)",
@@ -1566,6 +1737,21 @@ export const portfolioDataByLang = {
       sectionTitle: "07. Competitions",
       featured: null,
       items: [
+        {
+          year: "2026. 12.",
+          title: "Vision-UP Career Exploration Credit Program",
+          award: "2nd Place",
+          organizer: "Daejeon University",
+          description:
+            "Led Team AIONE+ in conducting research on improving physics-grounded automatic audio generation (PAVAS) through video-based physical cue (mass estimation) verification, earning 2nd place and a scholarship.",
+          links: [
+            {
+              label: "GitHub Repository",
+              url: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
+              isExternal: true,
+            },
+          ],
+        },
         {
           year: "2026. 11.",
           title: "2026 DSC Shared University (Daejeon) AI Practical Project Challenge",
@@ -1617,7 +1803,7 @@ export const portfolioDataByLang = {
           year: "2026. 10.",
           title: "2026 Regional Social Venture Innovation Hackathon",
           titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
-          award: "Grand Prize · 1st Place",
+          award: "Grand Prize · 1st Place (Daejeon Univ.-Industry Council President's Award)",
           organizer: "Daejeon Regional University-Industry Cooperation Council & Local Social Venture Support Agencies",
           description:
             "Engineered the system architecture and core logic for a data- and AI-driven local trend analysis social venture solution addressing Daejeon small business and community challenges, winning 1st Place (Grand Prize).",
@@ -1685,15 +1871,21 @@ export const portfolioDataByLang = {
       groups: [
         {
           category: "Programming Languages (Applied)",
-          items: ["Python", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
+          items: ["Python", "TypeScript", "JavaScript", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
-          category: "AI & Data Basics",
+          category: "AI & Data",
           items: [
             "Python Data Structures",
             "Machine Learning Basics",
             "PyTorch (Basic)",
+            "OpenCV",
+            "Pandas",
           ],
+        },
+        {
+          category: "Backend & Infra",
+          items: ["FastAPI", "Docker", "Google Apps Script"],
         },
         {
           category: "Tools & Environments",
