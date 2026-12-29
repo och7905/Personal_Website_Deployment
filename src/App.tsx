@@ -28,6 +28,10 @@ import {
   Globe,
   Image as ImageIcon,
   AlertCircle,
+  Folder,
+  ChevronLeft,
+  ChevronRight,
+  ArrowLeft,
 } from "lucide-react";
 
 // ============================================================================
@@ -237,7 +241,59 @@ export type ViewerItem =
   | { kind: "readme"; title: string; url: string; owner: string; repo: string }
   | { kind: "pdf"; title: string; url: string }
   | { kind: "image"; title: string; url: string; alt?: string }
-  | { kind: "webpage"; title: string; url: string };
+  | { kind: "drive"; title: string; url: string; folderId: string }
+  | { kind: "webpage"; title: string; url: string; embedUrl?: string; badge?: string };
+
+interface DriveFileItem {
+  id: string;
+  name: string;
+  mimeType: string;
+  thumbnailLink?: string;
+  webViewLink?: string;
+  modifiedTime?: string;
+}
+
+const GOOGLE_DRIVE_API_KEY: string =
+  import.meta.env.VITE_GOOGLE_DRIVE_API_KEY || "";
+
+const DRIVE_FOLDER_MIME = "application/vnd.google-apps.folder";
+
+const isDriveEmbeddableFile = (mimeType: string): boolean =>
+  mimeType === "application/pdf" ||
+  mimeType.startsWith("video/") ||
+  mimeType === "application/vnd.google-apps.document" ||
+  mimeType === "application/vnd.google-apps.presentation" ||
+  mimeType === "application/vnd.google-apps.spreadsheet";
+
+const getDriveThumbUrl = (file: DriveFileItem, size = 480): string => {
+  if (file.thumbnailLink) {
+    return file.thumbnailLink.replace(/=s\d+$/, `=s${size}`);
+  }
+  return `https://drive.google.com/thumbnail?id=${file.id}&sz=w${size}`;
+};
+
+const getDriveFilePreviewUrl = (file: DriveFileItem): string => {
+  if (file.mimeType === "application/vnd.google-apps.document") {
+    return `https://docs.google.com/document/d/${file.id}/preview`;
+  }
+  if (file.mimeType === "application/vnd.google-apps.presentation") {
+    return `https://docs.google.com/presentation/d/${file.id}/preview`;
+  }
+  if (file.mimeType === "application/vnd.google-apps.spreadsheet") {
+    return `https://docs.google.com/spreadsheets/d/${file.id}/preview`;
+  }
+  return `https://drive.google.com/file/d/${file.id}/preview`;
+};
+
+const extractGoogleDriveFolderId = (url: string): string | null => {
+  const folderMatch = url.match(/drive\.google\.com\/drive\/(?:u\/\d+\/)?folders\/([a-zA-Z0-9_-]+)/i);
+  return folderMatch ? folderMatch[1] : null;
+};
+
+const getGoogleDriveFileEmbedUrl = (url: string): string | null => {
+  const fileMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+  return fileMatch ? `https://drive.google.com/file/d/${fileMatch[1]}/preview` : null;
+};
 
 const parseGitHubRepoUrl = (url: string): { owner: string; repo: string } | null => {
   const match = url.trim().match(/^https?:\/\/github\.com\/([^/\s#?]+)\/([^/\s#?]+?)(?:\.git)?\/?$/i);
@@ -248,7 +304,6 @@ const parseGitHubRepoUrl = (url: string): { owner: string; repo: string } | null
 const getViewerItemFromLink = (rawUrl: string, title: string): ViewerItem | null => {
   const trimmed = rawUrl.trim();
   if (!trimmed || trimmed.startsWith("mailto:") || trimmed.startsWith("#")) return null;
-  if (/drive\.google\.com/i.test(trimmed)) return null;
 
   const gh = parseGitHubRepoUrl(trimmed);
   if (gh) {
@@ -258,6 +313,27 @@ const getViewerItemFromLink = (rawUrl: string, title: string): ViewerItem | null
       url: `https://github.com/${gh.owner}/${gh.repo}`,
       owner: gh.owner,
       repo: gh.repo,
+    };
+  }
+
+  const driveFolderId = extractGoogleDriveFolderId(trimmed);
+  if (driveFolderId) {
+    return {
+      kind: "drive",
+      title,
+      url: trimmed,
+      folderId: driveFolderId,
+    };
+  }
+
+  const driveFileEmbedUrl = getGoogleDriveFileEmbedUrl(trimmed);
+  if (driveFileEmbedUrl) {
+    return {
+      kind: "webpage",
+      title,
+      url: trimmed,
+      embedUrl: driveFileEmbedUrl,
+      badge: "DRIVE",
     };
   }
 
@@ -2383,6 +2459,480 @@ export function PrintableCV({
 }
 
 // ============================================================================
+// Google Drive 인페이지 폴더·이미지 썸네일 브라우저 컴포넌트
+// ============================================================================
+export function DriveFolderBrowser({
+  rootFolderId,
+  rootTitle,
+  language,
+}: {
+  rootFolderId: string;
+  rootTitle: string;
+  language: Language;
+}) {
+  const [stack, setStack] = useState<Array<{ id: string; name: string }>>([
+    { id: rootFolderId, name: rootTitle },
+  ]);
+  const [items, setItems] = useState<DriveFileItem[]>([]);
+  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMsg, setErrorMsg] = useState<string>("");
+  const [preview, setPreview] = useState<
+    { kind: "image"; index: number } | { kind: "embed"; file: DriveFileItem } | null
+  >(null);
+  const cacheRef = useRef<Map<string, DriveFileItem[]>>(new Map());
+
+  const currentFolder = stack[stack.length - 1];
+  const folders = items.filter((f) => f.mimeType === DRIVE_FOLDER_MIME);
+  const imageFiles = items.filter((f) => f.mimeType.startsWith("image/"));
+  const otherFiles = items.filter(
+    (f) => f.mimeType !== DRIVE_FOLDER_MIME && !f.mimeType.startsWith("image/")
+  );
+
+  // 루트 폴더가 바뀌면 초기화
+  useEffect(() => {
+    setStack([{ id: rootFolderId, name: rootTitle }]);
+    setPreview(null);
+  }, [rootFolderId, rootTitle]);
+
+  // 현재 폴더 목록 조회 (Google Drive API v3)
+  useEffect(() => {
+    if (!GOOGLE_DRIVE_API_KEY) return;
+    setPreview(null);
+
+    const cached = cacheRef.current.get(currentFolder.id);
+    if (cached) {
+      setItems(cached);
+      setStatus("success");
+      return;
+    }
+
+    let cancelled = false;
+    setStatus("loading");
+    setErrorMsg("");
+
+    const loadFolder = async () => {
+      try {
+        const q = encodeURIComponent(`'${currentFolder.id}' in parents and trashed = false`);
+        const fields = encodeURIComponent(
+          "files(id,name,mimeType,thumbnailLink,webViewLink,modifiedTime)"
+        );
+        const url = `https://www.googleapis.com/drive/v3/files?q=${q}&fields=${fields}&orderBy=folder,name&pageSize=100&key=${encodeURIComponent(
+          GOOGLE_DRIVE_API_KEY
+        )}`;
+        const res = await fetch(url);
+        if (!res.ok) {
+          let detail = "";
+          try {
+            const errJson = await res.json();
+            detail = errJson?.error?.message || "";
+          } catch {}
+          throw new Error(detail || `HTTP ${res.status}`);
+        }
+        const json = await res.json();
+        const files: DriveFileItem[] = Array.isArray(json?.files) ? json.files : [];
+        if (cancelled) return;
+        cacheRef.current.set(currentFolder.id, files);
+        setItems(files);
+        setStatus("success");
+      } catch (err: any) {
+        if (cancelled) return;
+        setStatus("error");
+        setErrorMsg(
+          err?.message ||
+            (language === "ko"
+              ? "폴더 내용을 불러오지 못했습니다."
+              : language === "ja"
+              ? "フォルダの内容を読み込めませんでした。"
+              : "Failed to load folder contents.")
+        );
+      }
+    };
+
+    loadFolder();
+    return () => {
+      cancelled = true;
+    };
+  }, [currentFolder.id, language]);
+
+  // 이미지 미리보기 중 좌/우 화살표 키 탐색
+  useEffect(() => {
+    if (!preview || preview.kind !== "image" || imageFiles.length <= 1) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "ArrowLeft") {
+        setPreview({
+          kind: "image",
+          index: (preview.index - 1 + imageFiles.length) % imageFiles.length,
+        });
+      } else if (e.key === "ArrowRight") {
+        setPreview({
+          kind: "image",
+          index: (preview.index + 1) % imageFiles.length,
+        });
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [preview, imageFiles.length]);
+
+  // API 키가 설정되지 않은 경우 기존 임베드 목록으로 안전하게 폴백
+  if (!GOOGLE_DRIVE_API_KEY) {
+    return (
+      <div className="flex-1 flex flex-col min-h-0">
+        <div className="px-4 py-2 text-xs bg-zinc-50 dark:bg-zinc-900/70 border-b border-zinc-200 dark:border-zinc-800 shrink-0 text-zinc-600 dark:text-zinc-400 flex items-center gap-1.5">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+          <span>
+            {language === "ko"
+              ? "Google Drive 임베드 목록은 항목 클릭 시 새 탭으로 열립니다."
+              : language === "ja"
+              ? "Google Driveの埋め込み一覧は項目クリックで新しいタブに開きます。"
+              : "Clicking an item in Google Drive's embedded list opens it in a new tab."}
+          </span>
+        </div>
+        <div className="flex-1 w-full bg-white min-h-0">
+          <iframe
+            src={`https://drive.google.com/embeddedfolderview?id=${rootFolderId}#list`}
+            title={rootTitle}
+            sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"
+            className="w-full h-full border-0 bg-white"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  const labelBack =
+    language === "ko" ? "목록으로" : language === "ja" ? "一覧に戻る" : "Back to list";
+  const labelEmpty =
+    language === "ko"
+      ? "이 폴더에 표시할 항목이 없습니다."
+      : language === "ja"
+      ? "このフォルダに表示できる項目がありません。"
+      : "This folder is empty.";
+  const labelFolders =
+    language === "ko" ? "폴더" : language === "ja" ? "フォルダ" : "Folders";
+  const labelImages =
+    language === "ko" ? "이미지" : language === "ja" ? "画像" : "Images";
+  const labelFiles =
+    language === "ko" ? "문서 · 파일" : language === "ja" ? "ドキュメント・ファイル" : "Files";
+  const labelOpenDrive =
+    language === "ko" ? "Drive에서 열기" : language === "ja" ? "Driveで開く" : "Open in Drive";
+
+  // 단일 이미지 미리보기 화면
+  if (preview && preview.kind === "image" && imageFiles[preview.index]) {
+    const file = imageFiles[preview.index];
+    return (
+      <div className="flex-1 flex flex-col min-h-0">
+        <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 shrink-0">
+          <button
+            type="button"
+            onClick={() => setPreview(null)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-700 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{labelBack}</span>
+          </button>
+          <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 truncate min-w-0">
+            {file.name}
+          </span>
+          <div className="flex items-center gap-2 shrink-0">
+            <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400 tabular-nums">
+              {preview.index + 1} / {imageFiles.length}
+            </span>
+            {file.webViewLink && (
+              <a
+                href={file.webViewLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition-colors"
+              >
+                <span className="hidden sm:inline">{labelOpenDrive}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="relative flex-1 flex items-center justify-center overflow-auto overscroll-contain p-4 bg-zinc-100 dark:bg-zinc-950 min-h-0">
+          {imageFiles.length > 1 && (
+            <button
+              type="button"
+              onClick={() =>
+                setPreview({
+                  kind: "image",
+                  index: (preview.index - 1 + imageFiles.length) % imageFiles.length,
+                })
+              }
+              aria-label="Previous image"
+              className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/55 hover:bg-black/75 text-white transition-colors z-10 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+          )}
+
+          <img
+            src={getDriveThumbUrl(file, 1600)}
+            alt={file.name}
+            className="max-w-full max-h-full object-contain rounded-lg shadow-xl"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (!img.dataset.fallbackTried) {
+                img.dataset.fallbackTried = "true";
+                img.src = `https://drive.google.com/thumbnail?id=${file.id}&sz=w1600`;
+              }
+            }}
+          />
+
+          {imageFiles.length > 1 && (
+            <button
+              type="button"
+              onClick={() =>
+                setPreview({
+                  kind: "image",
+                  index: (preview.index + 1) % imageFiles.length,
+                })
+              }
+              aria-label="Next image"
+              className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/55 hover:bg-black/75 text-white transition-colors z-10 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // 문서·PDF·동영상 인페이지 미리보기 화면
+  if (preview && preview.kind === "embed") {
+    const file = preview.file;
+    return (
+      <div className="flex-1 flex flex-col min-h-0">
+        <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 shrink-0">
+          <button
+            type="button"
+            onClick={() => setPreview(null)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-zinc-700 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>{labelBack}</span>
+          </button>
+          <span className="text-xs font-semibold text-zinc-700 dark:text-zinc-300 truncate min-w-0">
+            {file.name}
+          </span>
+          {file.webViewLink && (
+            <a
+              href={file.webViewLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition-colors shrink-0"
+            >
+              <span className="hidden sm:inline">{labelOpenDrive}</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
+        <div className="flex-1 w-full bg-white min-h-0">
+          <iframe
+            src={getDriveFilePreviewUrl(file)}
+            title={file.name}
+            allow="autoplay"
+            className="w-full h-full border-0 bg-white"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  // 폴더 탐색 및 썸네일 그리드 화면
+  return (
+    <div className="flex-1 flex flex-col min-h-0">
+      {/* 상단 브레드크럼 탐색 바 */}
+      <div className="flex items-center gap-1.5 px-4 py-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 shrink-0 overflow-x-auto">
+        {stack.length > 1 && (
+          <button
+            type="button"
+            onClick={() => setStack((prev) => prev.slice(0, -1))}
+            aria-label="Go up one folder"
+            className="p-1 rounded-md text-zinc-600 hover:text-rose-600 dark:text-zinc-300 dark:hover:text-rose-400 hover:bg-zinc-200/70 dark:hover:bg-zinc-800 transition-colors shrink-0"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+          </button>
+        )}
+        <nav className="flex items-center gap-1 text-xs min-w-0">
+          {stack.map((crumb, idx) => {
+            const isLast = idx === stack.length - 1;
+            return (
+              <React.Fragment key={crumb.id}>
+                {idx > 0 && (
+                  <ChevronRight className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                )}
+                <button
+                  type="button"
+                  onClick={() => setStack((prev) => prev.slice(0, idx + 1))}
+                  disabled={isLast}
+                  className={`px-1.5 py-0.5 rounded truncate max-w-[200px] transition-colors ${
+                    isLast
+                      ? "font-bold text-zinc-900 dark:text-zinc-100 cursor-default"
+                      : "text-zinc-600 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800"
+                  }`}
+                  title={crumb.name}
+                >
+                  {idx === 0
+                    ? language === "ko"
+                      ? "전체 폴더"
+                      : language === "ja"
+                      ? "ルート"
+                      : "Root"
+                    : crumb.name}
+                </button>
+              </React.Fragment>
+            );
+          })}
+        </nav>
+      </div>
+
+      {/* 폴더/썸네일 그리드 본문 */}
+      <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-5 min-h-0">
+        {status === "loading" && (
+          <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
+            <Loader2 className="w-6 h-6 animate-spin text-rose-500" />
+            <span>
+              {language === "ko"
+                ? "폴더 내용을 불러오는 중..."
+                : language === "ja"
+                ? "フォルダを読み込み中..."
+                : "Loading folder..."}
+            </span>
+          </div>
+        )}
+
+        {status === "error" && (
+          <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
+            <AlertCircle className="w-8 h-8 text-rose-500" />
+            <p className="text-sm text-zinc-700 dark:text-zinc-300 max-w-md">{errorMsg}</p>
+          </div>
+        )}
+
+        {status === "success" && items.length === 0 && (
+          <div className="py-16 text-center text-sm text-zinc-500 dark:text-zinc-400">
+            {labelEmpty}
+          </div>
+        )}
+
+        {status === "success" && folders.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+              {labelFolders} ({folders.length})
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+              {folders.map((folder) => (
+                <button
+                  key={folder.id}
+                  type="button"
+                  onClick={() => setStack((prev) => [...prev, { id: folder.id, name: folder.name }])}
+                  className="group flex items-center gap-2.5 p-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 hover:bg-rose-50/60 dark:bg-zinc-900/70 dark:hover:bg-rose-500/10 hover:border-rose-300/80 dark:hover:border-rose-500/30 text-left transition-colors"
+                >
+                  <Folder className="w-5 h-5 text-rose-500 shrink-0" />
+                  <span className="text-xs sm:text-sm font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 line-clamp-2 leading-snug">
+                    {folder.name}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {status === "success" && imageFiles.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+              {labelImages} ({imageFiles.length})
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+              {imageFiles.map((file, idx) => (
+                <button
+                  key={file.id}
+                  type="button"
+                  onClick={() => setPreview({ kind: "image", index: idx })}
+                  className="group relative flex flex-col rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 hover:border-rose-400 dark:hover:border-rose-500/60 transition-colors text-left focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-200 dark:bg-zinc-800">
+                    <img
+                      src={getDriveThumbUrl(file, 480)}
+                      alt={file.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover object-center transition-transform duration-200 group-hover:scale-105"
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (!img.dataset.fallbackTried) {
+                          img.dataset.fallbackTried = "true";
+                          img.src = `https://drive.google.com/thumbnail?id=${file.id}&sz=w480`;
+                        }
+                      }}
+                    />
+                    <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <ZoomIn className="w-5 h-5 text-white" />
+                    </div>
+                  </div>
+                  <div className="px-2.5 py-1.5 bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800">
+                    <p
+                      className="text-[11px] font-medium text-zinc-800 dark:text-zinc-200 truncate"
+                      title={file.name}
+                    >
+                      {file.name}
+                    </p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {status === "success" && otherFiles.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-xs font-bold text-zinc-500 dark:text-zinc-400">
+              {labelFiles} ({otherFiles.length})
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {otherFiles.map((file) =>
+                isDriveEmbeddableFile(file.mimeType) ? (
+                  <button
+                    key={file.id}
+                    type="button"
+                    onClick={() => setPreview({ kind: "embed", file })}
+                    className="group flex items-center gap-2.5 p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900/70 dark:hover:bg-zinc-800 text-left transition-colors"
+                  >
+                    <FileText className="w-4 h-4 text-rose-500 shrink-0" />
+                    <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200 truncate">
+                      {file.name}
+                    </span>
+                  </button>
+                ) : (
+                  <a
+                    key={file.id}
+                    href={file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-2 p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-900/70 dark:hover:bg-zinc-800 transition-colors"
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <FileText className="w-4 h-4 text-zinc-500 shrink-0" />
+                      <span className="text-xs font-medium text-zinc-800 dark:text-zinc-200 truncate">
+                        {file.name}
+                      </span>
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                  </a>
+                )
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
 // 4. 방문자 통계 컴포넌트: VisitorCounter (Supabase DB 기반 Today & Total 집계)
 // ============================================================================
 const SUPABASE_URL: string =
@@ -3943,9 +4493,14 @@ export default function AcademicPortfolio() {
           ? "PDF"
           : viewerItem.kind === "image"
           ? "IMAGE"
-          : "ARTICLE";
+          : viewerItem.kind === "drive"
+          ? "DRIVE"
+          : viewerItem.badge || "ARTICLE";
 
-      const isDocFrame = viewerItem.kind === "pdf" || viewerItem.kind === "webpage";
+      const isDocFrame =
+        viewerItem.kind === "pdf" ||
+        viewerItem.kind === "webpage" ||
+        viewerItem.kind === "drive";
 
       return (
         <div
@@ -3971,7 +4526,15 @@ export default function AcademicPortfolio() {
                 {viewerItem.kind === "readme" && (
                   <GithubIcon className="w-4 h-4 text-rose-500 shrink-0" />
                 )}
-                {viewerItem.kind === "pdf" && (
+                {viewerItem.kind === "drive" && (
+              <DriveFolderBrowser
+                rootFolderId={viewerItem.folderId}
+                rootTitle={viewerItem.title}
+                language={language}
+              />
+            )}
+
+            {viewerItem.kind === "pdf" && (
                   <FileText className="w-4 h-4 text-rose-500 shrink-0" />
                 )}
                 {viewerItem.kind === "image" && (
@@ -3979,6 +4542,9 @@ export default function AcademicPortfolio() {
                 )}
                 {viewerItem.kind === "webpage" && (
                   <Globe className="w-4 h-4 text-rose-500 shrink-0" />
+                )}
+                {viewerItem.kind === "drive" && (
+                  <Folder className="w-4 h-4 text-rose-500 shrink-0" />
                 )}
                 <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 shrink-0">
                   {badgeLabel}
@@ -4008,13 +4574,31 @@ export default function AcademicPortfolio() {
               </div>
             </div>
 
-            {/* 외부 기사 안내 바 */}
+            {/* 외부 기사 / Drive 안내 바 */}
             {viewerItem.kind === "webpage" && (
-              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs bg-amber-50 dark:bg-amber-500/10 border-b border-amber-200/80 dark:border-amber-500/20 shrink-0">
-                <span className="inline-flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
+              <div
+                className={`flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs border-b shrink-0 ${
+                  viewerItem.badge === "DRIVE"
+                    ? "bg-zinc-50 dark:bg-zinc-900/70 border-zinc-200 dark:border-zinc-800"
+                    : "bg-amber-50 dark:bg-amber-500/10 border-amber-200/80 dark:border-amber-500/20"
+                }`}
+              >
+                <span
+                  className={`inline-flex items-center gap-1.5 ${
+                    viewerItem.badge === "DRIVE"
+                      ? "text-zinc-600 dark:text-zinc-400"
+                      : "text-amber-800 dark:text-amber-300"
+                  }`}
+                >
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>
-                    {language === "ko"
+                    {viewerItem.badge === "DRIVE"
+                      ? language === "ko"
+                        ? "Google Drive 임베드 목록은 하위 폴더 탐색·미리보기를 지원하지 않아 항목 클릭 시 새 탭으로 열립니다."
+                        : language === "ja"
+                        ? "Google Driveの埋め込み一覧はサブフォルダ移動・プレビュー非対応のため、項目クリックで新しいタブに開きます。"
+                        : "Google Drive's embedded list does not support in-place subfolder browsing or previews; clicking an item opens it in a new tab."
+                      : language === "ko"
                       ? "외부 사이트 보안 정책으로 화면이 비어 보일 수 있습니다. 보이지 않으면 우측 상단 '원문 열기'를 눌러주세요."
                       : language === "ja"
                       ? "外部サイトのセキュリティ設定により表示されない場合があります。表示されない場合は右上の「元記事を開く」をご利用ください。"
@@ -4066,6 +4650,14 @@ export default function AcademicPortfolio() {
               </div>
             )}
 
+            {viewerItem.kind === "drive" && (
+              <DriveFolderBrowser
+                rootFolderId={viewerItem.folderId}
+                rootTitle={viewerItem.title}
+                language={language}
+              />
+            )}
+
             {viewerItem.kind === "pdf" && (
               <div className="flex-1 w-full bg-zinc-100 dark:bg-zinc-900">
                 <iframe
@@ -4079,9 +4671,9 @@ export default function AcademicPortfolio() {
             {viewerItem.kind === "webpage" && (
               <div className="flex-1 w-full bg-white">
                 <iframe
-                  src={viewerItem.url}
+                  src={viewerItem.embedUrl || viewerItem.url}
                   title={viewerItem.title}
-                  sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                  sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms"
                   className="w-full h-full border-0 bg-white"
                 />
               </div>
