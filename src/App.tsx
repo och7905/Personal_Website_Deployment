@@ -357,13 +357,46 @@ const resolveRelativeRepoPath = (src: string, base: string): string => {
   return `${base}${clean}`;
 };
 
+const formatInlineLatex = (expr: string): string => {
+  return expr
+    .replace(/\\text\{([^}]*)\}/g, "$1")
+    .replace(/\\mathrm\{([^}]*)\}/g, "$1")
+    .replace(/\\frac\{([^}]*)\}\{([^}]*)\}/g, "$1/$2")
+    .replace(/\\rho/g, "ρ")
+    .replace(/\\alpha/g, "α")
+    .replace(/\\beta/g, "β")
+    .replace(/\\gamma/g, "γ")
+    .replace(/\\delta/g, "δ")
+    .replace(/\\Delta/g, "Δ")
+    .replace(/\\Sigma/g, "Σ")
+    .replace(/\\sum/g, "∑")
+    .replace(/\\odot/g, "⊙")
+    .replace(/\\cdot/g, "·")
+    .replace(/\\times/g, "×")
+    .replace(/\\le(q)?/g, "≤")
+    .replace(/\\ge(q)?/g, "≥")
+    .replace(/\\approx/g, "≈")
+    .replace(/\\neq/g, "≠")
+    .replace(/\\to/g, "→")
+    .replace(/\\rightarrow/g, "→")
+    .replace(/\\in/g, "∈")
+    .replace(/\\left|\\right/g, "")
+    .replace(/\_\{([^}]*)\}/g, "<sub>$1</sub>")
+    .replace(/\_([a-zA-Z0-9])/g, "<sub>$1</sub>")
+    .replace(/\^\{([^}]*)\}/g, "<sup>$1</sup>")
+    .replace(/\^([a-zA-Z0-9])/g, "<sup>$1</sup>")
+    .replace(/[{}]/g, "");
+};
+
 const renderGitHubReadmeToSafeHtml = (
   markdown: string,
   owner: string,
   repo: string,
   branch: string
 ): string => {
-  const rawHtml = marked.parse(markdown, { gfm: true, breaks: false, async: false }) as string;
+  // CRLF 정규화 및 [!NOTE] 콜아웃 다음 줄 바꿈 안정화
+  const normalizedMd = markdown.replace(/\r\n/g, "\n");
+  const rawHtml = marked.parse(normalizedMd, { gfm: true, breaks: false, async: false }) as string;
   const rawBase = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/`;
   const blobBase = `https://github.com/${owner}/${repo}/blob/${branch}/`;
 
@@ -390,7 +423,7 @@ const renderGitHubReadmeToSafeHtml = (
     a.setAttribute("rel", "noopener noreferrer");
   });
 
-  // GitHub 콜아웃(> [!NOTE] 등) 스타일 변환
+  // GitHub 콜아웃(> [!NOTE] 등) 스타일 변환 및 내부 잔여 인라인 마크다운 보정
   doc.querySelectorAll("blockquote").forEach((bq) => {
     const firstP = bq.querySelector("p");
     if (!firstP) return;
@@ -399,10 +432,47 @@ const renderGitHubReadmeToSafeHtml = (
     const type = match[1].toLowerCase();
     bq.classList.add(`gh-alert-${type}`);
     firstP.innerHTML = firstP.innerHTML.replace(match[0], "");
+    // 콜아웃 내부에 파싱되지 않고 남은 **볼드** / `코드` 보정
+    bq.querySelectorAll("p, li").forEach((el) => {
+      if (el.innerHTML.includes("**") || el.innerHTML.includes("`")) {
+        el.innerHTML = el.innerHTML
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/`([^`]+)`/g, "<code>$1</code>");
+      }
+    });
     const titleEl = doc.createElement("p");
     titleEl.className = "gh-alert-title";
     titleEl.textContent = type.toUpperCase();
     bq.insertBefore(titleEl, bq.firstChild);
+  });
+
+  // 코드 블록 외 텍스트 노드의 인라인 LaTeX ($...$) 가독성 변환
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  const textNodes: Text[] = [];
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (!parent || parent.closest("pre, code")) continue;
+    if (node.nodeValue && node.nodeValue.includes("$")) {
+      textNodes.push(node as Text);
+    }
+  }
+  textNodes.forEach((tn) => {
+    const val = tn.nodeValue || "";
+    if (!/\$[^$\n]{1,120}\$/.test(val)) return;
+    const span = doc.createElement("span");
+    const escaped = val
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+    span.innerHTML = escaped.replace(/\$([^$\n]{1,120})\$/g, (_, expr) => {
+      const trimmed = expr.trim();
+      if (!trimmed || /^\d/.test(trimmed) && !/[\\_^]/.test(trimmed)) {
+        return `$${expr}$`;
+      }
+      return `<span class="readme-math">${formatInlineLatex(trimmed)}</span>`;
+    });
+    tn.replaceWith(span);
   });
 
   // 넓은 표의 가로 스크롤 래퍼 적용

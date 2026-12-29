@@ -195,3 +195,9 @@ html:not(.dark) .readme-body pre {
   font-weight: 700;
   background-color: rgba(161, 161, 170, 0.12);
 }
+.readme-body .readme-math {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 0.96em;
+  padding: 0 0.12em;
+}
