@@ -154,7 +154,7 @@
   1. `2026. 11. 27.`: **2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지 (우수상)** (DSC 공유대학 · 우송대학교 앵커사업단) [상장/기사 준비 칩]
   2. `2026. 11. 26.`: **2026학년도 초중고대 연합 창업경진대회 대학부 (최우수상 · 대전대학교 총장상)** (대전대학교 앵커사업단 · SW중심대학사업단) [상장/기사 준비 칩]
   3. `2026. 10. 30.`: **2026년 지역사회 문제해결 혁신적 소셜벤처 해커톤 대상 (GRAND PRIZE · 대상 1위)**  
-     - 현장 사진 2매 원본 모달 뷰어 연동 (`hackathon_grandprize_panel.jpg`, `hackathon_group.jpg`)
+     - 현장 사진 2매 원본 모달 뷰어 연동 (`2026-10_social-venture-hackathon-panel.jpg`, `2026-10_social-venture-hackathon-group.jpg`)
      - 4개 공인 링크 칩 연동: 뉴스1 보도기사 ↗, 한국대학신문 ↗, 충남일보 ↗, 공식 상장 사본 (PDF) ↗
   4. `2026`: **The 2nd COSS Intelligent IoT Hackathon (Participant)**
   5. `2026`: **2026 CO-SHOW IoT & AI Convergence University Challenge (Participant)**

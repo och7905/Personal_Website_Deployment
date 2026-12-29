@@ -310,7 +310,7 @@ export const portfolioDataByLang = {
           badges: ["Amazon Bedrock RAG", "LLM 보안", "AI-IoT", "결측 데이터 분석"],
           docLink: {
             label: "공식 수료증 원본 (PDF)",
-            url: "/docs/coss_certificate.pdf",
+            url: "/docs/2026-06_coss-coweek-academy-cert.pdf",
           },
           description:
             "교육부 및 한국연구재단이 주관하는 첨단분야 혁신융합대학(COSS) 집중 교육과정 이수 (총 15개 강좌 / 총 1,350분, 22.5시간 수강 완료). AI, 빅데이터, 보안, 차세대 네트워크 등 신기술 트랙 전반을 학습하며 최신 인공지능 및 시스템 인프라 직무 역량 강화.",
@@ -331,7 +331,7 @@ export const portfolioDataByLang = {
           docLinks: [
             {
               label: "서포터즈 임명장 (PDF)",
-              url: "/docs/Certificate_of_Appointment_SW_Supporters.pdf",
+              url: "/docs/2026-03_sw-supporters-appointment.pdf",
             },
             {
               label: "활동 자료 및 제작 콘텐츠 (Google Drive)",
@@ -627,6 +627,11 @@ export const portfolioDataByLang = {
               url: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
               isExternal: true,
             },
+            {
+              label: "장학금 지급 내역 (PNG)",
+              url: "/images/2026-12_vision-up-award-table.png",
+              isExternal: true,
+            },
           ],
         },
         {
@@ -643,9 +648,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "공식 상장 사본 (PDF 업로드 예정)",
-              url: "/docs/dsc_ai_challenge_certificate.pdf",
-              disabled: true,
+              label: "공식 상장 사본 (PDF)",
+              url: "/docs/2026-11_dsc-ai-challenge-excellence-cert.pdf",
               isExternal: true,
             },
             {
@@ -665,7 +669,7 @@ export const portfolioDataByLang = {
           links: [
             {
               label: "공식 상장 사본 (PDF 업로드 예정)",
-              url: "/docs/joint_startup_certificate.pdf",
+              url: "/docs/2026-11_joint-startup-competition-cert.pdf",
               disabled: true,
               isExternal: true,
             },
@@ -686,12 +690,12 @@ export const portfolioDataByLang = {
             "대전 지역 소상공인 및 지역사회 과제를 해결하는 데이터·AI 기반 로컬 트렌드 분석 소셜벤처 솔루션의 시스템 아키텍처와 핵심 로직을 구현하여 전체 1위(대상) 수상.",
           media: [
             {
-              src: "/images/hackathon_grandprize_panel.jpg",
+              src: "/images/2026-10_social-venture-hackathon-panel.jpg",
               caption: "대상 판넬 시상식",
               alt: "2026 소셜벤처 해커톤 대상 판넬 단독 시상식 사진",
             },
             {
-              src: "/images/hackathon_group.jpg",
+              src: "/images/2026-10_social-venture-hackathon-group.jpg",
               caption: "2026 혁신적 소셜벤처 해커톤 현장",
               alt: "2026 혁신적 소셜벤처 해커톤 전체 참가자 단체 사진",
             },
@@ -704,7 +708,7 @@ export const portfolioDataByLang = {
             },
             {
               label: "공식 상장 사본 (PDF)",
-              url: "/docs/hackathon_grandprize_cert.pdf",
+              url: "/docs/2026-10_social-venture-hackathon-grandprize-cert.pdf",
               isExternal: true,
             },
           ],
@@ -872,7 +876,7 @@ export const portfolioDataByLang = {
           badges: ["Amazon Bedrock RAG", "LLM セキュリティ", "AI-IoT", "欠損データ分析"],
           docLink: {
             label: "公式修了証（PDF）",
-            url: "/docs/coss_certificate.pdf",
+            url: "/docs/2026-06_coss-coweek-academy-cert.pdf",
           },
           description:
             "教育部および韓国研究財団が主催する先端分野革新融合大学(COSS)集中教育課程を修了（計15講座 / 計1,350分、22.5時間受講完了）。AI、ビッグデータ、セキュリティ、次世代ネットワーク等の新技術トラック全般を学習し、最新のAIおよびシステムインフラ実務能力を強化。",
@@ -893,7 +897,7 @@ export const portfolioDataByLang = {
           docLinks: [
             {
               label: "サポーターズ任命状（PDF）",
-              url: "/docs/Certificate_of_Appointment_SW_Supporters.pdf",
+              url: "/docs/2026-03_sw-supporters-appointment.pdf",
             },
             {
               label: "活動資料・制作コンテンツ（Google Drive）",
@@ -1188,6 +1192,11 @@ export const portfolioDataByLang = {
               url: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
               isExternal: true,
             },
+            {
+              label: "奨学金支給内訳（PNG）",
+              url: "/images/2026-12_vision-up-award-table.png",
+              isExternal: true,
+            },
           ],
         },
         {
@@ -1204,9 +1213,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "公式賞状（PDFアップロード予定）",
-              url: "/docs/dsc_ai_challenge_certificate.pdf",
-              disabled: true,
+              label: "公式賞状（PDF）",
+              url: "/docs/2026-11_dsc-ai-challenge-excellence-cert.pdf",
               isExternal: true,
             },
             {
@@ -1226,7 +1234,7 @@ export const portfolioDataByLang = {
           links: [
             {
               label: "公式賞状（PDFアップロード予定）",
-              url: "/docs/joint_startup_certificate.pdf",
+              url: "/docs/2026-11_joint-startup-competition-cert.pdf",
               disabled: true,
               isExternal: true,
             },
@@ -1247,12 +1255,12 @@ export const portfolioDataByLang = {
             "大田地域の小規模事業者および地域社会の課題を解決するデータ・AIベースのローカルトレンド分析ソーシャルベンチャーソリューションのシステムアーキテクチャとコアロジックを実装し、全体1位（大賞）を受賞。",
           media: [
             {
-              src: "/images/hackathon_grandprize_panel.jpg",
+              src: "/images/2026-10_social-venture-hackathon-panel.jpg",
               caption: "大賞パネル授賞式",
               alt: "大賞パネル単独授賞式の様子",
             },
             {
-              src: "/images/hackathon_group.jpg",
+              src: "/images/2026-10_social-venture-hackathon-group.jpg",
               caption: "2026 革新的ソーシャルベンチャーハッカソン現場",
               alt: "ハッカソン参加者全員による集合写真",
             },
@@ -1265,7 +1273,7 @@ export const portfolioDataByLang = {
             },
             {
               label: "公式賞状（PDF）",
-              url: "/docs/hackathon_grandprize_cert.pdf",
+              url: "/docs/2026-10_social-venture-hackathon-grandprize-cert.pdf",
               isExternal: true,
             },
           ],
@@ -1433,7 +1441,7 @@ export const portfolioDataByLang = {
           badges: ["Amazon Bedrock RAG", "LLM Security", "AI-IoT", "Missing Data Analysis"],
           docLink: {
             label: "Official Certificate (PDF)",
-            url: "/docs/coss_certificate.pdf",
+            url: "/docs/2026-06_coss-coweek-academy-cert.pdf",
           },
           description:
             "Completed the advanced intensive training program organized by the Ministry of Education and NRF (15 courses / 1,350 minutes, 22.5 hours total). Strengthened practical AI and infrastructure engineering capabilities across emerging tech tracks including AI, Big Data, Security, and Next-Gen Networks.",
@@ -1454,7 +1462,7 @@ export const portfolioDataByLang = {
           docLinks: [
             {
               label: "Certificate of Appointment (PDF)",
-              url: "/docs/Certificate_of_Appointment_SW_Supporters.pdf",
+              url: "/docs/2026-03_sw-supporters-appointment.pdf",
             },
             {
               label: "Activity Materials & Content Archive (Google Drive)",
@@ -1750,6 +1758,11 @@ export const portfolioDataByLang = {
               url: "https://github.com/och7905/Vision-UP-Physics-Audio-Showcase",
               isExternal: true,
             },
+            {
+              label: "Scholarship Table (PNG)",
+              url: "/images/2026-12_vision-up-award-table.png",
+              isExternal: true,
+            },
           ],
         },
         {
@@ -1766,9 +1779,8 @@ export const portfolioDataByLang = {
               isExternal: true,
             },
             {
-              label: "Official Certificate (PDF Coming Soon)",
-              url: "/docs/dsc_ai_challenge_certificate.pdf",
-              disabled: true,
+              label: "Official Certificate (PDF)",
+              url: "/docs/2026-11_dsc-ai-challenge-excellence-cert.pdf",
               isExternal: true,
             },
             {
@@ -1788,7 +1800,7 @@ export const portfolioDataByLang = {
           links: [
             {
               label: "Official Certificate (PDF Coming Soon)",
-              url: "/docs/joint_startup_certificate.pdf",
+              url: "/docs/2026-11_joint-startup-competition-cert.pdf",
               disabled: true,
               isExternal: true,
             },
@@ -1809,12 +1821,12 @@ export const portfolioDataByLang = {
             "Engineered the system architecture and core logic for a data- and AI-driven local trend analysis social venture solution addressing Daejeon small business and community challenges, winning 1st Place (Grand Prize).",
           media: [
             {
-              src: "/images/hackathon_grandprize_panel.jpg",
+              src: "/images/2026-10_social-venture-hackathon-panel.jpg",
               caption: "Grand Prize Award Ceremony",
               alt: "Award ceremony holding the Grand Prize panel",
             },
             {
-              src: "/images/hackathon_group.jpg",
+              src: "/images/2026-10_social-venture-hackathon-group.jpg",
               caption: "2026 Social Venture Hackathon Venue",
               alt: "Group photo of hackathon participants and organizers",
             },
@@ -1827,7 +1839,7 @@ export const portfolioDataByLang = {
             },
             {
               label: "Official Certificate (PDF)",
-              url: "/docs/hackathon_grandprize_cert.pdf",
+              url: "/docs/2026-10_social-venture-hackathon-grandprize-cert.pdf",
               isExternal: true,
             },
           ],
