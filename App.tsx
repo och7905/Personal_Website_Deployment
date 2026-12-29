@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { createClient } from "@supabase/supabase-js";
+import { marked } from "marked";
+import DOMPurify from "dompurify";
 import {
   Mail,
   FileText,
@@ -22,6 +24,10 @@ import {
   ZoomIn,
   ChevronDown,
   ChevronUp,
+  Loader2,
+  Globe,
+  Image as ImageIcon,
+  AlertCircle,
 } from "lucide-react";
 
 // ============================================================================
@@ -222,6 +228,118 @@ export const getAssetUrl = (path: string): string => {
   } catch {
     return `./${cleanPath}`;
   }
+};
+
+// ============================================================================
+// 인페이지 통합 뷰어 모달 유틸 (GitHub README / PDF / 이미지 / 기사)
+// ============================================================================
+export type ViewerItem =
+  | { kind: "readme"; title: string; url: string; owner: string; repo: string }
+  | { kind: "pdf"; title: string; url: string }
+  | { kind: "image"; title: string; url: string; alt?: string }
+  | { kind: "webpage"; title: string; url: string };
+
+const parseGitHubRepoUrl = (url: string): { owner: string; repo: string } | null => {
+  const match = url.trim().match(/^https?:\/\/github\.com\/([^/\s#?]+)\/([^/\s#?]+?)(?:\.git)?\/?$/i);
+  if (!match) return null;
+  return { owner: match[1], repo: match[2] };
+};
+
+const getViewerItemFromLink = (rawUrl: string, title: string): ViewerItem | null => {
+  const trimmed = rawUrl.trim();
+  if (!trimmed || trimmed.startsWith("mailto:") || trimmed.startsWith("#")) return null;
+  if (/drive\.google\.com/i.test(trimmed)) return null;
+
+  const gh = parseGitHubRepoUrl(trimmed);
+  if (gh) {
+    return {
+      kind: "readme",
+      title,
+      url: `https://github.com/${gh.owner}/${gh.repo}`,
+      owner: gh.owner,
+      repo: gh.repo,
+    };
+  }
+
+  const resolvedUrl = getAssetUrl(trimmed);
+  const pathOnly = trimmed.split("?")[0].split("#")[0].toLowerCase();
+
+  if (pathOnly.endsWith(".pdf")) {
+    return { kind: "pdf", title, url: resolvedUrl };
+  }
+  if (/\.(png|jpe?g|webp|gif|svg)$/.test(pathOnly)) {
+    return { kind: "image", title, url: resolvedUrl, alt: title };
+  }
+  if (/^https?:\/\//i.test(trimmed)) {
+    return { kind: "webpage", title, url: trimmed };
+  }
+  return null;
+};
+
+const resolveRelativeRepoPath = (src: string, base: string): string => {
+  const clean = src.replace(/^\.\//, "").replace(/^\//, "");
+  return `${base}${clean}`;
+};
+
+const renderGitHubReadmeToSafeHtml = (
+  markdown: string,
+  owner: string,
+  repo: string,
+  branch: string
+): string => {
+  const rawHtml = marked.parse(markdown, { gfm: true, breaks: false, async: false }) as string;
+  const rawBase = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/`;
+  const blobBase = `https://github.com/${owner}/${repo}/blob/${branch}/`;
+
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(rawHtml, "text/html");
+
+  // 상대 경로 이미지 → raw.githubusercontent.com 으로 치환
+  doc.querySelectorAll("img").forEach((img) => {
+    const src = img.getAttribute("src") || "";
+    if (src && !/^(https?:|data:|\/\/)/i.test(src)) {
+      img.setAttribute("src", resolveRelativeRepoPath(src, rawBase));
+    }
+    img.setAttribute("loading", "lazy");
+  });
+
+  // 상대 경로 링크 → github.com blob 경로, 모든 외부 링크는 새 탭 안전 속성 부여
+  doc.querySelectorAll("a").forEach((a) => {
+    const href = a.getAttribute("href") || "";
+    if (!href || href.startsWith("#")) return;
+    if (!/^(https?:|mailto:|tel:|\/\/)/i.test(href)) {
+      a.setAttribute("href", resolveRelativeRepoPath(href, blobBase));
+    }
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+  });
+
+  // GitHub 콜아웃(> [!NOTE] 등) 스타일 변환
+  doc.querySelectorAll("blockquote").forEach((bq) => {
+    const firstP = bq.querySelector("p");
+    if (!firstP) return;
+    const match = firstP.innerHTML.match(/^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(?:<br\s*\/?>|\n)?/i);
+    if (!match) return;
+    const type = match[1].toLowerCase();
+    bq.classList.add(`gh-alert-${type}`);
+    firstP.innerHTML = firstP.innerHTML.replace(match[0], "");
+    const titleEl = doc.createElement("p");
+    titleEl.className = "gh-alert-title";
+    titleEl.textContent = type.toUpperCase();
+    bq.insertBefore(titleEl, bq.firstChild);
+  });
+
+  // 넓은 표의 가로 스크롤 래퍼 적용
+  doc.querySelectorAll("table").forEach((table) => {
+    const wrap = doc.createElement("div");
+    wrap.className = "table-wrap";
+    table.parentNode?.insertBefore(wrap, table);
+    wrap.appendChild(table);
+  });
+
+  return DOMPurify.sanitize(doc.body.innerHTML, {
+    ADD_ATTR: ["target", "rel", "align", "width", "height", "loading"],
+  });
 };
 
 export const portfolioDataByLang = {
@@ -2440,11 +2558,25 @@ export default function AcademicPortfolio() {
   const [isDarkMode, setIsDarkMode] = useState(true);
   const [activeSection, setActiveSection] = useState("about");
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
-  const [selectedMedia, setSelectedMedia] = useState<{
-    src: string;
-    caption: string;
-    alt: string;
-  } | null>(null);
+  const [viewerItem, setViewerItem] = useState<ViewerItem | null>(null);
+  const [readmeState, setReadmeState] = useState<{
+    status: "idle" | "loading" | "success" | "error";
+    html: string;
+    branch?: string;
+    error?: string;
+  }>({ status: "idle", html: "" });
+  const readmeCacheRef = useRef<Map<string, { html: string; branch: string }>>(new Map());
+
+  const openLinkInViewer = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    rawUrl: string,
+    title: string
+  ) => {
+    const item = getViewerItemFromLink(rawUrl, title);
+    if (!item) return;
+    e.preventDefault();
+    setViewerItem(item);
+  };
   const [expandedSections, setExpandedSections] = useState<{
     experience: boolean;
     projects: boolean;
@@ -2593,22 +2725,117 @@ export default function AcademicPortfolio() {
   // 현재 선택된 언어의 데이터
   const data = portfolioDataByLang[language];
 
-  // ESC 키로 이미지 모달 닫기 및 배경 스크롤 잠금 (Impeccable Harden)
+  // ESC 키로 인페이지 뷰어 모달 닫기 및 배경 스크롤 잠금 (Impeccable Harden)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSelectedMedia(null);
+        setViewerItem(null);
       }
     };
-    if (selectedMedia) {
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    if (viewerItem) {
       window.addEventListener("keydown", handleKeyDown);
+      document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
     };
-  }, [selectedMedia]);
+  }, [viewerItem]);
+
+  // GitHub README 실시간 로드 및 메모리 캐싱
+  useEffect(() => {
+    if (!viewerItem || viewerItem.kind !== "readme") {
+      setReadmeState({ status: "idle", html: "" });
+      return;
+    }
+
+    const cacheKey = `${viewerItem.owner}/${viewerItem.repo}`;
+    const cached = readmeCacheRef.current.get(cacheKey);
+    if (cached) {
+      setReadmeState({ status: "success", html: cached.html, branch: cached.branch });
+      return;
+    }
+
+    let cancelled = false;
+    setReadmeState({ status: "loading", html: "" });
+
+    const fetchReadme = async () => {
+      const branchesToTry: string[] = ["main", "master"];
+      const fileNames = ["README.md", "readme.md"];
+
+      const tryFetch = async (branch: string): Promise<{ text: string; branch: string } | null> => {
+        for (const name of fileNames) {
+          try {
+            const res = await fetch(
+              `https://raw.githubusercontent.com/${viewerItem.owner}/${viewerItem.repo}/${branch}/${name}`
+            );
+            if (res.ok) {
+              return { text: await res.text(), branch };
+            }
+          } catch {
+            // 다음 후보 시도
+          }
+        }
+        return null;
+      };
+
+      let found: { text: string; branch: string } | null = null;
+      for (const branch of branchesToTry) {
+        found = await tryFetch(branch);
+        if (found) break;
+      }
+
+      if (!found) {
+        try {
+          const metaRes = await fetch(
+            `https://api.github.com/repos/${viewerItem.owner}/${viewerItem.repo}`
+          );
+          if (metaRes.ok) {
+            const meta = await metaRes.json();
+            if (meta?.default_branch && !branchesToTry.includes(meta.default_branch)) {
+              found = await tryFetch(meta.default_branch);
+            }
+          }
+        } catch {
+          // 폴백 실패 시 오류 안내
+        }
+      }
+
+      if (cancelled) return;
+
+      if (!found) {
+        setReadmeState({
+          status: "error",
+          html: "",
+          error:
+            language === "ko"
+              ? "저장소의 README.md를 불러오지 못했습니다. 비공개 저장소이거나 네트워크가 제한되었을 수 있습니다."
+              : language === "ja"
+              ? "リポジトリの README.md を読み込めませんでした。非公開リポジトリまたはネットワーク制限の可能性があります。"
+              : "Could not load README.md from this repository. It may be private or unreachable.",
+        });
+        return;
+      }
+
+      const safeHtml = renderGitHubReadmeToSafeHtml(
+        found.text,
+        viewerItem.owner,
+        viewerItem.repo,
+        found.branch
+      );
+      readmeCacheRef.current.set(cacheKey, { html: safeHtml, branch: found.branch });
+      setReadmeState({ status: "success", html: safeHtml, branch: found.branch });
+    };
+
+    fetchReadme();
+    return () => {
+      cancelled = true;
+    };
+  }, [viewerItem, language]);
 
   // 1) 테마 및 언어 로컬스토리지 초기화
   useEffect(() => {
@@ -3267,6 +3494,7 @@ export default function AcademicPortfolio() {
                               href={getAssetUrl(doc.url)}
                               target="_blank"
                               rel="noopener noreferrer"
+                              onClick={(e) => openLinkInViewer(e, doc.url, `${exp.role} - ${doc.label}`)}
                               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-700/80 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/70 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
                             >
                               <FileText className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
@@ -3332,6 +3560,7 @@ export default function AcademicPortfolio() {
                               href={proj.githubUrl}
                               target="_blank"
                               rel="noopener noreferrer"
+                              onClick={(e) => openLinkInViewer(e, proj.githubUrl!, proj.title)}
                               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-700/80 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/70 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
                             >
                               <GithubIcon className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
@@ -3546,11 +3775,23 @@ export default function AcademicPortfolio() {
                               role="button"
                               tabIndex={0}
                               aria-label={`${item.caption} - 원본 사진 확대 보기`}
-                              onClick={() => setSelectedMedia(item)}
+                              onClick={() =>
+                                setViewerItem({
+                                  kind: "image",
+                                  title: item.caption,
+                                  url: getAssetUrl(item.src),
+                                  alt: item.alt,
+                                })
+                              }
                               onKeyDown={(e) => {
                                 if (e.key === "Enter" || e.key === " ") {
                                   e.preventDefault();
-                                  setSelectedMedia(item);
+                                  setViewerItem({
+                                    kind: "image",
+                                    title: item.caption,
+                                    url: getAssetUrl(item.src),
+                                    alt: item.alt,
+                                  });
                                 }
                               }}
                               className="group/img relative rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-700/80 bg-zinc-100 dark:bg-zinc-800/80 cursor-zoom-in shadow-xs hover:border-zinc-400 dark:hover:border-zinc-500 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
@@ -3603,6 +3844,9 @@ export default function AcademicPortfolio() {
                                 href={getAssetUrl(link.url)}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                onClick={(e) =>
+                                  openLinkInViewer(e, link.url, `${comp.title} - ${link.label}`)
+                                }
                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 dark:bg-zinc-800/70 dark:hover:bg-zinc-700/80 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700/70 shadow-xs transition-colors duration-200 hover:-translate-y-0.5 group/chip"
                               >
                                 <FileText className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 opacity-80 group-hover/chip:opacity-100 transition-opacity" />
@@ -3670,54 +3914,208 @@ export default function AcademicPortfolio() {
     <PrintableCV data={data} socials={commonSocials} language={language} />
 
     {/* =================================================================
-        3. 수상 현장 사진 원본 확대 모달 (Lightbox Modal)
+        3. 통합 인페이지 뷰어 모달 (GitHub README / PDF / 이미지 / 기사)
         ================================================================= */}
-    {selectedMedia && (
-      <div
-        role="dialog"
-        aria-modal="true"
-        className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 animate-in fade-in duration-200"
-        onClick={() => setSelectedMedia(null)}
-      >
+    {viewerItem && (() => {
+      const openLabel =
+        viewerItem.kind === "readme"
+          ? language === "ko"
+            ? "GitHub에서 열기"
+            : language === "ja"
+            ? "GitHubで開く"
+            : "Open on GitHub"
+          : viewerItem.kind === "webpage"
+          ? language === "ko"
+            ? "원문 열기"
+            : language === "ja"
+            ? "元記事を開く"
+            : "Open Original"
+          : language === "ko"
+          ? "새 탭에서 열기"
+          : language === "ja"
+          ? "新しいタブで開く"
+          : "Open in New Tab";
+
+      const badgeLabel =
+        viewerItem.kind === "readme"
+          ? "README"
+          : viewerItem.kind === "pdf"
+          ? "PDF"
+          : viewerItem.kind === "image"
+          ? "IMAGE"
+          : "ARTICLE";
+
+      const isDocFrame = viewerItem.kind === "pdf" || viewerItem.kind === "webpage";
+
+      return (
         <div
-          className="relative max-w-4xl w-full max-h-[92vh] flex flex-col items-center bg-zinc-950/95 border border-zinc-700/80 rounded-2xl overflow-hidden p-3 sm:p-4"
-          onClick={(e) => e.stopPropagation()}
+          role="dialog"
+          aria-modal="true"
+          aria-label={viewerItem.title}
+          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-black/80 overscroll-contain"
+          onClick={() => setViewerItem(null)}
         >
-          {/* 상단 헤더 & 닫기 버튼 */}
-          <div className="w-full flex items-center justify-between pb-2.5 px-2 border-b border-zinc-800">
-            <div className="flex items-center gap-2 min-w-0 pr-4">
-              <Trophy className="w-4 h-4 text-rose-500 shrink-0" />
-              <span className="text-sm font-bold text-zinc-100 truncate">
-                {selectedMedia.caption}
-              </span>
+          <div
+            className={`relative w-full flex flex-col bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-2xl ${
+              isDocFrame
+                ? "max-w-5xl h-[90vh]"
+                : viewerItem.kind === "readme"
+                ? "max-w-4xl max-h-[90vh]"
+                : "max-w-4xl max-h-[92vh]"
+            }`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* 헤더 */}
+            <div className="w-full flex items-center justify-between gap-3 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 shrink-0">
+              <div className="flex items-center gap-2 min-w-0">
+                {viewerItem.kind === "readme" && (
+                  <GithubIcon className="w-4 h-4 text-rose-500 shrink-0" />
+                )}
+                {viewerItem.kind === "pdf" && (
+                  <FileText className="w-4 h-4 text-rose-500 shrink-0" />
+                )}
+                {viewerItem.kind === "image" && (
+                  <ImageIcon className="w-4 h-4 text-rose-500 shrink-0" />
+                )}
+                {viewerItem.kind === "webpage" && (
+                  <Globe className="w-4 h-4 text-rose-500 shrink-0" />
+                )}
+                <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-rose-50 text-rose-700 border border-rose-200/80 dark:bg-rose-500/10 dark:text-rose-400 dark:border-rose-500/20 shrink-0">
+                  {badgeLabel}
+                </span>
+                <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">
+                  {viewerItem.title}
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <a
+                  href={viewerItem.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 transition-colors"
+                >
+                  <span className="hidden sm:inline">{openLabel}</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setViewerItem(null)}
+                  className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/80 dark:hover:bg-zinc-800 transition-colors focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+                  aria-label="Close modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
             </div>
-            <button
-              onClick={() => setSelectedMedia(null)}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800/80 transition-colors shrink-0 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
-              aria-label="Close modal"
-            >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
 
-          {/* 원본 이미지 */}
-          <div className="w-full flex items-center justify-center overflow-auto py-3">
-            <img
-              src={getAssetUrl(selectedMedia.src)}
-              alt={selectedMedia.alt}
-              className="max-w-full max-h-[72vh] object-contain rounded-lg shadow-xl"
-            />
-          </div>
+            {/* 외부 기사 안내 바 */}
+            {viewerItem.kind === "webpage" && (
+              <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs bg-amber-50 dark:bg-amber-500/10 border-b border-amber-200/80 dark:border-amber-500/20 shrink-0">
+                <span className="inline-flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span>
+                    {language === "ko"
+                      ? "외부 사이트 보안 정책으로 화면이 비어 보일 수 있습니다. 보이지 않으면 우측 상단 '원문 열기'를 눌러주세요."
+                      : language === "ja"
+                      ? "外部サイトのセキュリティ設定により表示されない場合があります。表示されない場合は右上の「元記事を開く」をご利用ください。"
+                      : "External site security policies may block embedded viewing. If blank, click 'Open Original' above."}
+                  </span>
+                </span>
+              </div>
+            )}
 
-          {/* 하단 캡션 안내 */}
-          <div className="w-full text-center pt-2 px-2 border-t border-zinc-800/80">
-            <p className="text-xs text-zinc-400 font-medium">
-              {selectedMedia.alt} · ESC 키 또는 바깥 영역 클릭 시 닫기
-            </p>
+            {/* 본문 */}
+            {viewerItem.kind === "readme" && (
+              <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-6">
+                {readmeState.status === "loading" && (
+                  <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
+                    <Loader2 className="w-6 h-6 animate-spin text-rose-500" />
+                    <span>
+                      {language === "ko"
+                        ? "GitHub README를 불러오는 중..."
+                        : language === "ja"
+                        ? "GitHub READMEを読み込み中..."
+                        : "Loading GitHub README..."}
+                    </span>
+                  </div>
+                )}
+                {readmeState.status === "error" && (
+                  <div className="py-16 flex flex-col items-center justify-center gap-4 text-center">
+                    <AlertCircle className="w-8 h-8 text-rose-500" />
+                    <p className="text-sm text-zinc-700 dark:text-zinc-300 max-w-md">
+                      {readmeState.error}
+                    </p>
+                    <a
+                      href={viewerItem.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white transition-colors"
+                    >
+                      <GithubIcon className="w-4 h-4" />
+                      <span>{openLabel}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  </div>
+                )}
+                {readmeState.status === "success" && (
+                  <div
+                    className="readme-body"
+                    dangerouslySetInnerHTML={{ __html: readmeState.html }}
+                  />
+                )}
+              </div>
+            )}
+
+            {viewerItem.kind === "pdf" && (
+              <div className="flex-1 w-full bg-zinc-100 dark:bg-zinc-900">
+                <iframe
+                  src={viewerItem.url}
+                  title={viewerItem.title}
+                  className="w-full h-full border-0 bg-white"
+                />
+              </div>
+            )}
+
+            {viewerItem.kind === "webpage" && (
+              <div className="flex-1 w-full bg-white">
+                <iframe
+                  src={viewerItem.url}
+                  title={viewerItem.title}
+                  sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                  className="w-full h-full border-0 bg-white"
+                />
+              </div>
+            )}
+
+            {viewerItem.kind === "image" && (
+              <div className="flex-1 flex items-center justify-center overflow-auto overscroll-contain p-3 sm:p-4 bg-zinc-100 dark:bg-zinc-950">
+                <img
+                  src={viewerItem.url}
+                  alt={viewerItem.alt || viewerItem.title}
+                  className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-xl"
+                />
+              </div>
+            )}
+
+            {/* 푸터 안내 */}
+            <div className="w-full text-center py-2 px-3 border-t border-zinc-200 dark:border-zinc-800/80 bg-zinc-50 dark:bg-zinc-900/60 shrink-0">
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 font-medium">
+                {viewerItem.kind === "readme"
+                  ? `${viewerItem.owner}/${viewerItem.repo}${readmeState.branch ? ` (${readmeState.branch})` : ""} · `
+                  : viewerItem.kind === "image" && viewerItem.alt
+                  ? `${viewerItem.alt} · `
+                  : ""}
+                {language === "ko"
+                  ? "ESC 키 또는 바깥 영역 클릭 시 닫기"
+                  : language === "ja"
+                  ? "ESCキーまたは外側クリックで閉じる"
+                  : "Press ESC or click outside to close"}
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    )}
+      );
+    })()}
   </>
   );
 }
