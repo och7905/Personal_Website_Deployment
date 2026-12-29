@@ -109,6 +109,14 @@ export interface EducationItem {
   description?: string;
 }
 
+export interface ArchiveDetails {
+  why?: string; // 문제 / 시작 계기
+  role?: string; // 팀 구성 / 담당 역할
+  decision?: string; // 기술 선택 이유 / 트러블슈팅
+  result?: string; // 성과 / 검증 지표
+  learning?: string; // 회고 / 한계 / 보완점
+}
+
 export interface ExperienceItem {
   period: string;
   role: string;
@@ -127,6 +135,7 @@ export interface ExperienceItem {
     url: string;
   }>;
   description: string;
+  details?: ArchiveDetails;
 }
 
 export interface ProjectItem {
@@ -140,6 +149,7 @@ export interface ProjectItem {
   inquiryLabel?: string;
   inquiryNote?: string;
   inquiryUrl?: string;
+  details?: ArchiveDetails;
 }
 
 export interface FeaturedAwardMedia {
@@ -197,6 +207,7 @@ export interface CompetitionItem {
     disabled?: boolean;
     isExternal?: boolean;
   }>;
+  details?: ArchiveDetails;
 }
 
 export const getAssetUrl = (path: string): string => {
@@ -1927,6 +1938,55 @@ export function PrintableCV({
     },
   }[language];
 
+  const detailLabels = {
+    ko: {
+      why: "문제 · 계기",
+      role: "담당 역할",
+      decision: "판단 · 해결",
+      result: "성과 · 검증",
+      learning: "회고 · 한계",
+    },
+    ja: {
+      why: "課題・背景",
+      role: "担当役割",
+      decision: "判断・解決",
+      result: "成果・検証",
+      learning: "振り返り・課題",
+    },
+    en: {
+      why: "Problem",
+      role: "Role",
+      decision: "Decision",
+      result: "Result",
+      learning: "Learning",
+    },
+  }[language];
+
+  const renderPrintDetails = (details?: ArchiveDetails) => {
+    if (!details) return null;
+    const rows = (
+      [
+        ["why", details.why],
+        ["role", details.role],
+        ["decision", details.decision],
+        ["result", details.result],
+        ["learning", details.learning],
+      ] as const
+    ).filter(([, value]) => Boolean(value && value.trim()));
+    if (rows.length === 0) return null;
+
+    return (
+      <div className="mt-1 pl-2 border-l border-zinc-400 space-y-0.5 text-[9.5px] text-zinc-800 leading-snug">
+        {rows.map(([field, value]) => (
+          <p key={field}>
+            <span className="font-bold text-black">{detailLabels[field]}: </span>
+            <span>{value}</span>
+          </p>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <div className="hidden print:block w-full max-w-[210mm] mx-auto bg-white text-black p-0 antialiased font-sans text-xs leading-normal">
       {/* -------------------------------------------------------------
@@ -2042,6 +2102,7 @@ export function PrintableCV({
                   ))}
                 </div>
                 <p className="text-[10px] text-zinc-700 mt-0.5 leading-snug">{exp.description}</p>
+                {renderPrintDetails(exp.details)}
               </div>
             </div>
           ))}
@@ -2085,6 +2146,7 @@ export function PrintableCV({
                 {proj.inquiryNote && (
                   <p className="text-[9px] text-zinc-600 mt-0.5 leading-snug">{proj.inquiryNote}</p>
                 )}
+                {renderPrintDetails(proj.details)}
               </div>
             </div>
           ))}
@@ -2161,7 +2223,7 @@ export function PrintableCV({
               </div>
             </div>
           )}
-          {data.competitions.items.map((comp, idx) => (
+          {data.competitions.items.map((comp: CompetitionItem, idx: number) => (
             <div key={idx} className="break-inside-avoid grid grid-cols-[105px_1fr] gap-2 items-baseline">
               <span className="text-[10.5px] font-semibold text-zinc-700 tabular-nums">
                 {comp.year}
@@ -2175,6 +2237,7 @@ export function PrintableCV({
                 {comp.description && (
                   <p className="text-[10px] text-zinc-700 mt-0.5 leading-snug">{comp.description}</p>
                 )}
+                {renderPrintDetails(comp.details)}
               </div>
             </div>
           ))}
@@ -2391,6 +2454,99 @@ export default function AcademicPortfolio() {
     projects: false,
     competitions: false,
   });
+  const [expandedDetails, setExpandedDetails] = useState<Record<string, boolean>>({});
+
+  const toggleDetails = (key: string) => {
+    setExpandedDetails((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const detailLabelsByLang = {
+    ko: {
+      open: "상세 회고 보기",
+      close: "상세 회고 접기",
+      why: "문제 · 계기",
+      role: "담당 역할",
+      decision: "판단 · 해결",
+      result: "성과 · 검증",
+      learning: "회고 · 한계",
+    },
+    ja: {
+      open: "詳細・振り返りを見る",
+      close: "詳細・振り返りを閉じる",
+      why: "課題・背景",
+      role: "担当役割",
+      decision: "判断・解決",
+      result: "成果・検証",
+      learning: "振り返り・課題",
+    },
+    en: {
+      open: "View Details & Notes",
+      close: "Hide Details",
+      why: "Problem",
+      role: "Role",
+      decision: "Decision",
+      result: "Result",
+      learning: "Learning",
+    },
+  } as const;
+
+  const renderArchiveDetails = (key: string, details?: ArchiveDetails) => {
+    if (!details) return null;
+    const labels = detailLabelsByLang[language];
+    const rows = (
+      [
+        ["why", details.why],
+        ["role", details.role],
+        ["decision", details.decision],
+        ["result", details.result],
+        ["learning", details.learning],
+      ] as const
+    ).filter(([, value]) => Boolean(value && value.trim()));
+    if (rows.length === 0) return null;
+
+    const isOpen = Boolean(expandedDetails[key]);
+    const panelId = `details-${key}`;
+
+    return (
+      <div className="pt-2">
+        <button
+          type="button"
+          onClick={() => toggleDetails(key)}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-zinc-700 hover:text-rose-600 bg-zinc-100/80 hover:bg-rose-50 border border-zinc-200 hover:border-rose-200 dark:text-zinc-300 dark:hover:text-rose-400 dark:bg-zinc-900/80 dark:hover:bg-rose-500/10 dark:border-zinc-700/80 dark:hover:border-rose-500/30 transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+        >
+          <span>{isOpen ? labels.close : labels.open}</span>
+          {isOpen ? (
+            <ChevronUp className="w-3.5 h-3.5" />
+          ) : (
+            <ChevronDown className="w-3.5 h-3.5" />
+          )}
+        </button>
+
+        {isOpen && (
+          <dl
+            id={panelId}
+            className="mt-2.5 pl-3.5 pr-3 py-3 border-l-2 border-rose-500/70 bg-zinc-50 dark:bg-zinc-900/70 rounded-r-xl space-y-2 text-xs sm:text-sm"
+          >
+            {rows.map(([field, value]) => (
+              <div
+                key={field}
+                className="grid grid-cols-1 sm:grid-cols-[88px_1fr] gap-0.5 sm:gap-3 items-baseline"
+              >
+                <dt className="font-bold text-rose-600 dark:text-rose-400 text-xs">
+                  {labels[field]}
+                </dt>
+                <dd className="text-zinc-800 dark:text-zinc-300 leading-relaxed font-normal">
+                  {value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        )}
+      </div>
+    );
+  };
 
   const toggleSection = (key: "experience" | "projects" | "competitions") => {
     setExpandedSections((prev) => ({ ...prev, [key]: !prev[key] }));
@@ -3102,6 +3258,7 @@ export default function AcademicPortfolio() {
                       <p className="text-xs sm:text-sm text-zinc-800 dark:text-zinc-400 leading-relaxed pt-0.5 font-normal">
                         {exp.description}
                       </p>
+                      {renderArchiveDetails(`exp-${idx}`, exp.details)}
                       {(exp.docLinks || (exp.docLink ? [exp.docLink] : null)) && (
                         <div className="pt-2 flex flex-wrap items-center gap-2">
                           {(exp.docLinks || (exp.docLink ? [exp.docLink] : [])).map((doc, dIdx) => (
@@ -3199,6 +3356,7 @@ export default function AcademicPortfolio() {
                           {proj.inquiryNote}
                         </p>
                       )}
+                      {renderArchiveDetails(`proj-${idx}`, proj.details)}
                     </div>
                   </div>
                 ))}
@@ -3316,7 +3474,7 @@ export default function AcademicPortfolio() {
               <div className="space-y-2">
                 {data.competitions.items
                   .slice(0, expandedSections.competitions ? undefined : 4)
-                  .map((comp, idx) => (
+                  .map((comp: CompetitionItem, idx: number) => (
                   <div
                     key={idx}
                     className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4 items-baseline"
@@ -3377,6 +3535,7 @@ export default function AcademicPortfolio() {
                           {comp.description}
                         </p>
                       )}
+                      {renderArchiveDetails(`comp-${idx}`, comp.details)}
 
                       {/* 현장 사진 미디어 갤러리 */}
                       {comp.media && comp.media.length > 0 && (
