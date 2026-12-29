@@ -129,6 +129,7 @@ export interface ArchiveDetails {
 
 export interface ExperienceItem {
   period: string;
+  category?: string;
   role: string;
   institution: string;
   location: string;
@@ -189,6 +190,7 @@ export interface FeaturedAward {
 
 export interface HonorItem {
   year: string;
+  category?: string;
   title: string;
   issuer: string;
   description?: string;
@@ -203,6 +205,7 @@ export interface CompetitionActionLink {
 
 export interface CompetitionItem {
   year: string;
+  category?: string;
   title: string;
   titleSub?: string;
   award: string;
@@ -561,6 +564,7 @@ export const portfolioDataByLang = {
       items: [
         {
           period: "2026.03 – 2026.12",
+          category: "커뮤니티 · 연사",
           role: "오픈 세션 기획·연사 및 멤버 (일영 7기)",
           institution: "GDGoC 대전대학교 (일영 7기)",
           badges: ["GDGoC", "오픈 세션 연사", "Agentic AI"],
@@ -577,6 +581,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.11",
+          category: "교육 수료",
           role: "국가공인 AICE Associate 블렌디드 교육과정 수료",
           institution: "대전대학교 앵커사업단",
           location: "대전",
@@ -586,6 +591,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.06.29 – 07.03",
+          category: "교육 수료",
           role: "제5회 CO-Week Academy 첨단분야 교육과정 수료",
           institution: "한국연구재단(NRF) & COSS 사업단 협의회",
           certNo: "제 2026-2795호",
@@ -600,6 +606,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – 2026.07",
+          category: "튜터링",
           role: "전공 Level-Up 튜터링 튜터 (이산수학)",
           institution: "대전대학교 교수학습개발원 (CTL)",
           badges: ["전공 멘토링", "이산수학"],
@@ -617,6 +624,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – 2026.12",
+          category: "서포터즈",
           role: "공식 학생 서포터즈 (2기)",
           docLinks: [
             {
@@ -644,6 +652,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – 현재",
+          category: "스터디",
           role: "스터디원 (1기)",
           institution: "공동 (1기) — CS 전공 역량 및 직무 스터디",
           badges: ["CS 기초 스터디", "데이터 자격증"],
@@ -652,7 +661,8 @@ export const portfolioDataByLang = {
             "컴퓨터공학 전공 핵심 과목(자료구조, 알고리즘, 데이터베이스 등) 복습 및 데이터 분석 자격증 취득을 위한 정기 기술 스터디 진행.",
         },
         {
-          period: "2026 – 현재",
+          period: "2026",
+          category: "학회",
           role: "학생회원",
           institution: "한국통신학회 (KICS)",
           badges: ["학회 활동", "AI·통신"],
@@ -662,6 +672,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2025.04 – 현재",
+          category: "연구실",
           role: "3기 학생 랩장 & 학부연구생",
           institution: "AIONE 연구실 (AIONE Lab) — 대전대학교 컴퓨터공학과",
           badges: ["AIONE Lab", "학생 랩장", "멀티모달 AI"],
@@ -679,6 +690,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2023.02 – 2024.08",
+          category: "병역",
           role: "병장 만기전역 (병 1291기)",
           institution: "대한민국 해병대 (ROKMC)",
           url: "https://www.rokmc.mil.kr:10005/index.do",
@@ -689,6 +701,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2022.03 – 2022.12",
+          category: "동아리",
           role: "코딩 동아리 부원 (대전대학교 1학년)",
           institution: "조이스틱 (Joystick)",
           badges: ["프로그래밍 기초", "알고리즘"],
@@ -698,6 +711,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2022.03 – 2022.06",
+          category: "봉사",
           role: "봉사단원 (대전대학교 1학년)",
           institution: "대전대학교 HRC 봉사단",
           url: "https://www.dju.ac.kr/hrc/main.do",
@@ -1001,6 +1015,7 @@ export const portfolioDataByLang = {
       items: [
         {
           year: "2026.12",
+          category: "수상",
           title: "Vision-UP 진로탐색학점제 2등 수상 장학금",
           issuer: "대전대학교",
           description:
@@ -1008,6 +1023,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "해외 연수",
           title: "2027 UNLV 해외 연수 프로그램 선발 (SW·AI 융합 분야)",
           issuer: "대전대학교 SW중심대학사업단",
           description:
@@ -1015,6 +1031,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
+          category: "활동",
           title: "SW중심대학사업단 공식 서포터즈 장학금",
           issuer: "대전대학교 SW중심대학사업단",
           description:
@@ -1022,12 +1039,14 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
+          category: "활동",
           title: "학습 피어 튜터링 우수 장학금",
           issuer: "대전대학교",
           description: "기초 이산수학 수강 학부생 대상 우수 멘토링 성과 인정.",
         },
         {
           year: "2022 – 2026",
+          category: "학과",
           title: "컴퓨터공학과 학과 경쟁력 강화 장학금 (다수 수혜)",
           issuer: "대전대학교 컴퓨터공학과",
           description:
@@ -1035,6 +1054,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2022 – 2026",
+          category: "국가 · 성적",
           title: "국가장학금 및 교내 우수 성적 장학금",
           issuer: "한국장학재단 (KOSAF) / 대전대학교",
           description:
@@ -1048,6 +1068,7 @@ export const portfolioDataByLang = {
       items: [
         {
           year: "2026.12",
+          category: "연구",
           title: "Vision-UP 진로탐색학점제",
           award: "2등",
           organizer: "대전대학교",
@@ -1075,6 +1096,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "AI 챌린지",
           title: "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지",
           award: "우수상",
           organizer: "DSC 공유대학(대전형) · 우송대학교 앵커사업단",
@@ -1107,6 +1129,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "창업",
           title: "2026학년도 초중고대 연합 창업경진대회 (대학부)",
           award: "최우수상 (대전대학교 총장상)",
           organizer: "대전대학교 앵커사업단 · SW중심대학사업단",
@@ -1129,6 +1152,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.10",
+          category: "해커톤",
           title: "2026년 지역사회 문제해결 혁신적 소셜벤처 해커톤",
           award: "대상 · 1위 (대전권대학 산학협의체 회장상)",
           organizer: "대전권 대학연합 산학협력협의체 및 지자체 소셜벤처 지원기관",
@@ -1168,6 +1192,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2025 – 2026",
+          category: "IoT · AI",
           title: "COSS 지능 IoT 해커톤 (1·2회) · CO-SHOW · KETI Mobius 챌린지",
           award: "참가",
           organizer: "IoT 혁신융합대학사업단 (COSS) · 한국전자기술연구원 (KETI) / IoT 포럼",
@@ -1274,6 +1299,7 @@ export const portfolioDataByLang = {
       items: [
         {
           period: "2026.03 – 2026.12",
+          category: "コミュニティ・登壇",
           role: "オープンセッション企画・登壇者 & メンバー (日迎 7期)",
           institution: "GDGoC 大田大学校（日迎 7期）",
           badges: ["GDGoC", "オープンセッション登壇", "Agentic AI"],
@@ -1290,6 +1316,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.11",
+          category: "教育修了",
           role: "国家公認 AICE Associate ブレンディッド教育課程 修了",
           institution: "大田大学校アンカー事業団",
           location: "大田、韓国",
@@ -1299,6 +1326,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.06.29 – 07.03",
+          category: "教育修了",
           role: "第5回 CO-Week Academy 先端分野教育課程 修了",
           institution: "韓国研究財団(NRF) & COSS 事業団協議会",
           certNo: "第 2026-2795号",
@@ -1313,6 +1341,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – 2026.07",
+          category: "チュータリング",
           role: "専攻 Level-Up チュータリング チューター（離散数学）",
           institution: "大田大学校 教授学習開発院（CTL）",
           badges: ["専攻メンター", "離散数学"],
@@ -1330,6 +1359,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – 2026.12",
+          category: "サポーターズ",
           role: "SW中心大学事業団 公式学生サポーターズ (2期)",
           docLinks: [
             {
@@ -1357,6 +1387,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – 現在",
+          category: "スタディ",
           role: "スタディメンバー (1期)",
           institution: "共同 (1期) — CS専攻コア & 職務スタディ",
           badges: ["CS基礎スタディ", "データ資格"],
@@ -1365,7 +1396,8 @@ export const portfolioDataByLang = {
             "コンピュータ工学専攻コア科目（データ構造、アルゴリズム、データベース等）の復習およびデータ分析資格取得のための定期技術勉強会を実施。",
         },
         {
-          period: "2026 – 現在",
+          period: "2026",
+          category: "学会",
           role: "学生会員",
           institution: "韓国通信学会 (KICS)",
           badges: ["学会活動", "AI・通信"],
@@ -1375,6 +1407,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2025.04 – 現在",
+          category: "研究室",
           role: "第3期 学生リーダー & 学部研究員",
           institution: "AIONE 研究室 (AIONE Lab) — 大田大学校 コンピュータ工学科",
           badges: ["AIONE Lab", "学生リーダー", "マルチモーダルAI"],
@@ -1392,6 +1425,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2023.02 – 2024.08",
+          category: "兵役",
           role: "兵長 満期除隊（兵 第1291期）",
           institution: "大韓民国海兵隊 (ROKMC)",
           url: "https://www.rokmc.mil.kr:10005/index.do",
@@ -1402,6 +1436,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2022.03 – 2022.12",
+          category: "サークル",
           role: "プログラミングサークル部員（大田大学校 1年次）",
           institution: "ジョイスティック (Joystick)",
           badges: ["プログラミング基礎", "アルゴリズム"],
@@ -1411,6 +1446,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2022.03 – 2022.06",
+          category: "ボランティア",
           role: "ボランティア団員（大田大学校 1年次）",
           institution: "大田大学校 HRCボランティア団",
           url: "https://www.dju.ac.kr/hrc/main.do",
@@ -1714,6 +1750,7 @@ export const portfolioDataByLang = {
       items: [
         {
           year: "2026.12",
+          category: "受賞",
           title: "Vision-UP 進路探索単位制 2位受賞 奨学金",
           issuer: "大田大学校",
           description:
@@ -1721,6 +1758,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "海外研修",
           title: "2027 UNLV 海外研修プログラム選抜（SW・AI融合分野）",
           issuer: "大田大学校 SW中心大学事業団",
           description:
@@ -1728,6 +1766,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
+          category: "活動",
           title: "SW事業団公式サポーターズ奨学金",
           issuer: "大田大学校 SW中心大学事業団",
           description:
@@ -1735,18 +1774,21 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
+          category: "活動",
           title: "ピアチュータリング優秀奨学金",
           issuer: "大田大学校",
           description: "基礎離散数学の学部生メンタリングにおける優れた指導成果を表彰。",
         },
         {
           year: "2022 – 2026",
+          category: "学科",
           title: "コンピュータ工学科 競争力強化奨学金（多数受給）",
           issuer: "大田大学校 コンピュータ工学科",
           description: "専攻科目の優秀な成績および積極的な学術活動により継続選抜。",
         },
         {
           year: "2022 – 2026",
+          category: "国家・成績",
           title: "国家奨学金および学内成績優秀奨学金",
           issuer: "韓国奨学財団 (KOSAF) / 大田大学校",
           description:
@@ -1760,6 +1802,7 @@ export const portfolioDataByLang = {
       items: [
         {
           year: "2026.12",
+          category: "研究",
           title: "Vision-UP 進路探索単位制",
           award: "2位",
           organizer: "大田大学校",
@@ -1787,6 +1830,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "AIチャレンジ",
           title: "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ",
           award: "優秀賞",
           organizer: "DSC共有大学（大田型）・又松大学校アンカー事業団",
@@ -1819,6 +1863,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "創業",
           title: "2026年度 小・中・高・大学連合 創業アイデアコンテスト（大学部）",
           award: "最優秀賞（大田大学校総長賞）",
           organizer: "大田大学校アンカー事業団・SW中心大学事業団",
@@ -1841,6 +1886,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.10",
+          category: "ハッカソン",
           title: "2026年 地域社会課題解決 革新的ソーシャルベンチャーハッカソン",
           award: "大賞 · 1位（大田圏大学産学協議体会長賞）",
           organizer: "大田圏大学連合産学協力協議体および自治体ソーシャルベンチャー支援機関",
@@ -1880,6 +1926,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2025 – 2026",
+          category: "IoT・AI",
           title: "COSS 知能IoTハッカソン（1・2回）・CO-SHOW・KETI Mobius チャレンジ",
           award: "参加",
           organizer: "IoT革新融合大学事業団 (COSS) ・ 韓国電子技術研究院 (KETI) / IoTフォーラム",
@@ -1986,6 +2033,7 @@ export const portfolioDataByLang = {
       items: [
         {
           period: "2026.03 – 2026.12",
+          category: "Community · Speaker",
           role: "Open Session Organizer, Speaker & Member (7th Cohort)",
           institution: "GDGoC Daejeon University (Il-Young 7th Cohort)",
           badges: ["GDGoC", "Open Session Speaker", "Agentic AI"],
@@ -2002,6 +2050,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.11",
+          category: "Training",
           role: "Completed National Certified AICE Associate Blended Program",
           institution: "Daejeon University Anchor Project Group",
           location: "Daejeon, Korea",
@@ -2011,6 +2060,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.06.29 – 07.03",
+          category: "Training",
           role: "Completed the 5th CO-Week Academy Advanced Program",
           institution: "National Research Foundation (NRF) & COSS Council",
           certNo: "Cert. No. 2026-2795",
@@ -2025,6 +2075,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – 2026.07",
+          category: "Tutoring",
           role: "Major Level-Up Peer Tutor (Discrete Mathematics)",
           institution: "Center for Teaching and Learning (CTL), Daejeon University",
           badges: ["Peer Tutoring", "Discrete Math"],
@@ -2042,6 +2093,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – 2026.12",
+          category: "Outreach",
           role: "Official Student Supporter (2nd Cohort)",
           docLinks: [
             {
@@ -2069,6 +2121,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2026.03 – Present",
+          category: "Study",
           role: "Study Member (1st Cohort)",
           institution: "Gong-Dong (1st Cohort) — CS Core & Career Study",
           badges: ["CS Fundamentals", "Data Certs"],
@@ -2077,7 +2130,8 @@ export const portfolioDataByLang = {
             "Participating in regular technical study sessions reviewing core CS fundamentals (data structures, algorithms, databases) and preparing for data analytics certifications.",
         },
         {
-          period: "2026 – Present",
+          period: "2026",
+          category: "Society",
           role: "Student Member",
           institution: "The Korean Institute of Communications and Information Sciences (KICS)",
           badges: ["Academic Society", "AI & Telecom"],
@@ -2087,6 +2141,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2025.04 – Present",
+          category: "Research Lab",
           role: "3rd Cohort Student Lab Leader & Undergraduate Researcher",
           institution: "AIONE Lab — Dept. of Computer Engineering, Daejeon University",
           badges: ["AIONE Lab", "Student Lab Leader", "Multimodal AI"],
@@ -2104,6 +2159,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2023.02 – 2024.08",
+          category: "Military",
           role: "Sergeant (Honorably Discharged, 1291st Class)",
           institution: "Republic of Korea Marine Corps (ROKMC)",
           url: "https://www.rokmc.mil.kr:10005/index.do",
@@ -2114,6 +2170,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2022.03 – 2022.12",
+          category: "Club",
           role: "Coding Club Member (Freshman Year, Daejeon Univ.)",
           institution: "Joystick",
           badges: ["Programming Basics", "Algorithms"],
@@ -2123,6 +2180,7 @@ export const portfolioDataByLang = {
         },
         {
           period: "2022.03 – 2022.06",
+          category: "Volunteer",
           role: "Volunteer Member (Freshman Year, Daejeon Univ.)",
           institution: "HRC Volunteer Corps, Daejeon University",
           url: "https://www.dju.ac.kr/hrc/main.do",
@@ -2425,6 +2483,7 @@ export const portfolioDataByLang = {
       items: [
         {
           year: "2026.12",
+          category: "Award",
           title: "Vision-UP Career Exploration Credit Program 2nd Place Scholarship",
           issuer: "Daejeon University",
           description:
@@ -2432,6 +2491,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "Global",
           title: "Selected for 2027 UNLV Overseas Training Program (SW & AI Convergence)",
           issuer: "SW University Project Group, Daejeon University",
           description:
@@ -2439,6 +2499,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
+          category: "Activity",
           title: "SW Project Group Official Supporter Scholarship",
           issuer: "SW University Project Group, Daejeon University",
           description:
@@ -2446,6 +2507,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026",
+          category: "Activity",
           title: "Academic Peer Tutoring Excellence Scholarship",
           issuer: "Daejeon University",
           description:
@@ -2453,6 +2515,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2022 – 2026",
+          category: "Dept.",
           title: "Departmental Academic Competitiveness Scholarship (Multiple)",
           issuer: "Department of Computer Engineering, Daejeon University",
           description:
@@ -2460,6 +2523,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2022 – 2026",
+          category: "National · Merit",
           title: "National Academic Grant & Institutional Honors Scholarship",
           issuer: "Korea Student Aid Foundation (KOSAF) / Daejeon University",
           description:
@@ -2473,6 +2537,7 @@ export const portfolioDataByLang = {
       items: [
         {
           year: "2026.12",
+          category: "Research",
           title: "Vision-UP Career Exploration Credit Program",
           award: "2nd Place",
           organizer: "Daejeon University",
@@ -2500,6 +2565,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "AI Challenge",
           title: "2026 DSC Shared University (Daejeon) AI Practical Project Challenge",
           award: "Excellence Award",
           organizer: "DSC Shared University (Daejeon) & Woosong Univ. Anchor Project Group",
@@ -2532,6 +2598,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.11",
+          category: "Startup",
           title: "2026 Joint Elementary, Secondary, and University Startup Competition (University Division)",
           award: "Excellence Award (President's Award)",
           organizer: "Daejeon University Anchor Project Group & SW University Project Group",
@@ -2554,6 +2621,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2026.10",
+          category: "Hackathon",
           title: "2026 Regional Social Venture Innovation Hackathon",
           award: "Grand Prize · 1st Place (Daejeon Univ.-Industry Council President's Award)",
           organizer: "Daejeon Regional University-Industry Cooperation Council & Local Social Venture Support Agencies",
@@ -2593,6 +2661,7 @@ export const portfolioDataByLang = {
         },
         {
           year: "2025 – 2026",
+          category: "IoT · AI",
           title: "COSS Intelligent IoT Hackathon (1st & 2nd) · CO-SHOW · KETI Mobius Challenge",
           award: "Participant",
           organizer: "IoT Innovation & Convergence University Group (COSS) · KETI / IoT Forum",
@@ -4513,7 +4582,7 @@ export default function AcademicPortfolio() {
                 {data.education.items.map((edu, idx) => (
                   <div
                     key={idx}
-                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4 items-baseline"
+                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[136px_1fr] gap-1 sm:gap-4 items-baseline"
                   >
                     <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
                       {edu.period}
@@ -4568,11 +4637,22 @@ export default function AcademicPortfolio() {
                   .map((exp: ExperienceItem, idx: number) => (
                   <div
                     key={idx}
-                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-1 sm:gap-4 items-baseline"
+                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[136px_1fr] gap-1 sm:gap-4 items-baseline"
                   >
-                    <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
-                      {exp.period}
-                    </span>
+                    {exp.category ? (
+                      <div className="flex sm:flex-col items-baseline gap-2 sm:gap-0.5 shrink-0">
+                        <span className="text-xs font-bold text-zinc-900 dark:text-zinc-200 tracking-tight break-keep">
+                          {exp.category}
+                        </span>
+                        <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-500 tabular-nums tracking-tight whitespace-nowrap">
+                          {exp.period}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight whitespace-nowrap">
+                        {exp.period}
+                      </span>
+                    )}
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-baseline gap-2">
                         <h3 className="text-sm sm:text-base font-extrabold text-black dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
@@ -4794,14 +4874,25 @@ export default function AcademicPortfolio() {
               </h2>
 
               <div className="space-y-2">
-                {data.honors.items.map((honor, idx) => (
+                {data.honors.items.map((honor: HonorItem, idx: number) => (
                   <div
                     key={idx}
-                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4 items-baseline"
+                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[136px_1fr] gap-1 sm:gap-4 items-baseline"
                   >
-                    <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
-                      {honor.year}
-                    </span>
+                    {honor.category ? (
+                      <div className="flex sm:flex-col items-baseline gap-2 sm:gap-0.5 shrink-0">
+                        <span className="text-xs font-bold text-zinc-900 dark:text-zinc-200 tracking-tight break-keep">
+                          {honor.category}
+                        </span>
+                        <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-500 tabular-nums tracking-tight break-keep">
+                          {honor.year}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
+                        {honor.year}
+                      </span>
+                    )}
                     <div className="space-y-0.5">
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-sm sm:text-base font-extrabold text-black dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
@@ -4843,11 +4934,22 @@ export default function AcademicPortfolio() {
                   .map((comp: CompetitionItem, idx: number) => (
                   <div
                     key={idx}
-                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 sm:gap-4 items-baseline"
+                    className="group -mx-3.5 px-3.5 py-3 rounded-2xl transition-colors duration-200 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/60 border border-transparent hover:border-zinc-200/80 dark:hover:border-zinc-700/50 grid grid-cols-1 sm:grid-cols-[136px_1fr] gap-1 sm:gap-4 items-baseline"
                   >
-                    <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
-                      {comp.year}
-                    </span>
+                    {comp.category ? (
+                      <div className="flex sm:flex-col items-baseline gap-2 sm:gap-0.5 shrink-0">
+                        <span className="text-xs font-bold text-zinc-900 dark:text-zinc-200 tracking-tight break-keep">
+                          {comp.category}
+                        </span>
+                        <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-500 tabular-nums tracking-tight break-keep">
+                          {comp.year}
+                        </span>
+                      </div>
+                    ) : (
+                      <span className="text-xs font-mono font-bold text-zinc-500 dark:text-zinc-400 tabular-nums tracking-tight break-keep">
+                        {comp.year}
+                      </span>
+                    )}
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-baseline gap-2">
                         <h3 className="text-sm sm:text-base font-extrabold text-black dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
