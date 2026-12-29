@@ -393,14 +393,39 @@ const formatInlineLatex = (expr: string): string => {
     .replace(/[{}]/g, "");
 };
 
+const fixCjkBoldMarkdown = (markdown: string): string => {
+  const fenceRegex = /(^|\n)(```[\s\S]*?\n```|~~~[\s\S]*?\n~~~)/g;
+  const segments = markdown.split(fenceRegex);
+
+  const transformSegment = (text: string): string => {
+    const inlineCodes: string[] = [];
+    const masked = text.replace(/`[^`\n]+`/g, (m) => {
+      const idx = inlineCodes.length;
+      inlineCodes.push(m);
+      return `\u0000CODE${idx}\u0000`;
+    });
+
+    const replaced = masked.replace(
+      /\*\*([^\s*](?:[^*\n]*?[^\s*])?)\*\*/g,
+      (_, inner) => `<strong>${inner}</strong>`
+    );
+
+    return replaced.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => inlineCodes[Number(idx)]);
+  };
+
+  return segments
+    .map((seg, i) => (i % 3 === 2 ? seg : transformSegment(seg)))
+    .join("");
+};
+
 const renderGitHubReadmeToSafeHtml = (
   markdown: string,
   owner: string,
   repo: string,
   branch: string
 ): string => {
-  // CRLF 정규화 및 [!NOTE] 콜아웃 다음 줄 바꿈 안정화
-  const normalizedMd = markdown.replace(/\r\n/g, "\n");
+  // CRLF 정규화 및 CJK 조사·인라인 코드 인접 **볼드** 선처리
+  const normalizedMd = fixCjkBoldMarkdown(markdown.replace(/\r\n/g, "\n"));
   const rawHtml = marked.parse(normalizedMd, { gfm: true, breaks: false, async: false }) as string;
   const rawBase = `https://raw.githubusercontent.com/${owner}/${repo}/${branch}/`;
   const blobBase = `https://github.com/${owner}/${repo}/blob/${branch}/`;
@@ -428,7 +453,7 @@ const renderGitHubReadmeToSafeHtml = (
     a.setAttribute("rel", "noopener noreferrer");
   });
 
-  // GitHub 콜아웃(> [!NOTE] 등) 스타일 변환 및 내부 잔여 인라인 마크다운 보정
+  // GitHub 콜아웃(> [!NOTE] 등) 스타일 변환
   doc.querySelectorAll("blockquote").forEach((bq) => {
     const firstP = bq.querySelector("p");
     if (!firstP) return;
@@ -437,7 +462,6 @@ const renderGitHubReadmeToSafeHtml = (
     const type = match[1].toLowerCase();
     bq.classList.add(`gh-alert-${type}`);
     firstP.innerHTML = firstP.innerHTML.replace(match[0], "");
-    // 콜아웃 내부에 파싱되지 않고 남은 **볼드** / `코드` 보정
     const titleEl = doc.createElement("p");
     titleEl.className = "gh-alert-title";
     titleEl.textContent = type.toUpperCase();
