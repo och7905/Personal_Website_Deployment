@@ -4205,7 +4205,9 @@ export default function AcademicPortfolio() {
               {/* 목차 리스트 */}
               <nav>
                 <ul className="space-y-1.5">
-                  {data.navigation.map((item) => {
+                  {data.navigation
+                    .filter((item) => item.id !== "publications" || data.publications.items.length > 0)
+                    .map((item) => {
                     const isActive = activeSection === item.id;
                     return (
                       <li key={item.id}>
@@ -4409,7 +4411,9 @@ export default function AcademicPortfolio() {
                     {data.ui.navTitle}
                   </p>
                   <ul className="space-y-1 w-full">
-                    {data.navigation.map((item) => {
+                    {data.navigation
+                      .filter((item) => item.id !== "publications" || data.publications.items.length > 0)
+                      .map((item) => {
                       const isActive = activeSection === item.id;
                       return (
                         <li key={item.id}>
@@ -4731,15 +4735,15 @@ export default function AcademicPortfolio() {
             </section>
 
             {/* ---------------------------------------------------------------
-                05. PUBLICATIONS
+                05. PUBLICATIONS (논문이 있을 때만 노출)
                 --------------------------------------------------------------- */}
-            <section id="publications" className="scroll-mt-24">
-              <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold mb-4 flex items-center gap-2">
-                <BookOpen className="w-3.5 h-3.5" />
-                <span>{data.publications.sectionTitle}</span>
-              </h2>
+            {data.publications.items.length > 0 && (
+              <section id="publications" className="scroll-mt-24">
+                <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold mb-4 flex items-center gap-2">
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>{data.publications.sectionTitle}</span>
+                </h2>
 
-              {data.publications.items.length > 0 ? (
                 <div className="space-y-4">
                   {data.publications.items.map((paper, idx) => (
                     <div
@@ -4777,12 +4781,8 @@ export default function AcademicPortfolio() {
                     </div>
                   ))}
                 </div>
-              ) : (
-                <div className="p-4 rounded-xl border border-dashed border-zinc-300 dark:border-zinc-700/80 bg-zinc-100 dark:bg-zinc-800/40 text-xs font-medium text-zinc-700 dark:text-zinc-400">
-                  {data.ui.emptyPub}
-                </div>
-              )}
-            </section>
+              </section>
+            )}
 
             {/* ---------------------------------------------------------------
                 05. SCHOLARSHIPS
@@ -4790,7 +4790,7 @@ export default function AcademicPortfolio() {
             <section id="honors" className="scroll-mt-24">
               <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold mb-4 flex items-center gap-2">
                 <Award className="w-3.5 h-3.5" />
-                <span>{data.honors.sectionTitle}</span>
+                <span>{data.honors.sectionTitle.replace(/^06\./, data.publications.items.length > 0 ? "06." : "05.")}</span>
               </h2>
 
               <div className="space-y-2">
@@ -4834,7 +4834,7 @@ export default function AcademicPortfolio() {
             <section id="competitions" className="scroll-mt-24">
               <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold mb-4 flex items-center gap-2">
                 <Trophy className="w-3.5 h-3.5" />
-                <span>{data.competitions.sectionTitle}</span>
+                <span>{data.competitions.sectionTitle.replace(/^07\./, data.publications.items.length > 0 ? "07." : "06.")}</span>
               </h2>
 
               <div className="space-y-2">
@@ -5007,7 +5007,7 @@ export default function AcademicPortfolio() {
             <section id="skills" className="scroll-mt-24">
               <h2 className="text-xs !text-rose-500 dark:!text-rose-500 font-extrabold mb-6 flex items-center gap-2">
                 <Code2 className="w-3.5 h-3.5" />
-                <span>{data.skills.sectionTitle}</span>
+                <span>{data.skills.sectionTitle.replace(/^08\./, data.publications.items.length > 0 ? "08." : "07.")}</span>
               </h2>
 
               <div className="space-y-5">
