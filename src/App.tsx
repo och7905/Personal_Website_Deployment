@@ -3781,6 +3781,7 @@ export default function AcademicPortfolio() {
     error?: string;
   }>({ status: "idle", html: "" });
   const readmeCacheRef = useRef<Map<string, { html: string; branch: string }>>(new Map());
+  const viewerBackdropRef = useRef<HTMLDivElement | null>(null);
 
   const openLinkInViewer = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -3940,7 +3941,7 @@ export default function AcademicPortfolio() {
   // 현재 선택된 언어의 데이터
   const data = portfolioDataByLang[language];
 
-  // ESC 키로 인페이지 뷰어 모달 닫기 및 배경 스크롤 잠금 (Impeccable Harden)
+  // ESC 키로 인페이지 뷰어 모달 닫기, 배경 스크롤 잠금 및 모바일 visualViewport 동기화
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -3949,15 +3950,39 @@ export default function AcademicPortfolio() {
     };
     const prevHtmlOverflow = document.documentElement.style.overflow;
     const prevBodyOverflow = document.body.style.overflow;
+    const vv = window.visualViewport;
+    const syncViewport = () => {
+      const el = viewerBackdropRef.current;
+      if (!el || !vv) return;
+      if (vv.scale > 1.01) return;
+      el.style.top = `${Math.max(0, Math.round(vv.offsetTop))}px`;
+      el.style.height = `${Math.round(vv.height)}px`;
+      el.style.bottom = "auto";
+    };
+    const clearViewportStyle = () => {
+      const el = viewerBackdropRef.current;
+      if (!el) return;
+      el.style.top = "";
+      el.style.height = "";
+      el.style.bottom = "";
+    };
     if (viewerItem) {
       window.addEventListener("keydown", handleKeyDown);
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
+      syncViewport();
+      vv?.addEventListener("resize", syncViewport);
+      vv?.addEventListener("scroll", syncViewport);
+      window.addEventListener("resize", syncViewport);
     }
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
       document.documentElement.style.overflow = prevHtmlOverflow;
       document.body.style.overflow = prevBodyOverflow;
+      vv?.removeEventListener("resize", syncViewport);
+      vv?.removeEventListener("scroll", syncViewport);
+      window.removeEventListener("resize", syncViewport);
+      clearViewportStyle();
     };
   }, [viewerItem]);
 
@@ -5211,24 +5236,23 @@ export default function AcademicPortfolio() {
 
       return (
         <div
+          ref={viewerBackdropRef}
           role="dialog"
           aria-modal="true"
           aria-label={viewerItem.title}
-          className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 bg-black/80 overscroll-contain"
+          className="viewer-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/80 overscroll-contain"
           onClick={() => setViewerItem(null)}
         >
           <div
-            className={`relative w-full flex flex-col bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-2xl ${
+            className={`relative w-full min-h-0 flex flex-col bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-2xl overflow-hidden shadow-2xl ${
               isDocFrame
-                ? "max-w-5xl h-[90vh]"
-                : viewerItem.kind === "readme"
-                ? "max-w-4xl max-h-[90vh]"
-                : "max-w-4xl max-h-[92vh]"
+                ? "max-w-5xl viewer-dialog-doc"
+                : "max-w-4xl viewer-dialog"
             }`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* 헤더 */}
-            <div className="w-full flex items-center justify-between gap-3 px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 shrink-0">
+            <div className="w-full flex items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-4 sm:py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/90 shrink-0">
               <div className="flex items-center gap-2 min-w-0">
                 {viewerItem.kind === "readme" && (
                   <GithubIcon className="w-4 h-4 text-rose-500 shrink-0" />
@@ -5265,7 +5289,7 @@ export default function AcademicPortfolio() {
                 <button
                   type="button"
                   onClick={() => setViewerItem(null)}
-                  className="p-1.5 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/80 dark:hover:bg-zinc-800 transition-colors focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+                  className="min-w-[36px] min-h-[36px] inline-flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white hover:bg-zinc-200/80 dark:hover:bg-zinc-800 transition-colors focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
                   aria-label="Close modal"
                 >
                   <X className="w-5 h-5" />
@@ -5309,7 +5333,7 @@ export default function AcademicPortfolio() {
 
             {/* 본문 */}
             {viewerItem.kind === "readme" && (
-              <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-8 sm:py-6">
+              <div className="flex-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain px-4 py-4 sm:px-8 sm:py-6">
                 {readmeState.status === "loading" && (
                   <div className="py-20 flex flex-col items-center justify-center gap-3 text-sm text-zinc-500 dark:text-zinc-400">
                     <Loader2 className="w-6 h-6 animate-spin text-rose-500" />
@@ -5377,7 +5401,7 @@ export default function AcademicPortfolio() {
             )}
 
             {viewerItem.kind === "webpage" && (
-              <div className="flex-1 w-full bg-white">
+              <div className="flex-1 min-h-0 w-full bg-white">
                 <iframe
                   src={viewerItem.embedUrl || viewerItem.url}
                   title={viewerItem.title}
@@ -5388,11 +5412,11 @@ export default function AcademicPortfolio() {
             )}
 
             {viewerItem.kind === "image" && (
-              <div className="flex-1 flex items-center justify-center overflow-auto overscroll-contain p-3 sm:p-4 bg-zinc-100 dark:bg-zinc-950">
+              <div className="flex-1 min-h-0 flex items-center justify-center overflow-auto overscroll-contain p-3 sm:p-4 bg-zinc-100 dark:bg-zinc-950">
                 <img
                   src={viewerItem.url}
                   alt={viewerItem.alt || viewerItem.title}
-                  className="max-w-full max-h-[75vh] object-contain rounded-lg shadow-xl"
+                  className="max-w-full max-h-full object-contain rounded-lg shadow-xl"
                 />
               </div>
             )}

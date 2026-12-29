@@ -33,9 +33,39 @@ html.dark span {
 }
 
 /* GitHub README 모달 뷰어 스타일 */
+.viewer-backdrop {
+  height: 100vh;
+  height: 100dvh;
+  padding: max(0.625rem, env(safe-area-inset-top)) max(0.625rem, env(safe-area-inset-right))
+    max(0.625rem, env(safe-area-inset-bottom)) max(0.625rem, env(safe-area-inset-left));
+}
+@media (min-width: 640px) {
+  .viewer-backdrop {
+    padding: 1.5rem;
+  }
+}
+.viewer-dialog {
+  max-height: 100%;
+}
+.viewer-dialog-doc {
+  height: 100%;
+}
+@media (min-width: 640px) {
+  .viewer-dialog {
+    max-height: 90vh;
+    max-height: 90dvh;
+  }
+  .viewer-dialog-doc {
+    height: 90vh;
+    height: 90dvh;
+  }
+}
+
 .readme-body {
   font-size: 0.875rem;
   line-height: 1.7;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 .readme-body h1,
