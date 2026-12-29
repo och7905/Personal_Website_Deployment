@@ -104,24 +104,6 @@ const BlogIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const OrcidIcon = ({ className }: { className?: string }) => (
-  <svg
-    aria-hidden="true"
-    className={className}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  >
-    <circle cx="12" cy="12" r="9" />
-    <path d="M9 10v5" />
-    <circle cx="9" cy="7.5" r="0.6" fill="currentColor" stroke="none" />
-    <path d="M12.5 15V10h1.8a2.5 2.5 0 0 1 0 5h-1.8" />
-  </svg>
-);
-
 // ============================================================================
 // 2. 다국어 지원 (한국어 / 日本語 / English) 포트폴리오 데이터
 // ============================================================================
@@ -2861,10 +2843,10 @@ export const socials = [
     label: "GitHub",
   },
   {
-    name: "ORCID",
-    url: "https://orcid.org/0009-0001-7652-309X",
-    icon: OrcidIcon,
-    label: "0009-0001-7652-309X",
+    name: "LinkedIn",
+    url: "https://www.linkedin.com/in/%EC%B0%BD%ED%98%84-%EC%98%A4-365565459/",
+    icon: LinkedinIcon,
+    label: "LinkedIn",
   },
   {
     name: "Study Blog",
@@ -2874,9 +2856,9 @@ export const socials = [
   },
   {
     name: "Activities Instagram",
-    url: "https://www.instagram.com/pile_up_snow",
+    url: "https://www.instagram.com/ouch_may26/",
     icon: InstagramIcon,
-    label: "@pile_up_snow",
+    label: "@ouch_may26",
   },
 ];
 
