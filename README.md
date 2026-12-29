@@ -65,10 +65,14 @@ React 18, TypeScript, Tailwind CSS, Lucide React, Vite 6를 기반으로 제작�
 - `lg` 미만 화면에서는 본문·배지와 겹치지 않는 상단 고정 헤더 바(`h-14`)와 슬라이드 내비게이션 드로어를 제공합니다.
 - 첫 방문 시 다크 모드로 렌더링(`darkMode: "class"`)하며, 설정값은 `localStorage`(`academic-portfolio-theme`)에 보존됩니다.
 
-### 7. 📊 Supabase 실시간 방문자 카운터 & GA4
+### 7. 📊 Supabase 실시간 방문자 카운터, GA4 & SEO
 - `@supabase/supabase-js`로 `site_visitors` 테이블(`id = 'total'`, `id = 'YYYY-MM-DD'`)에 당일/누적 방문자 수를 저장하고 Realtime(`postgres_changes`)으로 동기화합니다.
 - `localStorage`(`portfolio_last_visit_date`)를 확인해 당일 첫 방문 시에만 `+1` `upsert`를 수행하고(보조 플래그 `sessionStorage.visited_session` 기록), 이후에는 조회만 수행합니다.
-- `index.html`에 Google Analytics 4(`G-3TMQEBP4XV`), SEO 메타 태그, JSON-LD 구조화 데이터 및 상대 경로 SVG 파비콘(`public/favicon.svg`)이 적용되어 있습니다.
+- **검색엔진 최적화(SEO)** (`index.html`, `public/robots.txt`, `public/sitemap.xml`):
+  - Google Analytics 4(`G-3TMQEBP4XV`), `naver-site-verification`, `pofol-verify`, Canonical URL, Open Graph/Twitter Card, 상대 경로 SVG 파비콘(`public/favicon.svg`) 적용
+  - `Person` JSON-LD 구조화 데이터: `affiliation`(대전대학교), `memberOf`(`AIONE Lab`, `M.T 머시닝`), `knowsAbout`, `sameAs`(GitHub·ORCID·네이버 블로그·`AIONE_LAB`), `award`(4건), `subjectOf`(학과 수상 게시글 3건 + 주요 언론 기사 4건)
+  - JavaScript 미실행 크롤러용 `<noscript>` 핵심 수상·학과 게시글·언론 기사·ORCID 요약 제공
+  - Google Search Console(색인 생성 요청·`sitemap.xml` 재제출) 및 네이버 서치어드바이저(웹 페이지 수집·`Personal_Website_Deployment/sitemap.xml` 제출) 등록 완료 (`lastmod: 2026-12-30`)
 
 ---
 
@@ -94,7 +98,7 @@ Personal_Website_Deployment/
 │   ├── favicon.svg                 # 벡터 파비콘
 │   ├── profile.jpg                 # 메인 프로필 사진
 │   ├── robots.txt                  # 크롤러 수집 가이드
-│   └── sitemap.xml                 # 사이트맵
+│   └── sitemap.xml                 # 사이트맵 (lastmod: 2026-12-30)
 ├── src/
 │   ├── App.tsx                     # 메인 컴포넌트, 다국어 데이터, 뷰어 모달, CV 인쇄
 │   ├── index.css                   # Tailwind 스타일, 뷰어 모달 dvh/README 마크다운 스타일
