@@ -4526,15 +4526,7 @@ export default function AcademicPortfolio() {
                 {viewerItem.kind === "readme" && (
                   <GithubIcon className="w-4 h-4 text-rose-500 shrink-0" />
                 )}
-                {viewerItem.kind === "drive" && (
-              <DriveFolderBrowser
-                rootFolderId={viewerItem.folderId}
-                rootTitle={viewerItem.title}
-                language={language}
-              />
-            )}
-
-            {viewerItem.kind === "pdf" && (
+                {viewerItem.kind === "pdf" && (
                   <FileText className="w-4 h-4 text-rose-500 shrink-0" />
                 )}
                 {viewerItem.kind === "image" && (
