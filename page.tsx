@@ -714,36 +714,12 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026",
-          title: "제2회 COSS 지능 IoT 해커톤 (The 2nd COSS Intelligent IoT Hackathon)",
-          award: "Participant",
-          organizer: "IoT 혁신융합대학사업단 (COSS)",
+          year: "2025 – 2026",
+          title: "COSS 지능 IoT 해커톤 (1·2회) · CO-SHOW · KETI Mobius 챌린지",
+          award: "참가",
+          organizer: "IoT 혁신융합대학사업단 (COSS) · 한국전자기술연구원 (KETI) / IoT 포럼",
           description:
-            "엣지 센서 디바이스에서 수집한 실시간 환경 데이터를 클라우드 백엔드 분석 파이프라인으로 안정적으로 전송·처리하는 엔드투엔드 IoT 데이터 수집 시스템 구현.",
-        },
-        {
-          year: "2026",
-          title: "2026 CO-SHOW IoT & AI 챌린지 (2026 CO-SHOW IoT & AI Convergence Challenge)",
-          award: "Participant",
-          organizer: "IoT 혁신융합대학사업단 (COSS)",
-          description:
-            "임베디드 디바이스 텔레메트리와 AI 추론 모델을 결합하여 학습·생활 환경 상태를 실시간 진단하고 피드백을 제공하는 지능형 AIoT 서비스 프로토타입 설계 및 구현.",
-        },
-        {
-          year: "2026",
-          title: "제2회 IoT & AI 오픈플랫폼(Mobius) 챌린지 (The 2nd IoT & AI Open Platform Challenge)",
-          award: "Participant",
-          organizer: "한국전자기술연구원 (KETI) / IoT 포럼",
-          description:
-            "oneM2M 표준 기반 오픈소스 Mobius IoT 플랫폼을 연동하여 센서 등록, 리소스 트리 관리, 실시간 데이터 구독·분석 모듈 기반의 지능형 서비스 개발.",
-        },
-        {
-          year: "2025",
-          title: "제1회 COSS 지능 IoT 해커톤 (The 1st COSS Intelligent IoT Hackathon)",
-          award: "Participant",
-          organizer: "IoT 혁신융합대학사업단 (COSS)",
-          description:
-            "임베디드 마이크로컨트롤러(MCU) 기반 센서 노드와 네트워크 백엔드 API 엔드포인트를 직접 연동해 실시간 IoT 모니터링 프로토타입 구현.",
+            "MCU·엣지 센서 노드와 oneM2M(Mobius) 표준 IoT 플랫폼을 연동한 AI·IoT 융합 서비스 개발 및 해커톤·챌린지 참가.",
         },
       ],
     },
@@ -1279,36 +1255,12 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026",
-          title: "第2回 COSS 知能IoTハッカソン (The 2nd COSS Intelligent IoT Hackathon)",
-          award: "Participant",
-          organizer: "IoT革新融合大学事業団 (COSS)",
+          year: "2025 – 2026",
+          title: "COSS 知能IoTハッカソン（1・2回）・CO-SHOW・KETI Mobius チャレンジ",
+          award: "参加",
+          organizer: "IoT革新融合大学事業団 (COSS) ・ 韓国電子技術研究院 (KETI) / IoTフォーラム",
           description:
-            "エッジセンサーデバイスから収集したリアルタイム環境データをクラウドバックエンド分析パイプラインへ安定的に送信・処理するエンドツーエンドIoTデータ収集システムを実装。",
-        },
-        {
-          year: "2026",
-          title: "2026 CO-SHOW IoT & AI チャレンジ (2026 CO-SHOW IoT & AI Convergence Challenge)",
-          award: "Participant",
-          organizer: "IoT革新融合大学事業団 (COSS)",
-          description:
-            "組み込みデバイステレメトリとAI推論モデルを統合し、学習・生活環境の状態をリアルタイム診断してフィードバックを提供する知能型AIoTサービスプロトタイプを設計・実装。",
-        },
-        {
-          year: "2026",
-          title: "第2回 IoT & AI オープンプラットフォーム(Mobius)チャレンジ",
-          award: "Participant",
-          organizer: "韓国電子技術研究院 (KETI) / IoTフォーラム",
-          description:
-            "oneM2M標準ベースのオープンソースMobius IoTプラットフォームを連携し、センサー登録、リソースツリー管理、リアルタイムデータ購読・分析モジュールによる知能型サービスを開発。",
-        },
-        {
-          year: "2025",
-          title: "第1回 COSS 知能IoTハッカソン (The 1st COSS Intelligent IoT Hackathon)",
-          award: "Participant",
-          organizer: "IoT革新融合大学事業団 (COSS)",
-          description:
-            "組み込みマイクロコントローラ(MCU)ベースのセンサーノードとネットワークバックエンドAPIエンドポイントを連携し、リアルタイムIoTモニタリングプロトタイプを実装。",
+            "MCU・エッジセンサーノードとoneM2M(Mobius)標準IoTプラットフォームを連携したAI・IoT融合サービス開発およびハッカソン・チャレンジに参加。",
         },
       ],
     },
@@ -1845,36 +1797,12 @@ export const portfolioDataByLang = {
           ],
         },
         {
-          year: "2026",
-          title: "The 2nd COSS Intelligent IoT Hackathon",
+          year: "2025 – 2026",
+          title: "COSS Intelligent IoT Hackathon (1st & 2nd) · CO-SHOW · KETI Mobius Challenge",
           award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
+          organizer: "IoT Innovation & Convergence University Group (COSS) · KETI / IoT Forum",
           description:
-            "Implemented an end-to-end IoT data acquisition system reliably streaming and processing real-time environmental telemetry from edge sensor devices to a cloud backend analytics pipeline.",
-        },
-        {
-          year: "2026",
-          title: "2026 CO-SHOW IoT & AI Convergence Challenge",
-          award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
-          description:
-            "Designed and implemented an intelligent AIoT service prototype integrating embedded device telemetry with AI inference models for real-time environment diagnosis and feedback.",
-        },
-        {
-          year: "2026",
-          title: "The 2nd IoT & AI Open Platform (Mobius) Challenge",
-          award: "Participant",
-          organizer: "Korea Electronics Technology Institute (KETI) / IoT Forum",
-          description:
-            "Developed an intelligent service leveraging the oneM2M-standard open-source Mobius IoT platform with sensor registration, resource tree management, and real-time data subscription modules.",
-        },
-        {
-          year: "2025",
-          title: "The 1st COSS Intelligent IoT Hackathon",
-          award: "Participant",
-          organizer: "IoT Innovation & Convergence University Group (COSS)",
-          description:
-            "Interfaced embedded microcontroller (MCU) sensor nodes directly with network backend API endpoints to build a real-time IoT monitoring prototype.",
+            "Developed AI/IoT convergence prototypes integrating MCU/edge sensor nodes with the oneM2M (Mobius) standard IoT platform across hackathons and open-platform challenges.",
         },
       ],
     },
@@ -3401,30 +3329,40 @@ export default function AcademicPortfolio() {
                         <h3 className="text-sm sm:text-base font-extrabold text-black dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
                           {comp.title}
                         </h3>
-                        {comp.award && (
-                          <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold tracking-tight font-mono ${
-                              comp.award.includes("GRAND PRIZE") ||
-                              comp.award.includes("대상") ||
-                              comp.award.includes("1위") ||
-                              comp.award.includes("1st")
-                                ? "bg-rose-600 text-white dark:bg-rose-500 dark:text-white shadow-xs"
-                                : "bg-rose-100 text-rose-800 border border-rose-300/80 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30"
-                            }`}
-                          >
-                            <Trophy
-                              className={`w-3 h-3 ${
-                                comp.award.includes("GRAND PRIZE") ||
-                                comp.award.includes("대상") ||
-                                comp.award.includes("1위") ||
-                                comp.award.includes("1st")
-                                  ? "text-white"
-                                  : "text-rose-600 dark:text-rose-400"
-                              } shrink-0`}
-                            />
-                            <span>{comp.award}</span>
-                          </span>
-                        )}
+                        {comp.award && (() => {
+                          const isGrand =
+                            comp.award.includes("GRAND PRIZE") ||
+                            comp.award.includes("대상") ||
+                            comp.award.includes("大賞") ||
+                            comp.award.includes("1위") ||
+                            comp.award.includes("1st");
+                          const isParticipant =
+                            comp.award === "참가" ||
+                            comp.award === "参加" ||
+                            comp.award === "Participant";
+                          return (
+                            <span
+                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] tracking-tight font-mono ${
+                                isGrand
+                                  ? "font-bold bg-rose-600 text-white dark:bg-rose-500 dark:text-white shadow-xs"
+                                  : isParticipant
+                                    ? "font-medium bg-zinc-100 text-zinc-600 border border-zinc-200 dark:bg-zinc-800/80 dark:text-zinc-400 dark:border-zinc-700/80"
+                                    : "font-bold bg-rose-100 text-rose-800 border border-rose-300/80 dark:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30"
+                              }`}
+                            >
+                              {!isParticipant && (
+                                <Trophy
+                                  className={`w-3 h-3 ${
+                                    isGrand
+                                      ? "text-white"
+                                      : "text-rose-600 dark:text-rose-400"
+                                  } shrink-0`}
+                                />
+                              )}
+                              <span>{comp.award}</span>
+                            </span>
+                          );
+                        })()}
                       </div>
                       {comp.titleSub && (
                         <p className="text-xs font-semibold text-zinc-600 dark:text-zinc-400 leading-normal">
