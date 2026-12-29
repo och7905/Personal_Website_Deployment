@@ -4151,17 +4151,22 @@ export default function AcademicPortfolio() {
       <div
         className={`${isDarkMode ? "dark bg-zinc-950 text-white" : "bg-white text-black"} min-h-screen font-sans transition-colors duration-300 print:hidden selection:bg-rose-100 selection:text-rose-900 dark:selection:bg-rose-950/60 dark:selection:text-rose-200 antialiased`}
       >
-        {/* 모바일 햄버거 메뉴 토글 버튼 (lg 미만 화면 우측 상단 고정) */}
-        <button
-          type="button"
-          onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
-          className="fixed top-4 right-4 z-50 lg:hidden p-2.5 rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-lg hover:border-rose-400 dark:hover:border-rose-500 transition-colors cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
-          aria-label={isMobileNavOpen ? "메뉴 닫기" : "메뉴 열기"}
-          aria-expanded={isMobileNavOpen}
-          aria-controls="mobile-navigation"
-        >
-          {isMobileNavOpen ? <X className="w-5 h-5 text-rose-500" /> : <Menu className="w-5 h-5" />}
-        </button>
+        {/* 모바일 상단 고정 헤더 바 (lg 미만 화면에서 본문/배지 겹침 방지) */}
+        <div className="fixed top-0 inset-x-0 z-50 lg:hidden h-14 px-4 flex items-center justify-between bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80">
+          <span className="text-sm font-black tracking-tight text-black dark:text-white truncate">
+            {data.personal.name}
+          </span>
+          <button
+            type="button"
+            onClick={() => setIsMobileNavOpen(!isMobileNavOpen)}
+            className="p-2 rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100 hover:border-rose-400 dark:hover:border-rose-500 transition-colors cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+            aria-label={isMobileNavOpen ? "메뉴 닫기" : "메뉴 열기"}
+            aria-expanded={isMobileNavOpen}
+            aria-controls="mobile-navigation"
+          >
+            {isMobileNavOpen ? <X className="w-5 h-5 text-rose-500" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
 
         {/* 모바일 네비게이션 드로어 오버레이 & 패널 */}
         <div
@@ -4266,7 +4271,7 @@ export default function AcademicPortfolio() {
             </div>
           </aside>
         </div>
-      <div className="max-w-6xl mx-auto px-6 py-10 md:py-16 lg:py-20">
+      <div className="max-w-6xl mx-auto px-6 pt-20 pb-10 md:pt-20 md:pb-16 lg:py-20">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 xl:gap-20">
           
           {/* =================================================================
