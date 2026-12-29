@@ -532,12 +532,12 @@ export const portfolioDataByLang = {
     about: {
       sectionTitle: "01. About Me",
       introParagraphs: [
-        "안녕하세요! 인공지능(AI)과 백엔드 시스템 엔지니어링에 깊은 관심을 두고 있는 대전대학교 컴퓨터공학과 학부생 오창현입니다. 확장 가능한 서버 아키텍처 구축, 대용량 데이터 파이프라인 처리, 그리고 실세계 문제를 해결하는 실용적인 머신러닝 워크플로우를 구현하는 데 흥미를 느끼고 있습니다.",
-        "현재 대전대학교 AIONE 연구실에서 학생 랩장이자 학부 연구생으로 활동하며, 멀티모달 생성 모델 및 데이터 전처리 파이프라인 개발에 집중하고 있습니다. 탄탄한 컴퓨터 공학 기초 지식을 바탕으로 신뢰성 높고 효율적인 시스템을 개발하는 끈기 있는 소프트웨어 엔지니어로 성장하고자 합니다.",
+        "모델의 가능성을 실제 서비스의 가치로 연결하는 대전대학교 컴퓨터공학과 학부생 오창현입니다. AI 모델링부터 FastAPI 기반 백엔드 API 구축, 웹 서비스 배포·운영까지 이어지는 End-to-End 구현을 지향합니다.",
+        "현재 AIONE 연구실에서 3기 학생 랩장이자 학부연구생으로 멀티모달 생성 모델 및 데이터 전처리 파이프라인을 연구·개발하고 있습니다. 컴퓨터 공학 기초를 바탕으로 검증 가능한 코드와 안정적인 시스템을 만드는 엔지니어로 성장하고자 합니다.",
       ],
       highlights: [
         { keyword: "AIONE 연구실", url: "https://sites.google.com/view/aionelab/education?authuser=0" },
-        { keyword: "백엔드 시스템 엔지니어링", url: "#skills" },
+        { keyword: "FastAPI 기반 백엔드 API", url: "#skills" },
         { keyword: "멀티모달 생성 모델", url: "#experience" },
       ],
       hobbyNote:
@@ -576,7 +576,7 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026. 11.",
+          period: "2026.11",
           role: "국가공인 AICE Associate 블렌디드 교육과정 수료",
           institution: "대전대학교 앵커사업단",
           location: "대전",
@@ -585,7 +585,7 @@ export const portfolioDataByLang = {
             "온라인 VOD 및 오프라인 집중 특강(총 25.5시간)을 통해 Python 기반 데이터 전처리, 시각화, 머신러닝·딥러닝 모델링 역량을 습득하고 특별시험 응시 및 과정 수료.",
         },
         {
-          period: "2026. 06. 29. – 07. 03.",
+          period: "2026.06.29 – 07.03",
           role: "제5회 CO-Week Academy 첨단분야 교육과정 수료",
           institution: "한국연구재단(NRF) & COSS 사업단 협의회",
           certNo: "제 2026-2795호",
@@ -1000,14 +1000,14 @@ export const portfolioDataByLang = {
       sectionTitle: "06. Scholarships",
       items: [
         {
-          year: "2026. 12.",
+          year: "2026.12",
           title: "Vision-UP 진로탐색학점제 2등 수상 장학금",
           issuer: "대전대학교",
           description:
             "팀 AIONE+ 팀장으로서 영상 속 물리적 단서(질량 추정) 검증을 통한 자동 음향 생성(PAVAS) 개선 연구를 수행하여 2등 수상 및 장학금 수혜.",
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "2027 UNLV 해외 연수 프로그램 선발 (SW·AI 융합 분야)",
           issuer: "대전대학교 SW중심대학사업단",
           description:
@@ -1047,7 +1047,7 @@ export const portfolioDataByLang = {
       featured: null,
       items: [
         {
-          year: "2026. 12.",
+          year: "2026.12",
           title: "Vision-UP 진로탐색학점제",
           award: "2등",
           organizer: "대전대학교",
@@ -1074,7 +1074,7 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "2026 DSC 공유대학(대전형) AI 실전 프로젝트 챌린지",
           award: "우수상",
           organizer: "DSC 공유대학(대전형) · 우송대학교 앵커사업단",
@@ -1106,19 +1106,13 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "2026학년도 초중고대 연합 창업경진대회 (대학부)",
           award: "최우수상 (대전대학교 총장상)",
           organizer: "대전대학교 앵커사업단 · SW중심대학사업단",
           description:
             "샌드위치 패널 내부 화재 대응 드릴링 로봇 시스템 '패널가드(Panel Guard)'의 기술 창업 비즈니스 모델 기획 및 시스템 설계·발표 평가를 주도하여 대학부 최우수상(총장상) 수상.",
           links: [
-            {
-              label: "공식 상장 사본 (PDF 업로드 예정)",
-              url: "/docs/2026-11_joint-startup-competition-cert.pdf",
-              disabled: true,
-              isExternal: true,
-            },
             {
               label: "관련 보도기사",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
@@ -1134,9 +1128,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 10.",
+          year: "2026.10",
           title: "2026년 지역사회 문제해결 혁신적 소셜벤처 해커톤",
-          titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
           award: "대상 · 1위 (대전권대학 산학협의체 회장상)",
           organizer: "대전권 대학연합 산학협력협의체 및 지자체 소셜벤처 지원기관",
           description:
@@ -1187,30 +1180,24 @@ export const portfolioDataByLang = {
       sectionTitle: "08. Technical Skills",
       groups: [
         {
-          category: "프로그래밍 언어 · 구현 경험 (Programming Languages)",
+          category: "언어 (Languages)",
           items: ["Python", "TypeScript", "JavaScript", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
-          category: "AI & 데이터 (AI & Data)",
-          items: [
-            "Python Data Structures",
-            "Machine Learning Basics",
-            "PyTorch (Basic)",
-            "OpenCV",
-            "Pandas",
-          ],
+          category: "웹 · 프론트엔드 (Frontend / Web)",
+          items: ["React", "Tailwind CSS", "HTML / CSS"],
         },
         {
           category: "백엔드 & 인프라 (Backend & Infra)",
-          items: ["FastAPI", "Docker", "Google Apps Script"],
+          items: ["FastAPI", "Docker", "Linux / Ubuntu", "GitHub Actions", "Google Apps Script"],
         },
         {
-          category: "도구 및 개발 환경 (Tools & Environments)",
-          items: ["Git / GitHub", "Linux / Ubuntu", "VS Code"],
+          category: "AI & 데이터 (AI & Data)",
+          items: ["PyTorch (Basic)", "OpenCV", "Pandas", "NumPy"],
         },
         {
-          category: "탐구 중인 관심 분야 (Interests · Learning)",
-          items: ["Backend Development", "Data Engineering", "Generative Models"],
+          category: "도구 (Tools)",
+          items: ["Git / GitHub", "VS Code"],
         },
       ],
     },
@@ -1258,12 +1245,12 @@ export const portfolioDataByLang = {
     about: {
       sectionTitle: "01. About Me",
       introParagraphs: [
-        "はじめまして！人工知能（AI）とバックエンドシステムエンジニアリングに関心を持つ、大田大学校コンピュータ工学科の学部生 オ・チャンヒョンです。スケーラブルなサーバーアーキテクチャの構築、大規模データパイプラインの処理、そして現実の課題を解決する実用的な機械学習ワークフローの実装に情熱を注いでいます。",
-        "現在、大田大学校 AIONE研究室にて学生リーダーおよび学部研究員として活動し、マルチモーダル生成モデルやデータ前処理パイプラインの開発に取り組んでいます。強固なコンピュータサイエンスの基礎知識に基づき、信頼性が高く効率的なシステムを築くソフトウェアエンジニアを目指しています。",
+        "モデルの可能性を実際のサービス価値へとつなぐ、大田大学校コンピュータ工学科の学部生 オ・チャンヒョンです。AIモデリングからFastAPIベースのバックエンドAPI構築、Webサービス配信・運用までの一貫開発を志向しています。",
+        "現在、AIONE研究室にて第3期学生リーダーおよび学部研究員として、マルチモーダル生成モデルやデータ前処理パイプラインの研究・開発に取り組んでいます。CS基礎を土台に、検証可能なコードと安定したシステムを築くエンジニアを目指しています。",
       ],
       highlights: [
         { keyword: "AIONE研究室", url: "https://sites.google.com/view/aionelab/education?authuser=0" },
-        { keyword: "バックエンドシステムエンジニアリング", url: "#skills" },
+        { keyword: "FastAPIベースのバックエンドAPI", url: "#skills" },
         { keyword: "マルチモーダル生成モデル", url: "#experience" },
       ],
       hobbyNote:
@@ -1302,7 +1289,7 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026. 11.",
+          period: "2026.11",
           role: "国家公認 AICE Associate ブレンディッド教育課程 修了",
           institution: "大田大学校アンカー事業団",
           location: "大田、韓国",
@@ -1311,7 +1298,7 @@ export const portfolioDataByLang = {
             "オンラインVODおよびオフライン集中特講（計25.5時間）を通じてPythonベースのデータ前処理、可視化、機械学習・深層学習モデリングの実践力を習得し、特別試験受験および課程を修了。",
         },
         {
-          period: "2026. 06. 29. – 07. 03.",
+          period: "2026.06.29 – 07.03",
           role: "第5回 CO-Week Academy 先端分野教育課程 修了",
           institution: "韓国研究財団(NRF) & COSS 事業団協議会",
           certNo: "第 2026-2795号",
@@ -1726,14 +1713,14 @@ export const portfolioDataByLang = {
       sectionTitle: "06. Scholarships",
       items: [
         {
-          year: "2026. 12.",
+          year: "2026.12",
           title: "Vision-UP 進路探索単位制 2位受賞 奨学金",
           issuer: "大田大学校",
           description:
             "チーム AIONE+ リーダーとして映像内の物理的手がかり（質量推定）検証を通じた自動音響生成（PAVAS）改善研究を遂行し、2位受賞および奨学金を受給。",
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "2027 UNLV 海外研修プログラム選抜（SW・AI融合分野）",
           issuer: "大田大学校 SW中心大学事業団",
           description:
@@ -1772,7 +1759,7 @@ export const portfolioDataByLang = {
       featured: null,
       items: [
         {
-          year: "2026. 12.",
+          year: "2026.12",
           title: "Vision-UP 進路探索単位制",
           award: "2位",
           organizer: "大田大学校",
@@ -1799,7 +1786,7 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "2026 DSC共有大学（大田型）AI実践プロジェクトチャレンジ",
           award: "優秀賞",
           organizer: "DSC共有大学（大田型）・又松大学校アンカー事業団",
@@ -1831,19 +1818,13 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "2026年度 小・中・高・大学連合 創業アイデアコンテスト（大学部）",
           award: "最優秀賞（大田大学校総長賞）",
           organizer: "大田大学校アンカー事業団・SW中心大学事業団",
           description:
             "サンドイッチパネル内部火災対応の穿孔進入型ロボットシステム『パネルガード (Panel Guard)』の技術創業ビジネスモデル企画およびシステム設計・発表評価を主導し、大学部最優秀賞（総長賞）を受賞。",
           links: [
-            {
-              label: "公式賞状（PDFアップロード予定）",
-              url: "/docs/2026-11_joint-startup-competition-cert.pdf",
-              disabled: true,
-              isExternal: true,
-            },
             {
               label: "関連報道記事",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
@@ -1859,9 +1840,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 10.",
+          year: "2026.10",
           title: "2026年 地域社会課題解決 革新的ソーシャルベンチャーハッカソン",
-          titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
           award: "大賞 · 1位（大田圏大学産学協議体会長賞）",
           organizer: "大田圏大学連合産学協力協議体および自治体ソーシャルベンチャー支援機関",
           description:
@@ -1912,30 +1892,24 @@ export const portfolioDataByLang = {
       sectionTitle: "08. Technical Skills",
       groups: [
         {
-          category: "プログラミング言語・実装経験 (Programming Languages)",
+          category: "言語 (Languages)",
           items: ["Python", "TypeScript", "JavaScript", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
-          category: "AI & データ (AI & Data)",
-          items: [
-            "Python Data Structures",
-            "Machine Learning Basics",
-            "PyTorch (Basic)",
-            "OpenCV",
-            "Pandas",
-          ],
+          category: "Web・フロントエンド (Frontend / Web)",
+          items: ["React", "Tailwind CSS", "HTML / CSS"],
         },
         {
           category: "バックエンド & インフラ (Backend & Infra)",
-          items: ["FastAPI", "Docker", "Google Apps Script"],
+          items: ["FastAPI", "Docker", "Linux / Ubuntu", "GitHub Actions", "Google Apps Script"],
         },
         {
-          category: "ツール & 開発環境 (Tools & Environments)",
-          items: ["Git / GitHub", "Linux / Ubuntu", "VS Code"],
+          category: "AI & データ (AI & Data)",
+          items: ["PyTorch (Basic)", "OpenCV", "Pandas", "NumPy"],
         },
         {
-          category: "探究中の関心分野 (Interests · Learning)",
-          items: ["Backend Development", "Data Engineering", "Generative Models"],
+          category: "ツール (Tools)",
+          items: ["Git / GitHub", "VS Code"],
         },
       ],
     },
@@ -1983,12 +1957,12 @@ export const portfolioDataByLang = {
     about: {
       sectionTitle: "01. About Me",
       introParagraphs: [
-        "Hello! I am Changhyeon Oh, an undergraduate student majoring in Computer Engineering with a keen interest in Artificial Intelligence and backend system engineering. I am deeply interested in building scalable server architectures, processing large-scale data pipelines, and implementing practical machine learning workflows that tackle real-world challenges.",
-        "Currently serving as a student researcher at AIONE Lab, Daejeon University, I focus on multimodal generative models and data pipeline development. Grounded in solid computer science fundamentals, my goal is to grow into a resilient software engineer dedicated to building dependable and efficient systems.",
+        "I am Changhyeon Oh, a Computer Engineering undergraduate at Daejeon University connecting AI models to usable services. I focus on end-to-end engineering from AI modeling to FastAPI backend APIs and web deployment.",
+        "Currently serving as the 3rd-cohort Student Lab Leader and undergraduate researcher at AIONE Lab, I work on multimodal generative models and data preprocessing pipelines. Grounded in CS fundamentals, I aim to build verifiable code and reliable systems.",
       ],
       highlights: [
         { keyword: "AIONE Lab", url: "https://sites.google.com/view/aionelab/education?authuser=0" },
-        { keyword: "backend system engineering", url: "#skills" },
+        { keyword: "FastAPI backend APIs", url: "#skills" },
         { keyword: "multimodal generative models", url: "#experience" },
       ],
       hobbyNote:
@@ -2027,7 +2001,7 @@ export const portfolioDataByLang = {
           },
         },
         {
-          period: "2026. 11.",
+          period: "2026.11",
           role: "Completed National Certified AICE Associate Blended Program",
           institution: "Daejeon University Anchor Project Group",
           location: "Daejeon, Korea",
@@ -2036,7 +2010,7 @@ export const portfolioDataByLang = {
             "Acquired practical skills in Python-based data preprocessing, visualization, and machine learning/deep learning modeling through online VOD and offline intensive lectures (25.5 hours total), completing the program and special certification exam.",
         },
         {
-          period: "2026. 06. 29. – 07. 03.",
+          period: "2026.06.29 – 07.03",
           role: "Completed the 5th CO-Week Academy Advanced Program",
           institution: "National Research Foundation (NRF) & COSS Council",
           certNo: "Cert. No. 2026-2795",
@@ -2450,14 +2424,14 @@ export const portfolioDataByLang = {
       sectionTitle: "06. Scholarships",
       items: [
         {
-          year: "2026. 12.",
+          year: "2026.12",
           title: "Vision-UP Career Exploration Credit Program 2nd Place Scholarship",
           issuer: "Daejeon University",
           description:
             "Led Team AIONE+ in researching physics-grounded automatic audio generation (PAVAS) via video-based physical cue (mass estimation) verification, earning 2nd place and a scholarship.",
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "Selected for 2027 UNLV Overseas Training Program (SW & AI Convergence)",
           issuer: "SW University Project Group, Daejeon University",
           description:
@@ -2498,7 +2472,7 @@ export const portfolioDataByLang = {
       featured: null,
       items: [
         {
-          year: "2026. 12.",
+          year: "2026.12",
           title: "Vision-UP Career Exploration Credit Program",
           award: "2nd Place",
           organizer: "Daejeon University",
@@ -2525,7 +2499,7 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "2026 DSC Shared University (Daejeon) AI Practical Project Challenge",
           award: "Excellence Award",
           organizer: "DSC Shared University (Daejeon) & Woosong Univ. Anchor Project Group",
@@ -2557,19 +2531,13 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 11.",
+          year: "2026.11",
           title: "2026 Joint Elementary, Secondary, and University Startup Competition (University Division)",
           award: "Excellence Award (President's Award)",
           organizer: "Daejeon University Anchor Project Group & SW University Project Group",
           description:
             "Led business model planning, system architecture design, and pitch evaluation for 'Panel Guard', a TBM-inspired drilling fire-suppression robot system, winning the University Division Excellence Award (President's Award).",
           links: [
-            {
-              label: "Official Certificate (PDF Coming Soon)",
-              url: "/docs/2026-11_joint-startup-competition-cert.pdf",
-              disabled: true,
-              isExternal: true,
-            },
             {
               label: "Press Article",
               url: "https://www.dju.ac.kr/comeng2/na/ntt/selectNttInfo.do?nttSn=555721&bbsId=2679&mi=7049",
@@ -2585,9 +2553,8 @@ export const portfolioDataByLang = {
           },
         },
         {
-          year: "2026. 10.",
+          year: "2026.10",
           title: "2026 Regional Social Venture Innovation Hackathon",
-          titleSub: "2026 Social Venture Innovation Hackathon for Regional Problem Solving - Grand Prize",
           award: "Grand Prize · 1st Place (Daejeon Univ.-Industry Council President's Award)",
           organizer: "Daejeon Regional University-Industry Cooperation Council & Local Social Venture Support Agencies",
           description:
@@ -2638,30 +2605,24 @@ export const portfolioDataByLang = {
       sectionTitle: "08. Technical Skills",
       groups: [
         {
-          category: "Programming Languages (Applied)",
+          category: "Languages",
           items: ["Python", "TypeScript", "JavaScript", "SQL (Basic)", "C / C++ (Basic · Arduino)"],
         },
         {
-          category: "AI & Data",
-          items: [
-            "Python Data Structures",
-            "Machine Learning Basics",
-            "PyTorch (Basic)",
-            "OpenCV",
-            "Pandas",
-          ],
+          category: "Frontend / Web",
+          items: ["React", "Tailwind CSS", "HTML / CSS"],
         },
         {
           category: "Backend & Infra",
-          items: ["FastAPI", "Docker", "Google Apps Script"],
+          items: ["FastAPI", "Docker", "Linux / Ubuntu", "GitHub Actions", "Google Apps Script"],
         },
         {
-          category: "Tools & Environments",
-          items: ["Git / GitHub", "Linux / Ubuntu", "VS Code"],
+          category: "AI & Data",
+          items: ["PyTorch (Basic)", "OpenCV", "Pandas", "NumPy"],
         },
         {
-          category: "Interests & Learning Focus",
-          items: ["Backend Development", "Data Engineering", "Generative Models"],
+          category: "Tools",
+          items: ["Git / GitHub", "VS Code"],
         },
       ],
     },
@@ -2693,12 +2654,6 @@ export const socials = [
     url: "https://www.instagram.com/pile_up_snow",
     icon: InstagramIcon,
     label: "@pile_up_snow",
-  },
-  {
-    name: "LinkedIn",
-    url: "https://linkedin.com",
-    icon: LinkedinIcon,
-    label: "LinkedIn",
   },
 ];
 
@@ -4533,13 +4488,6 @@ export default function AcademicPortfolio() {
                     {renderParagraphWithHighlights(paragraph, data.about.highlights)}
                   </p>
                 ))}
-
-                <div className="pt-2">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-100 border border-zinc-300 text-zinc-800 dark:bg-zinc-800/80 dark:border-zinc-700 dark:text-zinc-300 text-xs shadow-sm font-medium">
-                    <Coffee className="w-3.5 h-3.5 text-zinc-600 dark:text-zinc-400 shrink-0" />
-                    <span>{data.about.hobbyNote}</span>
-                  </div>
-                </div>
               </div>
             </section>
 
