@@ -112,20 +112,15 @@ Foundations:
 
 ## 7. Architectural Invariants (불변의 규칙)
 
-1. **4대 진입점 파일 동기화 원칙 (Zero-Drift)**:
-   - Vite 환경과 Next.js 환경 양쪽을 지원하기 위해 다음 4개 파일은 항상 **100% 동일(동일 SHA-256 해시)**해야 함:
-     1. `src/App.tsx` (기준 원본)
-     2. `App.tsx` (루트)
-     3. `page.tsx` (루트)
-     4. `app/page.tsx` (Next.js 호환)
-   - 코드 수정 시 반드시 `src/App.tsx`를 수정한 후 나머지 3개 파일에 복사 동기화.
+1. **Vite 단일 진입점 원칙 (Single Source of Truth)**:
+   - 모든 앱 코드는 `index.html` → `src/main.tsx` → `src/App.tsx` 단일 구조로 유지하며, 미사용 중복 호환 파일(`App.tsx`, `page.tsx`, `app/`)은 두지 않음.
 2. **초기 로딩 FOUC(화면 깜빡임) 0% 보장**:
    - `index.html` 내 인라인 바닐라 스크립트가 React 런타임 이전에 `localStorage`를 확인하여 `<html>` 요소에 `dark` 클래스를 즉각 주입.
 3. **환경변수 안전성 및 격리**:
    - Supabase 키(`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`)는 `.env`에서 관리하며 원격 저장소 노출 금지.
    - 빌드 타임 주입 및 미설정 시 Fallback 방어 로직 상시 가동.
 4. **검색 엔진 최적화 (SEO) 및 메타데이터 무결성**:
-   - `index.html` 및 `app/layout.tsx` 내 구글/네이버 소유권 확인 태그(`naver-site-verification`, `pofol-verify`), OpenGraph, JSON-LD 구조화 데이터(`WebSite`, `Person`), `robots.txt`, `sitemap.xml` 영구 유지.
+   - `index.html` 내 구글/네이버 소유권 확인 태그(`naver-site-verification`, `pofol-verify`), OpenGraph, JSON-LD 구조화 데이터(`WebSite`, `Person`), `robots.txt`, `sitemap.xml` 영구 유지.
 
 ## 8. Hardening & Robustness Standards (Impeccable Harden)
 
@@ -145,7 +140,7 @@ Foundations:
 1. **전이 속성 명시 (Floor Gate 10a)**:
    - `transition-all` 전면 퇴출: 모든 인터랙티브 컴포넌트(버튼, 링크, 카드, 칩, 오버레이)에 `transition-colors`, `transition-opacity`, `transition-transform` 등 실제 변경되는 속성만을 명시적으로 선언하여 렌더링 부하 및 예기치 않은 레이아웃 리플로우(Layout Reflow)를 영구 차단.
 2. **수평 스크롤 방어 및 뷰포트 클리핑 (Floor Gate 34)**:
-   - `index.css` 및 `index.html` 내 `html`, `body`에 `overflow-x: clip`을 선언하여 모바일 및 협소 뷰포트에서의 가로 스크롤 버그를 원천 차단.
+   - `src/index.css` 및 `index.html` 내 `html`, `body`에 `overflow-x: clip`을 선언하여 모바일 및 협소 뷰포트에서의 가로 스크롤 버그를 원천 차단.
 3. **접근성 및 보조 기술 표준화 (Floor Gates 27 & 33)**:
    - 외부 소셜 아이콘 및 장식용 인라인 SVG에 `aria-hidden="true"`를 부여하여 스크린 리더 소음 방지.
    - `animate-ping` 등 동적 애니메이션에 `motion-safe:` 프리픽스를 적용하여 `prefers-reduced-motion` 환경 완벽 준수.

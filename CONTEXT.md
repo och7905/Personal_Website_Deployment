@@ -169,7 +169,7 @@
 - **전이 속성 구체화 (Floor Gate 10a)**:
   - `transition-all`을 전면 퇴출하고 `transition-colors`, `transition-opacity`, `transition-transform` 등 실제 변경되는 속성만을 명시적으로 선언하여 예기치 않은 레이아웃 리플로우(Layout Reflow) 및 버벅임을 방지.
 - **수평 스크롤 방어 (Floor Gate 34)**:
-  - `index.css` 및 `index.html`에 `html, body { overflow-x: clip; }`를 적용하여 모바일 및 좁은 뷰포트에서 의도치 않은 가로 스크롤 버그를 원천 차단.
+  - `src/index.css` 및 `index.html`에 `html, body { overflow-x: clip; }`를 적용하여 모바일 및 좁은 뷰포트에서 의도치 않은 가로 스크롤 버그를 원천 차단.
 - **웹 접근성 표준화 (Floor Gates 27 & 33)**:
   - 외부 소셜 아이콘 및 장식용 인라인 SVG에 `aria-hidden="true"`를 부여하여 스크린 리더 소음 방지.
   - 목차 내비게이션 링크에 현재 스크롤 위치를 나타내는 `aria-current="true"`를 동적으로 부여.
@@ -194,17 +194,10 @@
 │   ├── robots.txt                # 검색 엔진 로봇 수집 규칙 및 sitemap 위치 안내
 │   └── sitemap.xml               # 검색 엔진 인덱싱용 사이트맵
 ├── src/
-│   ├── assets/
-│   │   └── profile.jpg           # 번들링 참조용 프로필 이미지
-│   ├── App.tsx                   # 메인 포트폴리오 컴포넌트, 다국어 데이터, VisitorCounter, PrintableCV
-│   ├── index.css                 # Tailwind CSS 글로벌 스타일 (src 내부 모듈용, overflow-x: clip 포함)
+│   ├── App.tsx                   # 메인 포트폴리오 컴포넌트, 다국어 데이터, VisitorCounter, PrintableCV, ViewerModal
+│   ├── index.css                 # Tailwind CSS 글로벌 스타일 (overflow-x: clip, README 뷰어 스타일 포함)
 │   └── main.tsx                  # React 18 루트 렌더러
-├── app/
-│   └── page.tsx                  # Next.js App Router 호환용 (src/App.tsx와 100% 동기화)
-├── App.tsx                       # 루트 호환용 (src/App.tsx와 100% 동기화)
-├── page.tsx                      # 루트 호환용 (src/App.tsx와 100% 동기화)
 ├── index.html                    # FOUC 방지 스크립트, GA4, 메타태그, overflow-x: clip 스타일
-├── index.css                     # Tailwind CSS 디렉티브 (@tailwind base, components, utilities)
 ├── tailwind.config.js            # darkMode: "class" 테마 설정
 ├── vite.config.ts                # Vite 설정 (base: './' 상대 경로 배포 대응)
 ├── package.json                  # 프로젝트 의존성 및 실행 스크립트 ("build": "vite build")
@@ -216,9 +209,8 @@
 └── README.md                     # 프로젝트 사용자 및 배포 안내서
 ```
 
-> [!IMPORTANT]
-> **4대 진입점 파일 동기화 규칙**:
-> 본 프로젝트는 Vite 및 Next.js 배포 환경 양쪽을 지원할 수 있도록 `src/App.tsx`, `page.tsx`, `App.tsx`, `app/page.tsx` 4개 파일의 내용이 **항상 100% 동일(동일한 SHA-256 해시)**해야 합니다. 코드를 수정할 경우 반드시 `src/App.tsx`를 수정한 후 나머지 3개 파일에 복사하여 덮어쓰기해야 합니다.
+> [!NOTE]
+> 본 프로젝트는 **Vite + GitHub Pages 단일 진입점 구조**(`index.html` → `src/main.tsx` → `src/App.tsx`)를 사용합니다. 모든 코드 수정은 `src/App.tsx` 단일 원본에서만 진행합니다.
 
 ---
 
@@ -237,7 +229,7 @@
    - 모든 경력, 수상 내역, 장학 내역은 공식 문서와 링크에 기반하며, 증빙 없는 과장 수식어는 일절 배제합니다.
 4. **코드 출력 및 무결성 검증 원칙**:
    - 코드 스니펫이나 수정 사항을 전달할 때 생략(`// 기존 코드 유지...` 등) 없이 **바로 복사-붙여넣기가 가능한 완전한 코드**를 제공합니다.
-   - `src/App.tsx` 수정 시 루트 호환 파일들(`page.tsx`, `App.tsx`, `app/page.tsx`)을 함께 갱신하고 SHA-256 해시 일치를 확인합니다.
+   - 모든 코드 수정은 `src/App.tsx` 단일 원본에서 수행합니다.
 5. **빌드 안정성 유지**:
    - `package.json`의 build 스크립트는 `"build": "vite build"`로 유지하여 CI 환경에서 불필요한 컴파일 중단을 방지합니다.
    - `src/App.tsx` 내의 타입 정의(`EducationItem`, `ExperienceItem`, `HonorItem`, `CompetitionItem` 등)를 온전하게 보존합니다.
@@ -257,6 +249,6 @@
 ### 💡 작업 시작 시 체크리스트
 - [ ] `git branch` 확인 (현재 `main` 또는 `test` 중 적절한 브랜치에 위치해 있는지)
 - [ ] `CONTEXT.md` 및 `PRODUCT.md`의 아키텍처 및 디자인 규칙 재확인
-- [ ] 작업 완료 후 `src/App.tsx`와 호환 파일(`page.tsx`, `App.tsx`, `app/page.tsx`) 4개 동기화 실행
+- [ ] `src/App.tsx` 및 `src/index.css` 수정 사항 점검
 - [ ] 변경 사항이 있을 경우 `CONTEXT.md`, `PRODUCT.md`, `README.md` 동기화 갱신
 - [ ] 로컬 테스트: `npm run build` (정상 빌드 확인)

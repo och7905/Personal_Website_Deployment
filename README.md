@@ -58,7 +58,7 @@ React 18, TypeScript, Tailwind CSS, Lucide React, Vite를 기반으로 제작된
 - **07. Technical Skills**: 태그 앞단에 1.5px 크기의 로즈 원형 점(Dot)을 배치한 모던 개발자 뱃지 디자인 적용.
 
 ### 8. 🖼️ 서브패스 호환 로컬 프로필 이미지 지원 (`getAssetUrl`)
-- `public/profile.jpg` 및 `src/assets/profile.jpg`에 개인 사진을 저장.
+- `public/profile.jpg`에 개인 사진을 저장.
 - Vite의 `import.meta.env.BASE_URL`을 동적으로 해석하는 `getAssetUrl` 헬퍼 함수와 `onError` 상대 경로 폴백을 통해, GitHub Pages 서브 디렉터리 배포 환경에서도 404 이미지 깨짐 없이 즉각 렌더링.
 
 ### 9. 📊 Supabase DB 기반 실시간 방문자 카운터 (`VisitorCounter`)
@@ -110,17 +110,10 @@ React 18, TypeScript, Tailwind CSS, Lucide React, Vite를 기반으로 제작된
 │   ├── robots.txt           # 검색 엔진 크롤러 수집 가이드
 │   └── sitemap.xml          # 검색 엔진 인덱싱 사이트맵
 ├── src/
-│   ├── assets/
-│   │   └── profile.jpg      # 번들링용 프로필 이미지 복사본
 │   ├── App.tsx              # 포트폴리오 메인 컴포넌트 & 다국어 데이터 (Vite 진입점)
-│   ├── index.css            # Tailwind 글로벌 스타일 (src 내부 모듈용)
+│   ├── index.css            # Tailwind 글로벌 스타일 & README 뷰어 스타일
 │   └── main.tsx             # React 루트 렌더러
-├── app/
-│   └── page.tsx             # Next.js App Router 호환 파일 (src/App.tsx와 100% 동기화)
-├── App.tsx                  # 루트 호환 파일 (src/App.tsx와 100% 동기화)
-├── page.tsx                 # 루트 호환 파일 (src/App.tsx와 100% 동기화)
 ├── index.html               # GA4 태그, 파비콘, FOUC 방지 인라인 스크립트 및 메타데이터
-├── index.css                # Tailwind 지시자 및 글로벌 스타일
 ├── tailwind.config.js       # darkMode: "class" 테마 설정
 ├── vite.config.ts           # Vite 설정 (base: './' 상대 경로 배포 대응)
 ├── package.json             # 프로젝트 종속성 및 스크립트 ("build": "vite build")
@@ -132,9 +125,8 @@ React 18, TypeScript, Tailwind CSS, Lucide React, Vite를 기반으로 제작된
 └── README.md                # 포트폴리오 사용자 및 배포 안내서
 ```
 
-> [!IMPORTANT]
-> **4대 진입점 파일 동기화 규칙**:
-> 본 프로젝트는 Vite 및 Next.js 환경 모두에서 즉시 실행될 수 있도록 `src/App.tsx`, `page.tsx`, `App.tsx`, `app/page.tsx` 4개 파일이 항상 동일한 SHA-256 해시로 동기화 관리됩니다.
+> [!NOTE]
+> 본 프로젝트는 **Vite 단일 진입점 구조**(`index.html` → `src/main.tsx` → `src/App.tsx`)로 관리됩니다. (기존 Next.js 호환 중복 파일 제거됨)
 
 ---
 
